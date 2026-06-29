@@ -1,0 +1,1829 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{float}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[table]{xcolor} 
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec} 
+\usepackage{indentfirst}
+\definecolor{logored}{RGB}{210,35,42}
+\usetikzlibrary{shapes.geometric, trees, arrows.meta, positioning, calc, matrix, decorations.pathreplacing, calligraphy}
+\usepackage[a4paper, margin=2.2cm, top=2.4cm, bottom=2.4cm]{geometry}
+\setlength{\headheight}{14.5pt} 
+\tcbuselibrary{skins, breakable}
+\lstdefinestyle{cppstyle}{
+    language=python,
+    basicstyle=\normalfont\small,          
+    frame=single,
+    framerule=0.4pt,
+    breaklines=true,
+    columns=fullflexible,
+    showstringspaces=false,
+    tabsize=2,
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=8pt,
+    backgroundcolor=\color{gray!8},
+    keywordstyle=\bfseries,
+    commentstyle=\itshape
+}
+\lstnewenvironment{outputstyle}
+{
+\lstset{
+    basicstyle=\ttfamily\small,
+    frame=single,
+    numbers=none,
+    backgroundcolor=\color{gray!12},
+    breaklines=true,
+    breakatwhitespace=true,
+    xleftmargin=5pt,
+    xrightmargin=5pt,
+    framexleftmargin=5pt,
+    framexrightmargin=5pt
+}
+}{}
+
+\newtcblisting{syntaxbox}{
+    colback=gray!10,
+    colframe=gray!50,
+    arc=3pt,
+    boxrule=0.5pt,
+    listing engine=listings,    
+    listing only,
+    listing options={
+        basicstyle=\ttfamily\small,
+        breaklines=true,
+        keepspaces=true,          
+        columns=fullflexible,     
+        tabsize=4                
+    }
+}
+\newtcolorbox{ex}{
+    enhanced,
+    breakable,
+    colback=gray!10,
+    boxrule=0pt,
+    frame hidden,
+    borderline west={3pt}{0pt}{logored},
+    sharp corners,
+    left=10pt,
+    fontupper=\large\itshape,
+}
+\usetikzlibrary{matrix, decorations.pathreplacing, arrows.meta, positioning}
+\newcommand{\orgleft}{Class LAB1.1}
+\newcommand{\orgright}{SOT - SUM2026}
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyhead[L]{\orgleft}   
+\fancyhead[R]{\orgright}  
+\renewcommand{\headrulewidth}{0.8pt} 
+\renewcommand{\footrulewidth}{0pt}  
+\fancyfoot[C]{\thepage}   
+\renewcommand{\arraystretch}{1.5} 
+\setlength{\tabcolsep}{10pt}    
+
+\begin{document}
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        \Large \textbf{UNIVERSITY OF MANAGEMENT AND TECHNOLOGY HO CHI MINH CITY}\\
+        \large Faculty of Information Technology\\[1.5cm]
+
+        \rule{\linewidth}{0.5mm} \\[0.4cm]
+        {\huge \textbf{HOMEWORK}}\\[0.2cm]
+        \rule{\linewidth}{0.5mm} \\[1.5cm]
+
+        \large Introduction to \\[0.5cm]
+        {\fontsize{32}{38}\selectfont \bfseries Mathematical Analysis}\\[2cm]
+
+        \begin{table}[H]
+            \centering
+            \large
+            \renewcommand{\arraystretch}{1.5} 
+            \begin{tabular}{>{\bfseries}l l}
+                Lecturer: & MSc. Nguyen Quan Ba Hong \\
+                Student: & Pham Dang Hoang Thien \\
+                ID number: & 2403700151 \\
+                Code: & 1881\\
+            \end{tabular}
+        \end{table}
+
+        \vfill 
+
+        {\large \selectlanguage{english}\today}\\[1cm]
+        \normalsize
+        Problem sets and source material referenced from:\\
+        \textbf{\textit{Analysis I - Fourth Edition}} by Terence Tao 
+        \vspace*{1cm}
+    \end{center}
+\end{titlepage}
+
+\clearpage                 
+\pagenumbering{arabic}     
+\setcounter{page}{1}       
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\newpage
+
+\section{Limits of Sequences}
+\subsection{HW1. Convergence and Limit Laws}
+\subsection*{Exercise 6.1.1}
+\begin{ex}
+    Cho $(a_n)_{n=0}^{\infty}$ là dãy các số thực thỏa mãn:
+    $$a_{n+1} > a_n, \quad \forall n \in \mathbb{N}$$
+    
+    \textbf{C/M:} Với hai số tự nhiên bất kì $n$ và $m$, nếu $m > n$ thì $a_m > a_n$.
+\end{ex}
+\subsubsection*{Giải thích đề}
+
+\hspace{\parindent}\textbf{Giả thiết:} Cho dãy số thực vô hạn $(a_0, a_1, a_2, \dots)$, ta có thể thấy quy luật ở đây thuộc về định nghĩa của dãy tăng ngặt (Strictly Increasing), dễ hiểu hơn là số liền sau luôn lớn hơn số liền trước $(a_{n+1} > a_n)$.
+
+\textbf{Yêu cầu:} Chọn hai số ngẫu nhiên $n$ và $m$ sao cho $m > n$, thì giá trị của phần tử tại vị trí $m$ sẽ lớn hơn phần tử tại vị trí $n$ $(a_m > a_n)$.
+
+\subsubsection*{Chứng minh}
+\hspace{\parindent}Vì $m$, $n$ là hai số tự nhiên và $m > n$, nên khoảng cách giữa chúng là một số nguyên dương $k$ (với $k = m - n \geqslant 1$).
+
+Có nghĩa từ vị trí $n$ đến vị trí $m$, ta có một chuỗi $k$ bước nhảy liên tiếp qua các số tự nhiên: $n, n+1, n+2, \dots, m-1, m$.
+\begin{center}
+\begin{tikzpicture}
+    \draw[->, thick] (0, 0) -- (10, 0);
+    \draw (1, 0.1) -- (1, -0.1) node[below=5pt] {$n$};
+    \draw (2.5, 0.1) -- (2.5, -0.1) node[below=5pt] {${n + 1}$};
+    \draw (4, 0.1) -- (4, -0.1) node[below=5pt] {${n + 2}$};
+    \node[below=5pt] at (5.25, 0) {$\dots$};
+    \draw (6.5, 0.1) -- (6.5, -0.1) node[below=5pt] {$m - 1$};
+    \draw (8.5, 0.1) -- (8.5, -0.1) node[below=5pt] {$m$};
+\end{tikzpicture}
+\end{center}
+\hspace{\parindent}Theo giả thiết, ta có $a_{n+1} > a_n$, áp dụng cho từng cặp liền kề trong chuỗi trên, ta viết được đúng $k$ bất đẳng thức:
+\begin{align*}
+    a_{n+1} &> a_n \\
+    a_{n+2} &> a_{n+1} \\
+    &\vdots \\
+    a_m &> a_{m-1}
+\end{align*}
+Từ đó, ta có chuỗi bất đẳng thức: 
+\begin{center}
+    $a_m > a_{m-1} > \dots > a_{n+2} > a_{n+1} > a_n$
+\end{center}
+Áp dụng tính chất bắc cầu của bất đẳng thức \footnote{\url{https://vietjack.com/tai-lieu-mon-toan/cong-thuc-ve-tinh-chat-bac-cau-cua-bat-dang-thuc-ctqt9.jsp}} 
+(Transitive Property), nếu A > B và B > C thì A > C, ta suy ra $a_m > a_n$ (dpcm).
+
+\subsubsection*{Minh họa}
+Để hiểu rõ $m > n \Rightarrow a_m > a_n$, ta có thể liên tưởng như sau:
+
+\textbf{Việc xếp hàng từ thấp đến cao:} Hãy tưởng tượng một hàng người đang xếp hàng theo chiều cao, với mỗi người đứng sau luôn cao hơn người đứng trước. Nếu bạn chọn hai người bất kỳ trong hàng, người đứng sau sẽ luôn cao hơn người đứng trước (dù khoảng cách đó có là người đầu hàng với người cuối hàng). 
+
+\subsubsection*{Mở rộng}
+\hspace{\parindent} Dãy giảm ngặt \footnote{\url{https://proofwiki.org/wiki/Definition:Strictly_Decreasing/Sequence}}(Strictly Decreasing) cũng có tính chất tương tự, nếu $a_{n+1} < a_n \forall n \in \mathbb{N}$ thì với mọi $m > n$, ta sẽ có $a_m < a_n$.
+
+Tương tự với hàm giảm ngặt và tăng ngặt \footnote{\url{https://mathworld.wolfram.com/StrictlyDecreasingFunction.html}}(Strictly Decreasing/Increasing Function), nếu $f(x)$ là hàm giảm ngặt thì với mọi $x_2 > x_1$, ta sẽ có $f(x_2) < f(x_1)$, và ngược lại với hàm tăng ngặt.
+
+Hàm số \footnote{\url{https://vietjack.com/toan-lop-10/ly-thuyet-ham-so.jsp}}(Function): Một hàm số $f(x)$ được gọi là đồng biến trên $R$ nếu với mọi $x_1,x_2 \in R$, $x_1 < x_2$ suy ra $f(x_1) < f(x_2)$. Tương tự, hàm số nghịch biến thì ta suy ra $f(x_1) > f(x_2)$.
+
+\subsection*{Exercise 6.1.2}
+\begin{ex}
+    Cho $(a_n)_{n=m}^{\infty}$ là dãy các số thực và $L$ là một số thực.
+    
+    \textbf{C/M:} Dãy $(a_n)_{n=m}^{\infty}$ hội tụ về $L$ \textit{khi và chỉ khi} với mọi $\varepsilon > 0$, ta có thể tìm được một số $N \geq m$ sao cho  $|a_n - L| \leq \varepsilon$ với mọi $n \geq N$.
+\end{ex}
+\subsubsection*{Chứng minh}
+\hspace{\parindent}\textbf{C/M theo chiều thuận} $(a_n)_{n=m}^{\infty}$ hội tụ về $L$ $\Longrightarrow$ $\forall \varepsilon > 0, \exists N \geq m: |a_n - L| \leq \varepsilon, \forall n \geq N$.
+Theo definition 6.1.5 trong sách Analysis I - Terence Tao, $(a_n)_{n=m}^{\infty}$ hội tụ đến $L$:
+\begin{itemize}
+    \item Nghĩa là: $(a_n)_{n=m}^{\infty}$ eventually $\varepsilon $-close to $L$ for every real $\varepsilon > 0$.
+    \item Tức là: với mọi $\varepsilon > 0$, tồn tại $N \geq m$ sao cho $(a_n)_{n=N}^{\infty}$ là $\varepsilon $-close to $L$.
+    \item Mà $(a_n)_{n=N}^{\infty}$ là $\varepsilon $-close to $L$ nghĩa là với mọi $n \geq N$, ta có $|a_n - L| \leq \varepsilon$.
+\end{itemize}
+
+$\Longrightarrow \forall \varepsilon > 0, \exists N \geq m: |a_n - L| \leq \varepsilon, \forall n \geq N$.
+
+\vspace{0.4cm}
+\textbf{C/M theo chiều ngược} $\forall \varepsilon > 0, \exists N \geq m: |a_n - L| \leq \varepsilon, \forall n \geq N$ $\Longrightarrow$ $(a_n)_{n=m}^{\infty}$ hội tụ về $L$.
+
+Cho $\varepsilon > 0$ bất kì. Theo giả thiết, tồn tại $N \geq m$ sao cho $|a_n - L| \leq \varepsilon$ với mọi $n \geq N$.
+
+Từ đó suy ra được $(a_n)_{n=N}^{\infty}$ là $\varepsilon $-close to $L$. Vì tồn tại $N \geq m$ như vậy nên $(a_n)_{n=m}^{\infty}$ eventually $\varepsilon $-close to $L$ và vì đúng $\varepsilon > 0$, theo definition 6.1.5.
+\subsubsection*{Minh họa}
+Giả sử ta có một dãy số $a_n$ hội tụ về giới hạn $L = 10$. Người ta cho trước một khoảng sai số $\epsilon = 1$. Yêu cầu lúc này là khoảng cách từ $a_n$ đến 10 không được vượt quá 1, tức là:
+$$ |a_n - 10| \le 1 \iff 9 \le a_n \le 11 $$
+
+Giả sử qua tính toán, với $a_n = 10 + \frac{4(-1)^n}{n}$, ta tìm được cột mốc \textbf{$N = 4$}. Điều này có nghĩa là vế điều kiện $\forall n \ge N \implies a_n \in [9, 11]$ sẽ được diễn ra trong thực tế như sau:
+\begin{itemize}
+    \item \textbf{Tại mốc $N$ ($n = 4$):} Ta xét phần tử $a_4$. Giá trị $a_4$ thỏa mãn nằm trong khoảng $[9, 11]$.
+    \item \textbf{Khi chỉ số $n$ chạy tiếp ($n = 5$):} Ta xét phần tử $a_5$. Giá trị $a_5$ tiếp tục lọt thỏm trong khoảng $[9, 11]$.
+    \item \textbf{Khi chỉ số $n$ tiến ra vô cùng ($n = 6, 7, 8, \dots$):} Tương tự, toàn bộ các phần tử $a_6, a_7, a_8, \dots$ đều bị ``nhốt'' chặt trong khoảng $[9, 11]$ mà không có bất kỳ phần tử nào vượt ra ngoài.
+\end{itemize}
+
+\subsection*{Exercise 6.1.3}
+\begin{ex}
+    Cho dãy số thực $(a_n)_{n=m' }^{\infty}$, $c$ là một số thực và $m' \geq m$ là một số nguyên. 
+    
+    \textbf{C/M:} $(a_n)_{n=m}^{\infty}$ hội tụ về $c$ khi và chỉ khi $(a_n)_{n=m'}^{\infty}$ hội tụ về $c$.
+\end{ex}
+\subsubsection*{Giải thích đề}
+\hspace{\parindent}Bài tập 6.1.3 yêu cầu chứng minh rằng việc thay đổi điểm bắt đầu $m$ của dãy số thành một điểm bắt đầu khác $m'$ (với $m' \geq m$) không ảnh hưởng đến tính hội tụ của dãy số về cùng một giới hạn $c$.
+\subsubsection*{Chứng minh}
+\hspace{\parindent}\textbf{C/M theo chiều thuận} $(a_n)_{n=m}^{\infty}$ hội tụ về $c$ $\Longrightarrow$ $(a_n)_{n=m'}^{\infty}$ hội tụ về $c$.
+Theo giả thiết, $(a_n)_{n=m}^{\infty}$ hội tụ về $c$. Theo định nghĩa 6.1.5 trong sách Analysis I - Terence Tao:
+\begin{center}
+    $\forall \varepsilon > 0, \exists N \geq m: |a_n - c| \leq \varepsilon, \forall n \geq N$.
+\end{center}
+Vì $m' \geq m$, chọn $N' = \max(N, m') \geq m'$, khi đó với mọi $n \geq N'$:
+\begin{center}
+    $n \geq N' \geq N \Rightarrow |a_n - c| \leq \varepsilon$. (dpcm)
+\end{center}
+Vậy $(a_n)_{n=m}^{\infty}$ hội tụ về $c$ thì $(a_n)_{n=m'}^{\infty}$ hội tụ về $c$.\par
+\vspace{0.4cm}
+\textbf{C/M theo chiều ngược} $(a_n)_{n=m'}^{\infty}$ hội tụ về $c$ $\Longrightarrow$ $(a_n)_{n=m}^{\infty}$ hội tụ về $c$.
+Theo giả thiết, $(a_n)_{n=m'}^{\infty}$ hội tụ về $c$. Theo định nghĩa 6.1.5 trong sách Analysis I - Terence Tao:
+\begin{center}
+    $\forall \varepsilon > 0, \exists N' \geq m': |a_n - c| \leq \varepsilon, \forall n \geq N'$.
+\end{center}
+Vì $N' \geq m' \geq m$, chọn $N = N'$ nên khi đó ta có:
+\begin{center}
+    $n \geq N = N' \Rightarrow |a_n - c| \leq \varepsilon$. (dpcm)
+\end{center}
+Vậy $(a_n)_{n=m'}^{\infty}$ hội tụ về $c$ thì $(a_n)_{n=m}^{\infty}$ hội tụ về $c$.
+\subsubsection*{Minh họa}
+Xét một dãy số quen thuộc là $a_n = \frac{1}{n}$, hội tụ về giới hạn $c = 0$. Giả sử dãy này bắt đầu từ chỉ số $m = 1$. Dãy gốc $(a_n)_{n=1}^{\infty}$ sẽ là: $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \frac{1}{5}, \dots$
+
+Bài toán này nói rằng nếu ta dời chỉ số bắt đầu từ $m$ sang một mốc $m' \ge m$ muộn hơn, giới hạn của dãy không thay đổi.
+\begin{itemize}
+    \item Giả sử ta chọn $m' = 4$. Dãy mới $(a_n)_{n=4}^{\infty}$ sẽ bắt đầu từ phần tử thứ 4, tức là: $\frac{1}{4}, \frac{1}{5}, \frac{1}{6}, \frac{1}{7}, \dots$
+    \item \textbf{Trực quan:} Ta đơn giản là bỏ qua 3 phần tử đầu tiên ($1, \frac{1}{2}, \frac{1}{3}$). Rõ ràng, việc vứt bỏ một vài giá trị ban đầu không làm thay đổi xu hướng tiến dần về $0$ của phần đuôi dãy số. Dãy mới vẫn hội tụ về $0$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \def\xone{10}
+    \def\xtwo{6}
+    \def\xthree{4.2}
+    \def\xfour{2.8}
+    \def\xfive{1.9}
+    \def\xsix{1.3}
+    
+    \draw[->, thick] (-0.5, 0) -- (11, 0) node[right] {$x$};
+    \draw[thick] (0, 0.15) -- (0, -0.15) node[below=5pt, font=\bfseries] {$0$};
+    \foreach \x in {3.8, 4.2, ..., 10.6} {
+        \draw[red, thick] (\x-0.15, -0.3) -- (\x+0.15, 0.3);
+    }
+    \filldraw[gray!40] (\xone, 0) circle (2.5pt) node[above=5pt, text=gray!60] {$a_1$} node[below=5pt, text=gray!60] {$1$};
+    \filldraw[gray!40] (\xtwo, 0) circle (2.5pt) node[above=5pt, text=gray!60] {$a_2$} node[below=5pt, text=gray!60] {$\frac{1}{2}$};
+    \filldraw[gray!40] (\xthree, 0) circle (2.5pt) node[above=5pt, text=gray!60] {$a_3$} node[below=5pt, text=gray!60] {$\frac{1}{3}$};
+    \filldraw[red] (\xfour, 0) circle (2.5pt) node[above=5pt, text=black] {$a_4$} node[below=5pt, text=black] {$\frac{1}{4}$};
+    \filldraw[red] (\xfive, 0) circle (2pt) node[above=5pt, text=black] {$a_5$}; 
+    \filldraw[red] (\xsix, 0) circle (1.5pt) node[above=5pt, text=black] {$a_6$};
+    \node[above=3pt] at (0.6, 0) {$\dots$};
+    \draw[->, thick, blue, >=stealth] (3.5, -1.2) -- (0.2, -1.2) node[midway, below, font=\small] {Tiến dần về $0$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Exercise 6.1.4}
+\begin{ex}
+    Cho dãy số thực $(a_n)_{n=m}^{\infty}$, $c$ là một số thực và $k \geq 0$ là một số nguyên không âm. 
+    
+    \textbf{C/M:} Nếu $(a_n)_{n=m}^{\infty}$ hội tụ về $c$ khi và chỉ khi $(a_{n+k})_{n=m}^{\infty}$ hội tụ về $c$.
+\end{ex}
+\subsubsection*{Giải thích đề}
+\hspace{\parindent}Khác với bài tập 6.1.3, thay vì đổi điểm bắt đầu của dãy số từ $m$ sang $m'$, bài tập 6.1.4 yêu cầu xem xét sự hội tụ của dãy số khi chúng ta dịch chuyển chỉ số của phần tử lên một khoảng $k$ (với $k \geq 0$).
+
+e.g., nếu $k = 2$, thì ta sẽ xem xét dãy số mới $(a_{n+2})_{n=m}^{\infty}$, tức là xét phần tử thứ $n+2$ của dãy gốc thay vì phần tử thứ $n$. Khi đó dãy số mới sẽ là $(a_{m+2}, a_{m+3}, a_{m+4}, \dots)$, từ đó chứng minh xem dãy số này có hội tụ về cùng một giới hạn $c$ hay không.
+\subsubsection*{Chứng minh}
+\hspace{\parindent}\textbf{C/M theo chiều thuận} $(a_n)_{n=m}^{\infty}$ hội tụ về $c$ $\Longrightarrow$ $(a_{n+k})_{n=m}^{\infty}$ hội tụ về $c$.
+
+Giả sử $(a_n)_{n=m}^{\infty}$ hội tụ về $c$. Theo định nghĩa 6.1.5 trong sách Analysis I - Terence Tao:
+\begin{center}
+    $\forall \varepsilon > 0, \exists N \geq m: |a_n - c| \leq \varepsilon, \forall n \geq N$.
+\end{center}
+Chọn $N' = N$, từ giả thiết có $N \geq m \rightarrow N' = N \geq m$.
+
+Với $n \geq N' = N$, vì $k \geq 0$ nên: $n + k \geq n \geq N' = N$. Do đó, ta có:
+\begin{center}
+    $|a_{n+k} - c| \leq \varepsilon$. (dpcm)
+\end{center}
+Kết luận: $(a_n)_{n=m}^{\infty}$ hội tụ về $c$ thì $(a_{n+k})_{n=m}^{\infty}$ hội tụ về $c$.\par
+\vspace{0.4cm}
+\textbf{C/M theo chiều ngược} $(a_{n+k})_{n=m}^{\infty}$ hội tụ về $c$ $\Longrightarrow$ $(a_n)_{n=m}^{\infty}$ hội tụ về $c$.
+Giả sử $(a_{n+k})_{n=m}^{\infty}$ hội tụ về $c$. Theo định nghĩa 6.1.5 trong sách Analysis I - Terence Tao:
+\begin{center}
+    $\forall \varepsilon > 0, \exists N' \geq m: |a_{n+k} - c| \leq \varepsilon, \forall n \geq N'$.
+\end{center}
+Chọn $N = N' + k$ vì $N' \geq m$ và $k \geq 0$ nên chắc chắn $N \geq m$.
+
+Xét $n \geq N = N' + k$, ta có:
+\begin{center}
+    $n - k \geq N' \rightarrow |a_{(n-k)+k} - c| \leq \varepsilon \rightarrow |a_n - c| \leq \varepsilon$. (dpcm)
+\end{center}
+Kết luận: $(a_{n+k})_{n=m}^{\infty}$ hội tụ về $c$ thì $(a_n)_{n=m}^{\infty}$ hội tụ về $c$.
+\subsubsection*{Minh họa}
+Xét một dãy số quen thuộc là $a_n = \frac{1}{n}$, hội tụ về giới hạn $c = 0$. Giả sử dãy này bắt đầu từ chỉ số $m = 1$. Dãy gốc $(a_n)_{n=1}^{\infty}$ sẽ là: $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \frac{1}{5}, \dots$
+
+Bài toán này nói rằng nếu ta xét một dãy mới bằng cách cộng thêm một độ trễ $k \ge 0$ vào chỉ số (tức là $a_{n+k}$), thì giới hạn vẫn giữ nguyên.
+\begin{itemize}
+    \item Giả sử ta chọn $k = 3$. Ta tạo ra một dãy mới $b_n = a_{n+3}$.
+    \item Dãy mới $(b_n)_{n=1}^{\infty}$ vẫn bắt đầu từ chỉ số $1$, nhưng giá trị của nó bị "dịch chuyển":
+    \begin{itemize}
+        \item $b_1 = a_{1+3} = a_4 = \frac{1}{4}$
+        \item $b_2 = a_{2+3} = a_5 = \frac{1}{5}$
+        \item Dãy $(b_n)_{n=1}^{\infty}$ là: $\frac{1}{4}, \frac{1}{5}, \frac{1}{6}, \dots$
+    \end{itemize}
+    \item \textbf{Trực quan:} Về mặt giá trị, dãy $(b_n)_{n=1}^{\infty}$ hoàn toàn giống hệt dãy $(a_n)_{n=4}^{\infty}$ ở ví dụ trên. 
+    Sự khác biệt duy nhất là phần tử mang giá trị $\frac{1}{4}$ giờ đây được gán nhãn là phần tử số 1 thay vì phần tử số 4. Dù bị lệch đi $k$ bước, đích đến ở vô cực của dãy số vẫn là $0$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    \def\xfour{2.8} \def\xfive{1.9} \def\xsix{1.3}
+    
+    \draw[->, thick] (-0.5, 0) -- (11, 0) node[right] {$x$};
+    \draw[thick] (0, 0.15) -- (0, -0.15) node[below=5pt, font=\bfseries] {$0$};
+    \filldraw[blue] (\xfour, 0) circle (2.5pt) node[above=5pt, text=black] {$b_1$} node[below=5pt, text=black] {$\frac{1}{4}$};
+    \filldraw[blue] (\xfive, 0) circle (2pt) node[above=5pt, text=black] {$b_2$};
+    \filldraw[blue] (\xsix, 0) circle (1.5pt) node[above=5pt, text=black] {$b_3$};
+    
+    \node[above=3pt] at (0.6, 0) {$\dots$};
+    \draw[->, thick, blue, >=stealth] (3.5, -1.2) -- (0.2, -1.2) node[midway, below, font=\small] {Tiến dần về $0$};
+\end{tikzpicture}
+\end{center}
+\subsection*{Exercise 6.1.5}
+\begin{ex}
+    Giả sử $(a_n)_{n=m}^{\infty}$ là một dãy hội tụ các số thực.
+    
+    \textbf{C/M:} $(a_n)_{n=m}^{\infty}$ cũng là một dãy cauchy.
+\end{ex}
+\subsubsection*{Ý tưởng}
+Nếu cả $a_n$ và $a_{n'}$ đều gần $L$, thì $a_n$ và $a_{n'}$ phải gần nhau. Cụ thể dùng \textbf{bất đẳng thức tam giác}:
+
+$$|a_n - a_{n'}| = |a_n - L + L - a_{n'}| \le \underbrace{|a_n - L|}_{\le \varepsilon/2} + \underbrace{|a_{n'} - L|}_{\le \varepsilon/2} \le \varepsilon$$
+\subsubsection*{Chứng minh}
+Đánh giá khoảng cách giữa $a_n$ và $a_{n'}$ tức là đại lượng $|a_n - a_{n'}|$.\\
+Thêm bớt $L$ vào biểu thức trên để tạo thành một chuỗi các khoảng cách:
+\begin{center}
+    $|a_n - a_{n'}| = |(a_n - L) + (L - a_{n'})|$
+\end{center}
+Áp dụng bất đẳng thức tam giác cho giá trị tuyệt đối (theo Proposition 4.3.3 (b) trong sách Analysis I - Terence Tao): $|x + y| \leq |x| + |y|$. Ta có:
+\begin{center}
+    $|a_n - a_{n'}| = |(a_n - L) + (L - a_{n'})| \leq |a_n - L| + |L - a_{n'}|$
+\end{center}
+Theo tính chất khoảng cách (Proposition 4.3.3 (f) trong sách Analysis I - Terence Tao): $d(x, y) = d(y, x)$, nên ta có $|L - a_{n'}| = |a_{n'} - L|$.\\
+Áp dụng definition 6.1.5 trong sách Analysis I - Terence Tao với $\frac{\varepsilon}{2} > 0$: tồn tại $N \geq m$ sao cho $|a_n - L| \leq \frac{\varepsilon}{2}$ với mọi $n \geq N$.\\
+Tương tự, tồn tại $N \geq m$ sao cho $|a_{n'} - L| \leq \frac{\varepsilon}{2}$ với mọi $n' \geq N$.\\
+Vậy với mọi $n, n' \geq N$, ta có:
+\begin{center}
+    $|a_n - a_{n'}| \leq |a_n - L| + |a_{n'} - L| \leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$.
+\end{center}
+$\implies $ $(a_n)_{n=m}^{\infty}$ là một dãy cauchy. 
+\subsubsection*{Minh họa}
+\begin{center}
+\begin{tikzpicture}[>=stealth, thick]
+    \draw[->] (-5,0) -- (5,0) node[right] {$\mathbb{R}$};
+
+    \coordinate (L) at (0,0);
+    \coordinate (An) at (-2.5,0);
+    \coordinate (AnPrime) at (2.5,0);
+
+    \filldraw[blue] (L) circle (2.5pt) node[above=5pt] {$L$};
+    \filldraw[red] (An) circle (2.5pt) node[above=5pt] {$a_n$};
+    \filldraw[red] (AnPrime) circle (2.5pt) node[above=5pt] {$a_{n'}$};
+
+    \draw [decorate, decoration={calligraphic brace, amplitude=10pt}, blue!70!black] 
+        (An) -- (AnPrime) node [midway, above=22pt] {$|a_n - a_{n'}| \leq \varepsilon$};
+            
+    \draw [decorate, decoration={calligraphic brace, amplitude=6pt, mirror}, red] 
+        (An) -- (L) node [midway, below=8pt, font=\small] {$|a_n - L| \leq \frac{\varepsilon}{2}$};
+            \draw[->, thick, blue, >=stealth] (-2.5, -1.2) -- (0.1, -1.2) node[midway, below, font=\small] {Tiến dần về $L$};
+    \draw [decorate, decoration={calligraphic brace, amplitude=6pt, mirror}, red] 
+        (L) -- (AnPrime) node [midway, below=8pt, font=\small] {$|a_{n'} - L| \leq \frac{\varepsilon}{2}$};
+            \draw[->, thick, red, >=stealth] (2.5, -1.2) -- (0.2, -1.2) node[midway, below, font=\small] {Tiến dần về $L$};
+\end{tikzpicture}
+\end{center}
+Hãy tưởng tượng một nhóm bạn đang cùng đi bộ về một điểm hẹn cố định (điểm $L$).
+
+\begin{itemize}
+    \item \textbf{Hội tụ:} Nghĩa là càng về sau, tất cả mọi người (các số hạng $a_n$) đều tiến sát lại gần điểm hẹn $L$.
+    \item \textbf{Cauchy:} Nghĩa là khi tiến lại gần điểm hẹn, các bạn cũng tự động tiến sát lại gần nhau.
+\end{itemize}
+Nếu tất cả mọi người đều cách điểm hẹn $L$ không quá $1$ mét, thì khoảng cách giữa bất kỳ hai người nào trong nhóm chắc chắn không thể vượt quá $2$ mét.
+
+
+\newpage
+\subsection{HW3. The Extended Real Number System - Suprema and Infima of Sequences}
+\subsection*{Exercise 6.2.1}
+\begin{ex}
+    Chứng minh Mệnh đề 6.2.5.
+
+    Mệnh đề 6.2.5 Cho $x, y, z$ là các số thực mở rộng. Khi đó, các mệnh đề sau đây là đúng:
+    \begin{itemize}
+        \item {\textbf{(a) (Reflexivity)}} Ta có $x \leq x$.
+        \item {\textbf{(b) (Trichotomy)}} Có duy nhất một trong ba trường hợp $x < y$, $x = y$, hoặc $x > y$ là đúng.
+        \item {\textbf{(c) (Transitivity)}} Nếu $x \leq y$ và $y \leq z$, thì $x \leq z$.
+        \item {\textbf{(d) (Negation reverses order)}} Nếu $x \leq y$, thì $-y \leq -x$.
+    \end{itemize}
+\end{ex}
+\subsubsection*{Chứng minh}
+\hspace{\parindent}\textbf{(a)} Giả thiết: $x \leq x \rightarrow \urcorner(x < x)$ \\
+Mà để $x < x$ thì phải thỏa $ x \leq x$ và $x \neq x$(vô lý). Vì $x \leq x$ luôn đúng.\\
+$\Rightarrow$ Không thể tồn tại $x < x$, nên $x \leq x$ luôn đúng (dpcm).\\
+
+\textbf{(b)} Giả sử: $x < y$ và $x = y$ cùng đúng.
+Tuy nhiên $x < y$ yêu cầu $x \leq y$ và $x \neq y$, lại mâu thuẫn với $x = y$.\\
+Giả sử: $x < y$ và $x > y$ cùng đúng.
+Với $x < y$ yêu cầu $x \leq y$ và $x \neq y$, còn $x > y$ yêu cầu $x \geq y$ và $x \neq y$.\\
+Mà $x \leq y$ và $x \geq y$ chỉ có thể xảy ra khi $x = y$, lại mâu thuẫn với $x \neq y$.\\
+$\Rightarrow$ Chỉ tồn tại một trong ba trường hợp $x < y$, $x = y$, hoặc $x > y$ là đúng (dpcm).\\
+
+\textbf{(c)} Giả sử $x \le y$ và $y \le z$, xét $x$ và $z$:
+\begin{itemize}
+    \item \textbf{TH:} $x = -\infty \rightarrow -\infty \le z$ (luôn đúng) $\rightarrow x \le z$
+    \item \textbf{TH:} $z = +\infty \rightarrow x \le +\infty$ (luôn đúng) $\rightarrow x \le z$
+    \item \textbf{TH:} $x, z \in \mathbb{R}$ \\
+    Vì $x \le y$ và $x \neq -\infty \rightarrow y \neq -\infty \rightarrow 
+    \left[ \begin{array}{l}
+    y \in \mathbb{R} \rightarrow x \le y \le z \rightarrow x \le z \\
+    y = +\infty \rightarrow \text{loại}
+    \end{array} \right.$
+\end{itemize}
+
+\textbf{(d)} Giả sử $x \le y$:\\
+Phép phủ định \textbf{đảo ngược} thứ tự trên $\overline{\mathbb{R}}$:
+\begin{gather*}
+    -\infty < \cdots < -1 < 0 < 1 < \cdots < +\infty \\[0.3cm]
+    \downarrow \text{ phủ định} \\[0.3cm]
+    +\infty > \cdots > 1 > 0 > -1 > \cdots > -\infty
+\end{gather*}
+\begin{itemize}
+    \item \textbf{TH 1:} Nếu $x = -\infty$, theo definition 6.2.2 ta có $-x = -(-\infty) = +\infty$ khi đó bất đẳng thức sẽ trở thành $-y \le +\infty$ (luôn đúng) vì theo điều kiện (b) của definition 6.2.3 $+\infty$ luôn lớn hơn hoặc bằng mọi phần tử trong $\overline{\mathbb{R}}$.
+    \item \textbf{TH 2:} Nếu $y = +\infty$, theo definition 6.2.2 ta có $-y = -(+\infty) = -\infty$ khi đó bất đẳng thức sẽ trở thành $-\infty \le -x$ (luôn đúng) vì theo điều kiện (c) của definition 6.2.3 $-\infty$ luôn nhỏ hơn hoặc bằng mọi phần tử trong $\overline{\mathbb{R}}$.
+    \item \textbf{TH 3:} $x, y \in \mathbb{R}$ \\
+    Vì $x \le y$ và $x, y \notin \{-\infty, +\infty\}$, nên khi nhân -1 thì bất đẳng thức đổi chiều: $-y \le -x$.
+\end{itemize}
+
+\subsection*{Exercise 6.2.2}
+\begin{ex}
+    Chứng minh Định lý 6.2.11
+
+    Cho $E$ là một tập con của $\overline{\mathbb{R}}$. Khi đó, các mệnh đề sau đây là đúng:
+    \begin{itemize}
+        \item (a) Với mỗi $x \in E$, ta có $x \leq \sup(E)$ và $x \geq \inf(E)$.
+        \item (b) Nếu $M \in \overline{\mathbb{R}}$ là một cận trên của $E$, tức là $x \leq M$ với mọi $x \in E$. Khi đó, $\sup(E) \leq M$.
+        \item (c) Nếu $M \in \overline{\mathbb{R}}$ là một cận dưới của $E$, tức là $x \geq M$ với mọi $x \in E$. Khi đó, $\inf(E) \geq M$.
+    \end{itemize}
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{Trường hợp 1 --- } $\mathbf{E = \emptyset}$
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!80!black] (-5, 0) -- (5, 0);
+
+    \node[above, text=gray!70!black, font=\bfseries] at (0, 0.1) {$E = \emptyset$ (không có phần tử nào)};
+
+    \draw[thick, gray!80!black] (-4, 0.3) -- (-4, -0.3);
+    \node[below] at (-4, -0.3) {$-\infty$};
+    \node[below, text=blue!80!black, font=\bfseries] at (-4, -0.8) {$= \sup(\emptyset)$};
+
+    \draw[thick, gray!80!black] (4, 0.3) -- (4, -0.3);
+    \node[below] at (4, -0.3) {$+\infty$};
+    \node[below, text=orange!90!black, font=\bfseries] at (4, -0.8) {$= \inf(\emptyset)$};
+
+\end{tikzpicture}
+\end{center}
+Theo quy ước từ definition 6.2.6 \& definition 5.5.10, $\sup(\emptyset) = -\infty$ và $\inf(\emptyset) = +\infty$. Nên: 
+\begin{itemize}
+    \item \textbf{(a)} Mệnh đề dạng $\forall x \in E$ là mệnh đề đúng vì $E$ không có phần tử nào để xét.
+    \item \textbf{(b)} Mọi $M \in \overline{\mathbb{R}}$ và $\sup(\emptyset) = -\infty$, mà $-\infty$ luôn là phần nhỏ nhất nên $-\infty \leq M$ luôn đúng. Vậy $\sup(\emptyset) \leq M$.
+    \item \textbf{(c)} Mọi $M \in \overline{\mathbb{R}}$ và $\inf(\emptyset) = +\infty$, mà $+\infty$ luôn là phần lớn nhất nên $+\infty \geq M$ luôn đúng. Vậy $\inf(\emptyset) \geq M$.
+\end{itemize}
+\textbf{Trường hợp 2 --- } $\mathbf{E \neq \emptyset}$\\
+\textbf{(a) $\mathbf{\inf(E) \le x \le \sup(E)}$}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \draw[gray!80!black] (-4.5, 0) -- (4.5, 0);
+
+    \fill[blue!15] (-3.2, -0.15) rectangle (3.2, 0.15);
+    \node[above, text=blue!80!black, font=\bfseries] at (0, 0.2) {$E$};
+
+    \draw[thick, gray!80!black] (-3.2, 0.4) -- (-3.2, -0.4);
+    \node[below, font=\bfseries] at (-3.2, -0.4) {$\inf(E)$};
+
+    \draw[thick, gray!80!black] (3.2, 0.4) -- (3.2, -0.4);
+    \node[below, font=\bfseries] at (3.2, -0.4) {$\sup(E)$};
+
+    \fill[cyan!60!blue] (-1.2, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries] at (-1.2, 0) {$x_1$};
+    
+    \fill[cyan!60!blue] (0.3, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries] at (0.3, 0) {$x_2$};
+    
+    \fill[cyan!60!blue] (2.2, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries] at (2.2, 0) {$x_3$};
+    \draw[->, thick, orange!90!black, >=stealth] (-3.2, 0.35) -- (-1.2, 0.35) node[midway, above, font=\bfseries] {$\inf \le x$};
+    \draw[->, thick, green!60!black, >=stealth] (2.2, 0.35) -- (3.2, 0.35) node[midway, above, font=\bfseries] {$x \le \sup$};
+\end{tikzpicture}
+\end{center}
+Theo definition 5.5.5 \& definition 5.5.10:
+\begin{itemize}
+    \item $\sup(E)$ là chặn trên của $E$, nên mọi phần tử $x \in E$ đều phải thỏa $x \leq \sup(E)$.
+    \item $\inf(E)$ là chặn dưới của $E$, nên mọi phần tử $x \in E$ đều phải thỏa $x \geq \inf(E)$.
+\end{itemize}
+\textbf{(b) Nếu $M$ là chặn trên $\rightarrow \sup(E) \le M$}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, gray!80!black] (-4.5, 0) -- (6.5, 0);
+
+    \fill[blue!15] (-3.5, -0.15) rectangle (1.5, 0.15);
+    \node[above, text=blue!80!black, font=\bfseries] at (-1, 0.2) {$E$};
+
+    \draw[thick, gray!80!black] (-3.5, 0.4) -- (-3.5, -0.4);
+    \node[below, font=\bfseries] at (-3.5, -0.4) {$\inf(E)$};
+
+    \draw[thick, gray!80!black] (1.5, 0.4) -- (1.5, -0.4);
+    \node[below, font=\bfseries] at (1.5, -0.4) {$\sup(E)$};
+    \node[below, font=\bfseries, text=gray!80!black] at (1.5, -0.9) {nhỏ nhất};
+
+    \draw[thick, green!50!black] (4.2, 0.4) -- (4.2, -0.4);
+    \node[below, font=\bfseries, text=green!50!black] at (4.2, -0.4) {$M_1$};
+    \node[below, font=\bfseries, text=green!50!black] at (4.2, -0.9) {chặn trên bất kỳ};
+
+    \draw[thick, green!50!black] (5.7, 0.4) -- (5.7, -0.4);
+    \node[below, font=\bfseries, text=green!50!black] at (5.7, -0.4) {$M_2$};
+
+    \draw[->, thick, green!50!black, >=stealth] (1.55, 0.3) -- (4.15, 0.3) node[midway, above, font=\bfseries] {$\sup(E) \le M_1$};
+\end{tikzpicture}
+\end{center}
+\textbf{Giả sử ngược lại:} $\sup(E) > M$. Vì $\sup(E)$ là chặn trên nhỏ nhất, mọi chặn trên đều lớn hơn hoặc bằng $\sup(E)$, mà $M < \sup(E)$ tức $M$ nhỏ
+hơn chặn trên nhỏ nhất -- Mâu thuẫn với việc M là chặn trên.\\
+$\Rightarrow$ $\sup(E) \le M$
+
+\textbf{( c ) nếu $M$ là chặn dưới $\rightarrow M \le \inf(E)$}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \draw[->, gray!80!black] (-6.5, 0) -- (5.5, 0);
+
+    \fill[blue!15] (-0.5, -0.15) rectangle (4.5, 0.15);
+    \node[above, text=blue!80!black, font=\bfseries] at (2, 0.2) {$E$};
+
+    \draw[thick, orange!90!black] (-5.5, 0.4) -- (-5.5, -0.4);
+    \node[below, font=\bfseries, text=orange!90!black] at (-5.5, -0.4) {$N_2$};
+
+    \draw[thick, orange!90!black] (-3.2, 0.4) -- (-3.2, -0.4);
+    \node[below, font=\bfseries, text=orange!90!black] at (-3.2, -0.4) {$N_1$};
+    \node[below, font=\bfseries, text=orange!90!black] at (-3.2, -0.9) {chặn dưới bất kỳ};
+
+    \draw[thick, gray!80!black] (-0.5, 0.4) -- (-0.5, -0.4);
+    \node[below, font=\bfseries] at (-0.5, -0.4) {$\inf(E)$};
+    \node[below, font=\bfseries, text=gray!80!black] at (-0.5, -0.9) {lớn nhất};
+
+    \draw[thick, gray!80!black] (4.5, 0.4) -- (4.5, -0.4);
+    \node[below, font=\bfseries] at (4.5, -0.4) {$\sup(E)$};
+
+    \draw[->, thick, orange!90!black, >=stealth] (-3.15, 0.3) -- (-0.55, 0.3) node[midway, above, font=\bfseries] {$N_1 \le \inf(E)$};
+
+\end{tikzpicture}
+\end{center}
+\textbf{Giả sử ngược lại:} $\inf(E) < M$. Vì $inf(E)$ là chặn dưới lớn nhất, mọi chặn dưới đều nhỏ hơn hoặc bằng $inf(E)$, mà $M > \inf(E)$ tức $M$ lớn hơn chặn dưới lớn nhất -- Mâu thuẫn với việc M là chặn dưới.\\
+$\Rightarrow$ $\inf(E) \le M$
+
+\subsection*{Exercise 6.3.1}
+\begin{ex}
+    Chứng minh khẳng định được đưa ra trong example 6.3.4.
+
+    Cụ thể: Cho dãy số $(a_n)_{n=1}^{\infty}$ với $a_n := \frac{1}{n}$ thì dãy là $1, \frac{1}{2}, \frac{1}{3},\dots$. Khi đó tập hợp $\{a_n : n \ge 1\}$ là tập đếm được $\{1, \frac{1}{2}, \frac{1}{3},\dots\}$. 
+    Hãy chứng minh rằng $\sup(a_n)_{n=1}^{\infty} = 1$ và $\inf(a_n)_{n=1}^{\infty} = 0$.
+\end{ex}
+\subsubsection*{Chứng minh}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!80!black] (-2, 0) -- (10, 0);
+
+    \draw[thick, gray!80!black] (0, 0.3) -- (0, -0.3);
+    \node[below left=2pt, font=\bfseries] at (0, 0) {$0$};
+
+    \draw[dashed, thick, red!60] (0,0) circle (0.25);
+    \node[above=8pt, font=\bfseries, text=gray!80!black] at (0, 0) {$\dots$};
+
+    \fill[cyan!60!blue] (4, 0) circle (3.5pt);    \node[above=6pt, font=\bfseries, text=cyan!60!blue] at (4, 0) {$a_2$};
+    \fill[cyan!60!blue] (2.66, 0) circle (3pt);   \node[above=6pt, font=\bfseries, text=cyan!60!blue] at (2.66, 0) {$a_3$};
+    \fill[cyan!60!blue] (2, 0) circle (2.5pt);    \node[above=6pt, font=\bfseries, text=cyan!60!blue] at (2, 0) {$a_4$};
+    \fill[cyan!60!blue] (1.6, 0) circle (2pt);
+    \fill[cyan!60!blue] (1.33, 0) circle (1.5pt);
+    \fill[cyan!60!blue] (1.14, 0) circle (1.2pt);
+    \fill[cyan!60!blue] (1, 0) circle (1pt);
+    \fill[cyan!60!blue] (0.88, 0) circle (0.8pt);
+    \fill[cyan!60!blue] (0.8, 0) circle (0.6pt);
+
+    \fill[green!60!black] (8, 0) circle (4.5pt);
+    \node[above=6pt, font=\bfseries, text=green!60!black] at (8, 0) {$a_1$};
+    \node[below=6pt, font=\bfseries, text=gray!80!black] at (8, 0) {$1$};
+
+    \node[anchor=north, align=center] at (0, -0.6) {
+        \textcolor{orange!90!black}{\bfseries tiến về 0, không chạm} \\
+        \textcolor{orange!90!black}{\bfseries $\inf\limits_{n \ge 1} = 0$} \\
+        \textcolor{red!70!black}{\bfseries $\min\limits_{n \ge 1}$: không có} \\
+        \textcolor{red!70!black}{\bfseries ($\notin$ dãy)}
+    };
+
+    \node[anchor=north, align=center] at (8, -0.6) {
+        \textcolor{green!60!black}{\bfseries $\sup\limits_{n \ge 1} a_n = 1$} \\
+        \textcolor{green!60!black}{\bfseries $\max\limits_{n \ge 1} a_n = 1$} \\
+        \textcolor{green!60!black}{\bfseries ($= a_1 \in$ dãy)}
+    };
+
+\end{tikzpicture}
+\end{center}
+
+\textbf{C/M: $\sup(a_n)_{n=1}^{\infty} = 1$}
+
+\textbf{1 là chặn trên:} Với mọi $n \ge 1$
+\begin{center}
+    $a_n = \frac{1}{n} \le \frac{1}{1} = 1$
+\end{center}
+
+\textbf{$1$ là chặn trên nhỏ nhất:} Giả sử có $M < 1$ là chặn trên. Nhưng $a_1 = 1 > M$, tức $M$ không chặn được $a_1$ (vô lý vì chặn trên không chặn được $a_1 = 1$ trong tập hợp)
+$\Rightarrow \sup(a_n)_{n=1}^{\infty}=1$ và max $a_n = 1$\\
+\vspace{0.4cm}
+\textbf{C/M: $\inf(a_n)_{n=1}^{\infty} = 0$}
+
+\textbf{0 là chặn dưới:} Với mọi $n \ge 1$
+\begin{center}
+    $a_n = \frac{1}{n} > 0$
+\end{center}
+
+\textbf{0 là chặn dưới lớn nhất:} Giả sử $M > 0$, theo hệ quả của tính chất Archimedean (exercise 5.4.4), đối với bất kì số thực dương $M$ nào,
+luôn tồn tại một số nguyên dương $n$ sao cho $M > \frac{1}{n} > 0$.\\
+Tuy nhiên, $\frac{1}{n}$ lại là phần tử thuộc tập $E$, việc $M > \frac{1}{n}$ lại mâu thuẫn với việc $M$ là chặn dưới của $E$.\\
+Vì vậy, $M > 0$ là sai. Ta kết luận $M \le 0$ và suy ra $\inf(a_n)_{n=1}^{\infty} = 0$\\
+Tuy nhiên, $\frac{1}{n} = 0 \rightarrow n = \infty$ Vậy không tồn tại $n \in \mathbb{N}$ nào thỏa đồng nghĩa không tồn tại giá trị nhỏ nhất.
+
+\subsection*{Exercise 6.3.2}
+\begin{ex}
+    Chứng minh Proposition 6.3.6
+
+    Cụ thể chứng minh 3 tính chất của số thực mở rộng $x := \sup(a_n)_{n=m}^{\infty}$ đối với một dãy số thực $(a_n)_{n=m}^{\infty}$
+    \begin{enumerate}
+        \item $a_n \le x$ với mọi $n \ge m$.
+        \item Nếu $M \in \overline{\mathbb{R}}$ là một cận trên của $a_n$ (tức là $a_n \le M$ với mọi $n \ge m$) thì $x \le M$.
+        \item Với mọi số thực mở rộng $y < x$, luôn tồn tại ít nhất một $n \ge m$ sao cho $y < a_n \le x$.
+    \end{enumerate}
+\end{ex}
+\subsubsection*{Ý tưởng}
+Dựa vào Definition 6.3.1, trong đó chỉ ra việc lấy supremum của một dãy số là lấy supremum của tập hợp chứa các phần tử của dãy
+\begin{center}
+    $x = \sup(E)$ với tập $E = \{a_n : n \ge m\}$
+\end{center}
+Từ đó áp dụng tính chất của supremum trên tập hợp đã chứng minh ở Theorem 6.2.11.
+\subsubsection*{Chứng minh}
+\textbf{1. C/M $a_n \le x$ với mọi $n \ge m$}
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!80!black] (-1, 0) -- (9, 0);
+
+    \fill[cyan!60!blue] (1, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries, text=gray!80!black] at (1, 0) {$a_m$};
+    
+    \fill[cyan!60!blue] (3, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries, text=gray!80!black] at (3, 0) {$a_{m+1}$};
+    
+    \fill[cyan!60!blue] (5, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries, text=gray!80!black] at (5, 0) {$a_{m+2}$};
+    
+    \fill[cyan!60!blue] (6.5, 0) circle (3pt);
+    \node[below=8pt, font=\bfseries, text=gray!80!black] at (6.5, 0) {$a_{m+3}$};
+
+    \draw[thick, red!80!black, line width=1.5pt] (7.5, -0.3) -- (7.5, 0.3);
+    \node[above=2pt, font=\bfseries] at (8, 0.3) {$x = \sup$};
+
+    \draw[->, dashed, thick, cyan!60!blue, >=stealth] (6.6, 0.15) -- (7.4, 0.15) 
+        node[midway, above, font=\bfseries, text=gray!80!black] {$\le x$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+    \item Theo Definition 6.2.11(a), đối với một tập hợp $E \subseteq \overline{\mathbb{R}}$, thì mọi phần tử thuộc tập $E$ đều nhỏ hơn hoặc bằng $\sup(E)$.
+    \item Với $n \ge m$ ta có $a_n \in E$, nên ta suy ra được $a_n \le x$
+\end{itemize}
+\textbf{2. C/M nếu $M \in \overline{\mathbb{R}}$ là một chặn trên thì $x \le M$}
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!80!black] (-1, 0) -- (10, 0);
+
+    \fill[cyan!60!blue] (2, 0) circle (3pt);
+    \fill[cyan!60!blue] (4, 0) circle (3pt);
+    \fill[cyan!60!blue] (5.5, 0) circle (3pt);
+
+    \draw[thick, red!80!black, line width=1.5pt] (6.5, -0.3) -- (6.5, 0.3);
+    \node[above=2pt, font=\bfseries] at (6.5, 0.3) {$x = \sup$};
+
+    \draw[thick, green!50!black, line width=1.5pt] (8.8, -0.3) -- (8.8, 0.3);
+    \node[above=2pt, font=\bfseries] at (8.8, 0.3) {$M$};
+
+    \draw[->, dashed, thick, red!80!black, >=stealth] (6.5, 0.05) -- (8.7, 0.05) 
+        node[midway, above=2pt, font=\bfseries, text=gray!80!black] {$x \le M$};
+
+    \draw[->, dashed, thick, green!50!black, >=stealth] (5, -0.6) -- (8.7, -0.6) 
+        node[midway, fill=white, font=\bfseries, text=gray!80!black] {$a_n \le M \text{ với mọi } n$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+    \item Giả sử $M$ là chặn trên của dãy, thì $a_n \le M$ với mọi $n \ge m$. Theo đó, $M$ cũng là chặn trên của tập $E$.
+    \item Theo Theorem 6.2.11(b): $x = \sup(E) \le M$
+\end{itemize}
+\textbf{3. C/M với mọi $y < x$, tồn tại ít nhất một $n \ge m$ sao cho $y < a_n \le x$}
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!80!black] (0, 0) -- (11, 0);
+
+    \fill[blue!15] (5, -0.15) rectangle (8.5, 0.15);
+    \node[above, font=\bfseries, text=gray!80!black] at (6.75, 0.2) {vùng $(y, x]$};
+
+    \draw[dashed, thick, orange!90!black, line width=1.2pt] (5, -0.3) -- (5, 0.3);
+    \node[above=2pt, font=\bfseries] at (5, 0.3) {$y$};
+
+    \draw[thick, red!80!black, line width=1.5pt] (8.5, -0.3) -- (8.5, 0.3);
+    \node[above=2pt, font=\bfseries] at (8.5, 0.3) {$x = \sup$};
+
+    \filldraw[fill=cyan!60!blue, draw=white, line width=1pt] (7.2, 0) circle (3.5pt);
+    \node[below=6pt, font=\bfseries, text=gray!80!black] at (7.2, 0) {$a_n$};
+
+    \draw[->, thick, orange!90!black, >=stealth] (5, -0.8) -- (7.1, -0.8) 
+        node[midway, below, font=\bfseries] {$y < a_n$};
+
+    \draw[->, thick, red!80!black, >=stealth] (7.3, -0.8) -- (8.5, -0.8) 
+        node[midway, below, font=\bfseries] {$a_n \le x$};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+    \item Ta đã có $a_n \le x$ với mọi n, cần tìm được $n$ thỏa $y < a_n$.
+    \item Chứng minh phản chứng: Giả sử không tồn tại $n$ thỏa $y < a_n$, tức: $a_n \le y \forall n \ge m$
+    \item Thì có nghĩa $y$ là chặn trên của $E$ (theo Definition 6.2.11(b)) ta có $\sup(E) \le y$ $x \le y$. Tuy nhiên nó lại mâu thuẫn với giả thiết đề bài $y < x$
+    \item Vậy ta kết luận giả thiết phản chứng là sai, nên chắc chắn phải tồn tại ít nhất một $n \ge m$ để $a_n > y$.
+    \item Mà \textbf{ý 1} $a_n \le x$ nên $y < a_n \le x$.
+\end{itemize}
+\subsection*{Exercise 6.3.3}
+\begin{ex}
+    Chứng minh Proposition 6.3.8
+
+    Cụ thể chứng minh dãy đơn điệu bị chặn thì hội tụ. Cho $(a_n)_{n=m}^\infty$ là một dãy số thực có chặn trên hữu hạn $M \in \mathbb{R}$, và dãy cũng \textbf{tăng} (tức là $a_{n+1} \ge a_n$ với mọi $n \ge m$). Khi đó $(a_n)_{n=m}^\infty$ \textbf{hội tụ}, và cụ thể:
+    \[
+    \lim_{n \to \infty} a_n = \sup(a_n)_{n=m}^\infty \le M
+    \]
+    Tương tự, nếu dãy \textbf{bị chặn dưới} và \textbf{giảm} ($a_{n+1} \le a_n$) thì hội tụ và giới hạn bằng infimum. Một dãy \textbf{đơn điệu} hội tụ khi và chỉ khi nó bị chặn.
+\end{ex}
+\subsubsection*{Ý tưởng}
+Đầu tiên chứng minh $\sup(a_n)_{n=m}^{\infty} \le M$ sử dụng Prop 6.3.6 ý số 2.\\
+Tiếp theo chứng minh $\lim_{n \rightarrow\infty}a_n = \sup(a_n)_{n=m}^{\infty}$ sử dụng Prop 6.3.6 như trên.
+\subsubsection*{Chứng minh}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \fill[green!20!black, opacity=0.15] (6.5, -0.2) rectangle (8.5, 0.2);
+
+    \draw[->, thick, gray!80!black] (-1, 0) -- (10, 0);
+
+    \draw[thick, green!50!black, line width=1.5pt] (8.5, -0.4) -- (8.5, 0.4);
+    \node[above, font=\bfseries] at (8.5, 0.4) {$\mathbf{M}$};
+    \node[below, font=\bfseries, text=gray!80!black] at (8.5, -0.4) {chặn trên};
+
+    \draw[thick, red!70!black, line width=1.5pt] (6.5, -0.4) -- (6.5, 0.4);
+    \node[above, font=\bfseries] at (6.5, 0.4) {$\mathbf{\sup}$};
+    \node[below, font=\bfseries, text=gray!80!black] at (6.5, -0.4) {= giới hạn};
+
+    \node[below, font=\bfseries, text=gray!80!black] at (7.5, -1.1) {$\sup \le M$};
+
+    \fill[cyan!60!blue] (0.5, 0) circle (3.5pt); \node[above=8pt, font=\bfseries, text=gray!80!black] at (0.5, 0) {$a_m$};
+    \fill[cyan!60!blue] (2.2, 0) circle (3.5pt); \node[above=8pt, font=\bfseries, text=gray!80!black] at (2.2, 0) {$a_{m+1}$};
+    \fill[cyan!60!blue] (4.0, 0) circle (3.5pt); \node[above=8pt, font=\bfseries, text=gray!80!black] at (4.0, 0) {$a_{m+2}$};
+    \fill[cyan!60!blue] (5.3, 0) circle (3pt);
+    \fill[cyan!60!blue] (6.0, 0) circle (2.5pt);
+    \fill[cyan!60!blue] (6.3, 0) circle (2pt);
+    \fill[cyan!60!blue] (6.4, 0) circle (1.5pt);
+
+    \draw[->, thick, cyan!60!blue, >=stealth] (0.7, 0) -- (2.0, 0);
+    \draw[->, thick, cyan!60!blue, >=stealth] (2.4, 0) -- (3.8, 0);
+    \draw[->, thick, cyan!60!blue, >=stealth] (4.2, 0) -- (5.1, 0);
+    \draw[->, thick, cyan!60!blue, >=stealth] (5.5, 0) -- (5.8, 0);
+
+    \node[below, font=\bfseries, text=gray!80!black] at (3.5, -0.7) {dãy tăng: $a_m \le a_{m+1} \le a_{m+2} \le \dots \rightarrow \sup$};
+\end{tikzpicture}
+\end{center}
+Đặt $L := \sup(a_n)_{n=m}^{\infty}$\\
+\textbf{1. C/M $L \le M$}
+Vì $M$ là chặn trên của dãy, tức $a_n \le M$ với mọi $n \ge m$, theo Prop 6.3.2 ý số 2:
+\begin{center}
+    $L = \sup(a_n)_{n=m}^{\infty} \le M$
+\end{center}
+\textbf{2. C/M $\lim_{n\rightarrow \infty}a_n = L$}
+\begin{itemize}
+    \item Theo Definition 6.1.5 sự hội tụ, ta cần chứng minh với mọi số thực $\varepsilon > 0$, tồn tại $N \ge m$ sao cho $|a_n - L| \le \varepsilon$ với mọi $n \ge N$.
+    \item Xét giá trị $L - \varepsilon$, vì $\varepsilon > 0$ nên  $L - \varepsilon < L$.
+    \item Theo Prop 6.3.6, nếu có giá trị nào nhỏ hơn $L$ đều không phải là cận trên, do đó tồn tại ít nhất một $N \ge m$ sao cho $L - \varepsilon < a_N \le L$.
+    \item Theo giả thiết, $(a_n)_{n=m}^{\infty}$ là một dãy tăng, nên phần tử đứng sau luôn lớn hơn phần tử đứng trước, tức $n \ge N$ nên luôn có $a_n \ge a_N$.
+    \item Từ đó ta có: 
+    \begin{center}
+        $L - \varepsilon < a_N \le a_n \le L < L + \varepsilon$
+    \end{center}
+\end{itemize}
+Hay: $L - \varepsilon < a_n < L + \varepsilon$. Tức là $|a_n - L| \le \varepsilon$  $\forall n \ge N$
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \fill[red!30!black, opacity=0.15] (5.5, -0.25) rectangle (7.5, 0.25);
+
+    \draw[->, thick, gray!80!black] (-1, 0) -- (10, 0);
+
+    \draw[dashed, thick, green!50!black, line width=1.2pt] (8.5, -0.4) -- (8.5, 0.4);
+    \node[above, font=\bfseries] at (8.5, 0.4) {$\mathbf{M}$};
+
+    \draw[thick, red!70!black, line width=1.5pt] (6.5, -0.4) -- (6.5, 0.4);
+    \node[above, font=\bfseries] at (6.5, 0.4) {$\mathbf{\sup = L}$};
+
+    \draw[dashed, thick, red!70!black] (5.5, -0.4) -- (5.5, 0.3);
+    \node[above left, font=\bfseries, text=gray!80!black] at (5.5, 0.2) {$L-\varepsilon$};
+    
+    \draw[dashed, thick, red!70!black] (7.5, -0.4) -- (7.5, 0.3);
+    \node[above right, font=\bfseries, text=gray!80!black] at (7.5, 0.2) {$L+\varepsilon$};
+
+    \foreach \x in {0.5, 2.5, 4.0, 5.2, 6.0, 6.25, 6.4} {
+        \fill[cyan!60!blue] (\x, 0) circle (3.5pt);
+    }
+
+    \draw[->, dashed, thick, cyan!60!blue, >=stealth] (2.5, -0.5) -- (6.0, -0.5);
+    \node[below, font=\bfseries, text=gray!80!black] at (4.25, -0.6) {$a_n \to L \text{ khi } n \to \infty$};
+
+    \node[below, font=\bfseries, text=gray!80!black] at (4.25, -1.2) {Từ $N$ đủ lớn trở đi, mọi $a_n$ đều nằm trong dải $(L-\varepsilon, L+\varepsilon)$};
+
+\end{tikzpicture}
+\end{center}
+\subsubsection*{Tương tự dãy giảm bị chặn dưới}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw[->, thick, gray!80!black] (-1, 0) -- (10, 0);
+
+    \draw[dashed, thick, green!50!black, line width=1.2pt] (1.5, -0.4) -- (1.5, 0.4);
+    \node[above, font=\bfseries] at (1.5, 0.4) {$\mathbf{M}$};
+    \node[below, font=\bfseries, text=gray!80!black] at (1.5, -0.4) {chặn dưới};
+
+    \draw[thick, red!70!black, line width=1.5pt] (3.5, -0.4) -- (3.5, 0.4);
+    \node[above, font=\bfseries] at (3.5, 0.4) {$\mathbf{\inf = L}$};
+
+    \fill[orange!90!black] (8.5, 0) circle (3.5pt); \node[above=8pt, font=\bfseries, text=gray!80!black] at (8.5, 0) {$a_m$};
+    \fill[orange!90!black] (7.0, 0) circle (3.5pt);
+    \fill[orange!90!black] (5.5, 0) circle (3.5pt);
+    \fill[orange!90!black] (4.5, 0) circle (3.5pt);
+    \fill[orange!90!black] (4.0, 0) circle (3pt);
+    \fill[orange!90!black] (3.7, 0) circle (2.5pt);
+    \fill[orange!90!black] (3.6, 0) circle (2pt);
+
+    \draw[<-, thick, orange!90!black, >=stealth] (7.2, 0) -- (8.3, 0);
+    \draw[<-, thick, orange!90!black, >=stealth] (5.7, 0) -- (6.8, 0);
+    \draw[<-, thick, orange!90!black, >=stealth] (4.7, 0) -- (5.3, 0);
+    \draw[<-, thick, orange!90!black, >=stealth] (4.2, 0) -- (4.3, 0);
+
+    \node[below, font=\bfseries, text=gray!80!black] at (6.0, -0.7) {dãy giảm: $a_m \ge a_{m+1} \ge \dots \rightarrow \inf$};
+
+\end{tikzpicture}
+\end{center}
+\newpage
+\section{Continuous Functions on $\mathbb{R}$}
+\subsection{HW5. Supsets of the Real Line \& The Algebra of Real-Valued Functions}
+\subsection*{Exercise 9.1.1}
+\begin{ex}
+    Chứng minh Lemma 9.1.11
+    Cho $X, Y \subseteq \mathbb{R}$ tùy ý, khi đó:
+    \begin{itemize}
+        \item $X \subseteq \overline{X}$
+        \item $\overline{X \cup Y} = \overline{X} \cup  \overline{Y}$
+        \item $\overline{X \cap Y} \subseteq \overline{X} \cap  \overline{Y}$
+        \item Nếu $X \subseteq Y$ thì $\overline{X} \subseteq \overline{Y}$
+    \end{itemize}
+\end{ex}
+\subsection*{Ý tưởng}
+Dùng Definiton 9.1.10 (Closure): Bao đóng $\overline{X}$ của một tập $X$ là tập hợp chứa tất cả các adherence-point của $X$.
+Dùng Definition 9.1.5 (Điểm bám dính $\epsilon$) và Definition 9.1.8 (Điểm dính - Adherence point). Theo định nghĩa, một điểm $x \in \mathbb{R}$ thuộc bao đóng $\overline{X}$
+iff $\forall \epsilon > 0, \exists$ ít nhất một $y \in X$ sao cho $|x - y| \le \epsilon$.
+\subsection*{Chứng minh}
+\subsubsection*{1. Chứng minh $X \subseteq \overline{X}$}
+Chọn phần tử $x \in X$ bất kì. Ta cần chứng minh $x \in \overline{X}$, hay chứng minh $x$ là điểm dính của $X$ (Definition 9.1.8).\\
+$\forall \epsilon > 0$, ta cần tìm $y \in X$ sao cho $|x - y| \le \epsilon$. Chọn $y := x$, thì khi đó $y \in X$ và $|x - y| = 0 \le \epsilon$.\\
+Vậy $x \in \overline{X}$, suy ra $X \subseteq \overline{X}$.
+\subsubsection*{2. Chứng minh $\overline{X \cup Y} = \overline{X} \cup  \overline{Y}$}
+\textbf{Chứng minh $\overline{X} \cup \overline{Y} \subseteq \overline{X \cup Y}$}\\
+Lấy một điểm $x \in \overline{X} \cup \overline{Y}$ bất kỳ. Điều này có nghĩa là hoặc $x \in \overline{X}$, hoặc $x \in \overline{Y}$.
+
+\textbf{Trường hợp 1} Xét $x \in \overline{X}$:\\
+Vì $x$ là điểm dính của $X$, nên với mọi $\epsilon > 0$, luôn tồn tại một phần tử $z \in X$ sao cho $|x - z| \le \epsilon$.\\
+Vì $z$ nằm trong $X$, nên hiển nhiên $z$ cũng nằm trong $X \cup Y$.\\
+Vậy, với mọi $\epsilon > 0$, luôn tồn tại $z \in X \cup Y$ sao cho $|x - z| \le \epsilon$. Áp dụng Defintion 9.1.10, ta thấy $x$ cũng là điểm dính của tập $X \cup Y$, suy ra $x \in \overline{X \cup Y}$.
+
+\textbf{Trường hợp 2} ($x \in \overline{Y}$):\\
+Lập luận hoàn toàn tương tự, với mọi $\epsilon > 0$, ta tìm được $z \in Y$ thỏa mãn $|x - z| \le \epsilon$, và vì $z \in Y$ nên $z \in X \cup Y$. Ta cũng suy ra $x \in \overline{X \cup Y}$.
+
+Dù ở trường hợp nào thì ta cũng thu được $x \in \overline{X \cup Y}$. 
+
+Vậy:
+$$ \overline{X} \cup \overline{Y} \subseteq \overline{X \cup Y} $$
+
+\textbf{Chiều 2:} Chứng minh $\overline{X \cup Y} \subseteq \overline{X} \cup \overline{Y}$
+
+Lấy một điểm $x \in \overline{X \cup Y}$ bất kỳ. Giả sử ngược lại rằng $x$ không thuộc $\overline{X} \cup \overline{Y}$ nên $x \notin \overline{X}$ và $x \notin \overline{Y}$.
+
+Vì $x \notin \overline{X}$, nên $x$ không đủ tiêu chuẩn làm điểm dính của $X$. Phủ định Definition 9.1.5, bắt buộc phải tồn tại một khoảng cách $\epsilon_1 > 0$ sao cho không tồn tại $z \in X$ để $|x - z| \le \epsilon_1$.
+
+Hoàn toàn tương tự, vì $x \notin \overline{Y}$, cũng tồn tại một khoảng cách $\epsilon_2 > 0$ sao cho không tồn tại $z \in Y$ để $|x - z| \le \epsilon_2$.
+
+Bây giờ, ta chọn $\epsilon$ là khoảng cách nhỏ hơn trong hai khoảng cách trên: $\epsilon = \min(\epsilon_1, \epsilon_2)$. Rõ ràng $\epsilon > 0$.
+
+Hãy xét khoảng cách $\epsilon$ này. Lấy một phần tử $z$ bất kỳ thuộc tập $X \cup Y$:
+\begin{itemize}
+    \item Nếu $z \in X$, thì khoảng cách $|x - z| > \epsilon_1 \ge \epsilon$.
+    \item Nếu $z \in Y$, thì khoảng cách $|x - z| > \epsilon_2 \ge \epsilon$.
+\end{itemize}
+
+Như vậy, với $\epsilon > 0$ này, không có bất kỳ phần tử $z$ nào trong $X \cup Y$ thỏa mãn $|x - z| \le \epsilon$. Điều này chứng tỏ $x$ không bám dính $\epsilon$ với $X \cup Y$, nên $x$ không thể là điểm dính của $X \cup Y$. Tức là $x \notin \overline{X \cup Y}$.
+
+Nhưng điều này mâu thuẫn hoàn toàn với $x \in \overline{X \cup Y}$.
+
+Sự mâu thuẫn này chứng minh rằng giả thiết phản chứng là sai. Vậy bắt buộc phải có $x \in \overline{X} \cup \overline{Y}$, dẫn đến kết luận:
+$$\overline{X \cup Y} \subseteq \overline{X} \cup \overline{Y}$$
+
+\subsubsection*{4. Chứng minh Nếu $X \subseteq Y$ thì $\overline{X} \subseteq \overline{Y}$}
+Giả sử $X \subseteq \overline{X}$. Cần lấy $x \in \overline{X}$ bất kì, chứng minh $x \in \overline{Y}$.
+
+Lấy một điểm $x \in \overline{X}$ bất kì, theo Definition 9.1.10, $x$ là điểm dính của $X$, tức $\forall \epsilon > 0$, tồn tại $y \in X$ sao cho $|x - y| \le \epsilon$.
+
+Và vì $y \in X$ mà $X \subseteq Y$ nên $y \in Y$. Vậy $\forall \epsilon > 0$, tồn tại $y \in Y$ sao cho $|x - y| \le \epsilon$.\\
+Tức $x$ là điểm dính của $Y$, hay $x \in \overline{Y}$. Vậy $\overline{X} \subseteq \overline{Y}$.
+\subsubsection*{3. Chứng minh $\overline{X \cap Y} \subseteq \overline{X} \cap  \overline{Y}$}
+Vì $X \cap Y \subseteq X$ và $X \cap Y \subseteq Y$, áp dụng (4):
+
+$$ X \cap Y \subseteq X \Rightarrow \overline{X \cap Y} \subseteq \overline{X} $$
+
+$$ X \cap Y \subseteq Y \Rightarrow \overline{X \cap Y} \subseteq \overline{Y} $$
+Giao hai điều trên:
+
+$$ \overline{X \cap Y} \subseteq \overline{X} \cap \overline{Y} $$
+
+\subsection*{Exercise 9.1.2}
+\begin{ex}
+    Chứng minh Lemma 9.1.13
+    \begin{itemize}
+        \item $\overline{\mathbb{N}} = \mathbb{N}$
+        \item $\overline{\mathbb{Z}} = \mathbb{Z}$
+        \item $\overline{\mathbb{Q}} = \mathbb{R}$
+        \item $\overline{\mathbb{R}} = \mathbb{R}$
+        \item $\overline{\emptyset} = \emptyset$
+    \end{itemize}
+\end{ex}
+
+\subsection*{Chứng minh}
+\subsubsection*{Chứng minh $\overline{\mathbb{Z}} = \mathbb{Z}$}
+Hay ta chứng minh mọi điểm dính $x \in \overline{\mathbb{Z}}$ đều bắt buộc phải là số nguyên ($x \in \mathbb{Z}$).\\
+\textbf{Chứng minh phản chứng:}
+
+Giả sử tồn tại một điểm dính $x \in \overline{\mathbb{Z}}$ nhưng $x$ không phải là số nguyên ($x \notin \mathbb{Z}$).
+
+Theo Excercise 5.4.3, đối với mọi số thực $x$, luôn tồn tại duy nhất một số nguyên $n$ sao cho $n \le x < n + 1$.
+
+Vì giả sử $x \notin \mathbb{Z}$, nên $x$ không thể bằng $n$. Nên $n < x < n + 1$.
+
+Bây giờ, khoảng cách từ $x$ đến số nguyên gần nhất ở bên trái là $x - n > 0$, và khoảng cách đến số nguyên gần nhất ở bên phải là $(n + 1) - x > 0$.
+
+Ta chọn $\epsilon$ là một nửa của khoảng cách ngắn hơn trong hai khoảng cách trên: 
+$$ \epsilon = \frac{\min(x - n, n + 1 - x)}{2} $$
+
+Rõ ràng $\epsilon > 0$. Với sai số $\epsilon$ nhỏ như thế này, trong phạm vi bán kính $\epsilon$ xung quanh $x$ hoàn toàn không chứa bất kỳ số nguyên nào.
+
+Tuy nhiên, điều này mâu thuẫn trực tiếp với giả thiết ban đầu: $x$ là một điểm dính của $\mathbb{Z}$ (Definition 9.1.10 khi $x \in \overline{\mathbb{Z}}$), đòi hỏi ở mọi sai số $\epsilon > 0$ đều phải bám dính được ít nhất một phần tử của tập hợp.
+
+Suy ra giả thiết phản chứng là sai. Vậy, bắt buộc $x \in \mathbb{Z}$, suy ra $\overline{\mathbb{Z}} \subseteq \mathbb{Z}$.
+Mà theo Definition 9.1.11, $\mathbb{Z} \subseteq \overline{\mathbb{Z}}$. Vậy
+$ \overline{\mathbb{Z}} = \mathbb{Z} $
+
+\subsubsection*{Chứng minh $\overline{\mathbb{N}} = \mathbb{N}$}
+
+Hay ta chứng minh mọi điểm dính $x \in \overline{\mathbb{N}}$ đều phải thuộc $\mathbb{N}$.
+
+\textbf{Chứng minh phản chứng:}\\
+Giả sử tồn tại điểm dính $x \in \overline{\mathbb{N}}$ nhưng $x \notin \mathbb{N}$. Ở đây ta phải chia làm 2 trường hợp:
+
+\begin{itemize}
+    \item \textbf{Trường hợp 1} ($x < 0$): Vì các số tự nhiên $m \in \mathbb{N}$ đều $\ge 0$, nên khoảng cách từ $x$ đến bất kỳ số tự nhiên nào cũng sẽ lớn hơn hoặc bằng giá trị tuyệt đối $|x|$. Ta chỉ cần chọn
+    $ \epsilon = \frac{|x|}{2} > 0 $\\
+    Rõ ràng không có số tự nhiên nào lọt vào bán kính $\epsilon$ này. $x$ không thể là điểm dính.
+    
+    \item \textbf{Trường hợp 2} ($x > 0$): Theo Exercise 5.4.3, vì $x$ là số thực dương và không phải số tự nhiên, $x$ sẽ bị kẹp giữa hai số tự nhiên liên tiếp: $n < x < n + 1$. Hoàn toàn tương tự như khi chứng minh tập $\mathbb{Z}$, ta chọn:
+    $$ \epsilon = \frac{\min(x - n, n + 1 - x)}{2} > 0 $$
+    Sẽ không có số tự nhiên nào nằm trong khoảng cách $\epsilon$ xung quanh $x$. $x$ không thể là điểm dính.
+\end{itemize}
+
+Cả hai trường hợp trên đều mâu thuẫn với giả thiết ban đầu khi $x \in \overline{\mathbb{N}}$. Do đó, $x \in \mathbb{N}$, suy ra $\overline{\mathbb{N}} \subseteq \mathbb{N}$.
+
+Mà theo Lemma 9.1.11, $\mathbb{N} \subseteq \overline{\mathbb{N}}$. Vậy 
+$ \overline{\mathbb{N}} = \mathbb{N} $
+
+\subsubsection*{Chứng minh $\overline{\mathbb{Q}} = \mathbb{R}$}
+
+Ta có, $\mathbb{Q} \subseteq \mathbb{\overline{Q}}$ mà $\mathbb{Q} \subseteq \mathbb{R}$ nên $\overline{\mathbb{Q}} \subseteq \mathbb{R}$.
+Ta cần chứng minh mọi số thực $x \in \mathbb{R}$ đều là điểm dính của $\mathbb{Q}$, tức là $\mathbb{R} \subseteq \overline{\mathbb{Q}}$.
+
+Lấy một số thực $x \in \mathbb{R}$ bất kỳ và một sai số $\varepsilon > 0$ bất kỳ.
+
+Theo Proposition 5.4.14, với 2 số thực $x < y$, luôn tồn tại một số hữu tỉ $q \in \mathbb{Q}$ sao cho $x < q < y$. Vì $\varepsilon > 0$, ta có $x - \varepsilon < x + \varepsilon$. Do đó, chắc chắn tồn tại một số hữu tỉ $q \in \mathbb{Q}$ sao cho $x - \varepsilon < q < x + \varepsilon$.
+
+Nói cách khác, $|x - q| < \varepsilon$. Vì điều này đúng với mọi $\varepsilon > 0$, $x$ là một điểm dính của $\mathbb{Q}$. 
+
+Vậy $\overline{\mathbb{Q}} = \mathbb{R}$
+
+\subsubsection*{Chứng minh$\overline{\mathbb{R}} = \mathbb{R}$}
+Vì $\mathbb{R} \subseteq \overline{\mathbb{R}}$ (Lemma 9.1.11), chỉ cần show $\overline{\mathbb{R}} \subseteq \mathbb{R}$.
+
+Mọi điểm dính của $\mathbb{R}$ đều là một số thực, nên $\overline{\mathbb{R}} \subseteq \mathbb{R}$. Vậy $\overline{\mathbb{R}} = \mathbb{R}$.
+
+\subsubsection*{Chứng minh $\overline{\emptyset} = \emptyset$}
+Giả sử bằng phản chứng rằng tồn tại một phần tử $x \in \overline{\emptyset}$.
+
+Theo định nghĩa điểm dính, với mọi khoảng cách $\varepsilon > 0$, phải tồn tại ít nhất một phần tử $y \in \emptyset$ sao cho $|x - y| \le \varepsilon$.
+
+Tuy nhiên, tập rỗng $\emptyset$ theo định nghĩa không chứa bất kỳ phần tử nào (Axiom 3.3). Do đó, việc tồn tại $y \in \emptyset$ là một điều vô lý.
+
+Vì mâu thuẫn này, không thể có bất kỳ phần tử $x$ nào thuộc $\overline{\emptyset}$. Vậy:
+$ \overline{\emptyset} = \emptyset $
+
+\subsection*{Exercise 9.1.3}
+\begin{ex}
+    Cho ví dụ về hai tập $X, Y \subseteq \mathbb{R}$ sao cho $\overline{X \cap Y} \neq \overline{X} \cap \overline{Y}$.
+\end{ex}
+\textbf{Giải thích:}
+Lemma 9.1.11(3) chỉ ra $\overline{X \cap Y} \subseteq \overline{X} \cap \overline{Y}$, bài này yêu cầu chỉ ra chiều ngược không phải lúc nào cũng luôn đúng.
+\subsubsection*{Ví dụ}
+Cho $X = (0, 1)$ và $Y = (1, 2)$.
+
+\textbf{Tính $\overline{X \cap Y}$:}
+$$ X \cap Y = (0, 1) \cap (1, 2) = \emptyset $$
+$$ \Rightarrow \overline{X \cap Y} = \overline{\emptyset} = \emptyset \{1\}$$
+
+\textbf{Tính $\overline{X} \cap \overline{Y}$:}
+Theo Lemma 9.1.12 (bao đóng của khoảng mở):
+$$ \overline{X} = \overline{(0, 1)} = [0, 1], \quad \overline{Y} = \overline{(1, 2)} = [1, 2] $$
+$$ \Rightarrow \overline{X} \cap \overline{Y} = [0, 1] \cap [1, 2] \{2\} $$
+
+Từ {1} và {2} suy ra:
+$$ \overline{X \cap Y} \neq \overline{X} \cap \overline{Y} (\emptyset \neq [0, 1] \cap [1, 2])$$
+
+\subsection*{Exercise 9.1.4}
+\begin{ex}
+    Chứng minh Lemma 9.1.14\\
+    Cho $X$ là một tập con của $\mathbb{R}$ và $x \in \mathbb{R}$. Khi đó, $x$ là một điểm dính của $X$ iff tồn tại một dãy
+    $(a_n)_{n=m}^\infty$ chỉ gồm các phần tử nằm trong $X$, sao cho dãy hội tụ về $x$.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{Chiều nghịch: Nếu có dãy $(a_n) \subseteq X$ hội tụ về $x$, thì $x$ chắc chắn là điểm dính của $X$.}
+\begin{itemize}
+    \item \textbf{Theo Definition 6.1.5} Vì dãy $(a_n)$ hội tụ về $x$, nên với mọi $\epsilon > 0$ cho trước, sẽ tồn tại một chỉ số $N$ sao cho mọi phần tử từ $a_n$ trở đi đều thỏa mãn $|a_n - x| \le \epsilon$.
+    
+    \item \textbf{So sánh với Definition 9.1.5} Để $x$ là điểm dính thì: với mọi $\epsilon > 0$, ta chỉ cần tìm được \textbf{ít nhất một} phần tử $y \in X$ nằm trong khoảng cách $\epsilon$ so với $x$ (tức là $|x - y| \le \epsilon$).
+    
+    \item \textbf{Kết luận:} Lấy $a_N := y$. Rõ ràng $a_N \in X$ (vì cả dãy nằm trong $X$) và $|a_N - x| \le \epsilon$. Vậy $x$ tự động thỏa mãn định nghĩa điểm dính.
+\end{itemize}
+\textbf{Chiều thuận: Giả sử $x$ là một điểm dính của $X$, ta chứng minh tồn tại một dãy $(a_n)_{n=m}^\infty$ trong $X$ hội tụ về $x$.}
+\begin{itemize}
+    \item Vì $x$ là điểm dính của $X$, theo Definition 9.1.5, với mọi $\epsilon > 0$, tồn tại ít nhất một phần tử $y \in X$ sao cho $|x - y| \le \epsilon$.
+    \item Xét $\epsilon$ sao cho $\epsilon$ ngày càng nhỏ đi. Xét $\frac{1}{n}$ với mọi số tự nhiên $n \ge 1$:
+    \begin{itemize}
+        \item Với $\epsilon = 1$, luôn có ít nhất một điểm trong $X$ cách $x$ tối đa $1$. Ta \textbf{chọn} điểm đó và gọi nó là $a_1$.
+        \item Với $\epsilon = \frac{1}{2}$, luôn có ít nhất một điểm trong $X$ cách $x$ tối đa $\frac{1}{2}$. Ta lại \textbf{chọn} điểm đó và gọi nó là $a_2$.
+        \item \dots
+    \end{itemize}
+    \item Từ đó, ta xây dựng được một dãy $(a_n)_{n=1}^\infty$ trong $X$ sao cho $|x - a_n| \le \frac{1}{n}$ với mọi $n \ge 1$. Mà $|x - a_n| \le \frac{1}{n}$ với khoảng cách càng về 0 khi $n \to \infty$, nên dãy $(a_n)$ hội tụ về $x$.
+\end{itemize}
+
+\subsubsection*{Excercise 9.1.5}
+\begin{ex}
+    Cho $X$ là một tập con của $\mathbb{R}$. Chứng minh rằng $\overline{X}$ là tập đóng (tức là $\overline{\overline{X}} = \overline{X}$). Hơn nữa, chứng minh rằng nếu $Y$ là bất kỳ tập đóng nào chứa $X$, thì $Y$ cũng chứa $\overline{X}$. 
+    Do đó, bao đóng $\overline{X}$ của $X$ là tập đóng nhỏ nhất chứa $X$.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{1. Chứng minh $\overline{\overline{X}} = \overline{X}$}\\
+Definition 9.1.15, một tập hợp được gọi là đóng nếu nó chứa tất cả các điểm dính của nó, hay nói cách khác là nó bằng với bao đóng của chính nó.\\
+Vậy chứng minh $\overline{X}$ là tập đóng nghĩa là chứng minh $\overline{\overline{X}} = \overline{X}$.\\
+Chiều $\overline{X} \subseteq \overline{\overline{X}}$:
+\begin{itemize}
+    \item Theo Lemma 9.1.11 ($X \subseteq \overline{X}$), vậy nếu coi $\overline{X}$ là tập hợp độc lập thì hiển nhiên $\overline{X} \subseteq \overline{\overline{X}}$.
+\end{itemize}
+Chiều $\overline{\overline{X}} \subseteq \overline{X}$: 
+\begin{itemize}
+    \item Giả sử $x \in \overline{\overline{X}}$. Điều này có nghĩa $x$ là một điểm dính của tập $\overline{X}$.
+    \item Theo Definition 9.1.5, với mọi số $\varepsilon > 0$, tồn tại một phần tử $y \in \overline{X}$ sao cho $y$ nằm rất gần $x$, cụ thể là $|x - y| \le \varepsilon/2$.
+    \item Vì $y \in \overline{X}$, bản thân $y$ lại là một điểm dính của tập $X$.
+    \item Do đó, ứng với khoảng cách $\varepsilon/2$ này, phải tồn tại một phần tử $z \in X$ sao cho $|y - z| \le \varepsilon/2$.
+    \item Bây giờ, chúng ta áp dụng bất đẳng thức tam giác để tính khoảng cách từ $x$ đến phần tử $z$ thuộc tập $X$:
+\end{itemize}
+    $$ |x - z| \le |x - y| + |y - z| \le \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon $$
+Vì ta đã lấy một phần tử $x$ bất kỳ thuộc $\overline{\overline{X}}$ và chứng minh được nó thuộc $\overline{X}$, ta có $\overline{\overline{X}} \subseteq \overline{X}$. $\Rightarrow$ Ta có $\overline{\overline{X}} = \overline{X}$. Vậy $\overline{X}$ là một tập đóng.
+
+\textbf{2. Chứng minh $\overline{X}$ là tập đóng nhỏ nhất chứa $X$}\\
+Giả sử $Y$ là một tập đóng bất kỳ chứa $X$, tức là ta có $X \subseteq Y$.
+
+\begin{itemize}
+    \item Vì $Y$ được giả thiết là tập đóng, nên theo định nghĩa, bao đóng của $Y$ phải bằng chính nó: $\overline{Y} = Y$.
+    \item Áp dụng tính chất thứ hai của Lemma 9.1.11 (nếu $X \subseteq Y$, thì $\overline{X} \subseteq \overline{Y}$), từ giả thiết $X \subseteq Y$, ta lập tức suy ra $\overline{X} \subseteq \overline{Y}$.
+    \item Thế $\overline{Y} = Y$ vào quan hệ bao hàm trên, ta thu được kết quả: $\overline{X} \subseteq Y$.
+\end{itemize}
+Từ đó, ta được $\overline{X}$ là một tập đóng chứa $X$ và luôn nằm gọn bên trong bất kỳ tập đóng $Y$ nào khác có chứa $X$. Vậy $\overline{X}$ là tập đóng nhỏ nhất chứa $X$.
+\subsection*{Exercise 9.1.6}
+\begin{ex}
+    Cho $X$ là một tập con bất kì của trục số thực, và $Y$ là tập hợp thỏa mãn điều kiện $X \subseteq Y \subseteq \overline{X}$. Khi đó ta có $\overline{Y} = \overline{X}$.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{1. Chứng minh $\overline{X} \subseteq \overline{Y}$}
+
+Từ giả thiết, ta có $X \subseteq Y$.
+
+Áp dụng Lemma 9.1.11 ($A \subseteq B$ thì $\overline{A} \subseteq \overline{B}$), ta có $\overline{X} \subseteq \overline{Y}$.\\
+\textbf{2. Chứng minh $\overline{Y} \subseteq \overline{X}$}
+
+Từ giả thiết, ta có $Y \subseteq \overline{X}$.
+
+Áp dụng Lemma 9.1.11 ($A \subseteq B$ thì $\overline{A} \subseteq \overline{B}$), ta có $\overline{Y} \subseteq \overline{\overline{X}}$.
+
+Sử dụng kết quả đã chứng minh ở Exercise 9.1.5, ta có $\overline{\overline{X}} = \overline{X}$. Ta có $\overline{Y} \subseteq \overline{X}$.\\
+Từ (1) và (2), ta kết luận $\overline{Y} = \overline{X}$.
+
+\subsection*{Exercise 9.1.7}
+\begin{ex}
+    Cho $n \ge 1$ là một số nguyên dương, và $X_1, X_2,\dots, X_n$ là các tập con đóng của $\mathbb{R}$. Khi đó,
+    $X_1 \cup X_2 \cup \dots \cup X_n$ cũng là một tập đóng.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{Cơ sở quy nạp:}
+
+Trường hợp $n = 1$: Ta có $X_1$, theo giả thiết $X_1$ là một tập đóng, nên mệnh đề hiển nhiên đúng.
+
+Trường hợp $n = 2$: Ta cần chứng minh $X_1 \cup X_2$ là một tập đóng.
+\begin{itemize}
+    \item Theo Definition 9.1.15, một tập hợp $E$ là tập đóng khi $\overline{E} = E$. Vì $X_1$ và $X_2$ là các tập đóng, nên ta có $\overline{X_1} = X_1$ và $\overline{X_2} = X_2$.
+    \item Theo Lemma 9.1.11, $\overline{X \cup Y} = \overline{X} \cup \overline{Y}$, vậy nên ta có $\overline{X_1 \cup X_2} = \overline{X_1} \cup \overline{X_2}$.
+    \item Thế $\overline{X_1} = X_1$ và $\overline{X_2} = X_2$ vào quan hệ trên, ta thu được $\overline{X_1 \cup X_2} = X_1 \cup X_2$. Vậy $X_1 \cup X_2$ là một tập đóng (Theo Definition 9.1.5).
+\end{itemize}
+\textbf{Bước quy nạp:}
+
+Giả sử mệnh đề đúng với $n = k$, tức là $X_1 \cup X_2 \cup \dots \cup X_k$ là một tập đóng. Theo Axiom 2.5, ta cần chứng minh mệnh đề cũng đúng với số liền sau của $k$ là $k + 1$, tức là $X_1 \cup X_2 \cup \dots \cup X_k \cup X_{k+1}$ là một tập đóng.
+
+Đặt $Y := X_1 \cup X_2 \cup \dots \cup X_k$. Theo giả thiết quy nạp, $Y$ là một tập đóng. Ta cần chứng minh $Y \cup X_{k+1}$ cũng là một tập đóng.
+\begin{itemize}
+    \item Tập Y là một tập đóng (nhờ giả thiết quy nạp).
+    \item Tập $X_{k+1}$ là một tập đóng (nhờ giả thiết của bài).
+    \item Áp dụng bước cơ sở khi $n = 2$, hợp của 2 tập đóng bất kỳ cũng là một tập đóng. Mà bản chất của $Y \cup X_{k+1}$ là hợp của 2 tập đóng nên $Y \cup X_{k+1}$ cũng là một tập đóng. (dpcm)
+\end{itemize}
+
+\subsection*{Exercise 9.1.8}
+\begin{ex}
+    Cho $I$ là một tập hợp khác rỗng (có thể là vô hạn), và với mỗi $\alpha \in I$, gọi $X_\alpha$ là một tập con đóng của $\mathbb{R}$. Khi đó, phần giao của toàn bộ họ tập hợp này, ký hiệu là $\bigcap_{\alpha \in I} X_\alpha$, cũng là một tập đóng.
+\end{ex}
+\subsubsection*{Chứng minh}
+Gọi $Y = \bigcap_{\alpha \in I} X_\alpha$. Theo Definition 9.1.15, một tập hợp E là tập đóng nếu $\overline{E} = E$, nên ta chỉ cần chứng minh $\overline{Y} \subseteq Y$.
+
+Theo Axiom 3.12 Phương trình (3.4), ta có $ y \in \bigcap_{\alpha \in I} A_\alpha \Longleftrightarrow (y \in A_\alpha \text{ với mọi } \alpha \in I) $.
+\begin{itemize}
+    \item Vì $Y = \bigcap_{\alpha \in I} A_\alpha$ là phần chung của tất cả các tập $X_\alpha$, nên mọi phần tử $y \in Y$ bất kỳ thì $y$ bắt buộc cũng phải nằm trong $X_\alpha$ (với mọi $\alpha$).
+    \item Theo Definition 3.1.14, nếu mọi phần tử của tập $Y$ đều là phần tử của tập $X_\alpha$, thì $Y \subseteq X_\alpha$ với mọi $\alpha \in I$.
+\end{itemize}
+Áp dụng Lemma 9.1.11, nếu $X \subseteq Y$ thì $\overline{X} \subseteq \overline{Y}$, nên ta có $\overline{Y} \subseteq \overline{X_\alpha}$ với mọi $\alpha \in I$.\\
+Vì mỗi $X_\alpha$ là một tập đóng, theo Definition 9.1.15, ta có $\overline{X_ \alpha} = X_\alpha$. Vậy $\overline{Y} \subseteq X_\alpha$ với mọi $\alpha \in I$.\\
+Vì $\overline{Y}$ là tập con của tất cả các $X_\alpha$, nó bắt buộc phải nằm trong phần giao của chúng. Tức là: $ \overline{Y} \subseteq \bigcap_{\alpha \in I} X_\alpha = Y $.\\
+Vì $\overline{Y} \subseteq Y$ và luôn có $Y \subseteq \overline{Y}$ theo Lemma 9.1.11, ta suy ra $\overline{Y} = Y$.
+
+Vậy, phần giao $Y$ là một tập đóng.
+\subsection*{Exercise 9.1.9}
+\begin{ex}
+    Cho $X \subseteq \mathbb{R}$. Chứng minh:
+    \begin{itemize}
+        \item Mọi điểm dính của $X$ là điểm giới hạn hoặc điểm cô lập, nhưng không thể đồng thời là cả hai.
+        \item Ngược lại, mọi điểm giới hạn và mọi điểm cô lập của $X$ đều là điểm dính của $X$.
+    \end{itemize}
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{1. Mọi điểm dính của $X$ là điểm giới hạn hoặc điểm cô lập, nhưng không thể đồng thời là cả hai.}\\
+Giả sử $x$ là một điểm dính của tập $X$. Theo \textbf{Định nghĩa 9.1.8}, điều này có nghĩa là với mọi khoảng sai số $\varepsilon > 0$, luôn tồn tại ít nhất một phần tử $y \in X$ sao cho $|x - y| \le \varepsilon$.\\
+Ta xét hai trường hợp có thể xảy ra đối với $x$:
+\begin{itemize}
+    \item \textbf{Trường hợp 1: $x$ là một điểm giới hạn của $X$.} 
+    \item \textbf{Trường hợp 2: $x$ không phải là điểm giới hạn của $X$.}
+    \begin{itemize}
+        \item Theo Definition 9.1.18, $x$ là điểm giới hạn của $X$ nếu nó là điểm dính của tập $X \setminus \{x\}$. Vì đang giả sử $x$ không phải điểm giới hạn, nên $x$ không phải là điểm dính của $X \setminus {x}$.
+        \item Phủ định định nghĩa điểm dính, ta có tồn tại $\epsilon > 0$ sao cho $|x - y| > \epsilon$ với mọi $y \in X \setminus \{x\}$.
+        \item Tuy nhiên, vì $x$ ban đầu vốn là điểm dính của toàn bộ tập $X$, nên trong khoảng cách $\epsilon$ vừa tìm được bắt buộc vẫn phải có ít nhất một phần tử của $X$. Vì phần tử này không thể nằm trong $X \setminus \{x\}$, nó chỉ có thể chính là x. Điều này tự động suy ra $x \in X$.
+        \item Từ 2 điều trên, $x \in X$ và tồn tại $\epsilon > 0$ sao cho $|x - y| > \epsilon$ với mọi $y \in X \setminus \{x\}$ suy ra là điểm cô lập (theo Definition 9.1.18).
+    \end{itemize}
+\end{itemize}
+\textbf{Chứng minh không thể đồng thời là cả hai:} Giả sử tồn tại một điểm $x$ vừa là điểm cô lập, vừa là điểm giới hạn của $X$.
+
+\begin{itemize}
+    \item Vì $x$ là điểm cô lập, tồn tại một $\varepsilon > 0$ sao cho khoảng cách từ $x$ đến mọi điểm $y \in X \setminus \{x\}$ đều lớn hơn $\varepsilon$ (tức là $|x - y| > \varepsilon$).
+    \item Nhưng vì $x$ là điểm giới hạn, nó phải là điểm dính của $X \setminus \{x\}$. Nghĩa là với \textbf{mọi} khoảng sai số (bao gồm cả cái $\varepsilon$ ta vừa tìm được ở trên), luôn phải tồn tại một $y \in X \setminus \{x\}$ sao cho $|x - y| \le \varepsilon$. Hai điều này mâu thuẫn trực tiếp với nhau. Do đó, một điểm không thể vừa là điểm giới hạn, vừa là điểm cô lập.
+\end{itemize}
+\textbf{2. Mọi điểm giới hạn và mọi điểm cô lập của $X$ đều chắc chắn là điểm dính của $X$.}
+
+\textbf{2.1. Chiều từ Điểm giới hạn $\Rightarrow$ Điểm dính:}
+\begin{itemize}
+    \item Giả sử $x$ là điểm giới hạn của $X$.
+    \item Theo Định nghĩa 9.1.18, $x$ là điểm dính của tập $X \setminus \{x\}$.
+    \item Nghĩa là với mọi $\varepsilon > 0$, luôn tồn tại một điểm $y \in X \setminus \{x\}$ sao cho $|x - y| \le \varepsilon$.
+    \item Vì $y \in X \setminus \{x\}$, nên hiển nhiên $y \in X$.
+    \item Do đó, với mọi $\varepsilon > 0$, ta luôn tìm được $y \in X$ thỏa mãn $|x - y| \le \varepsilon$. Theo định nghĩa, $x$ chính thức là một điểm dính của $X$.
+\end{itemize}
+
+\textbf{2.2. Chiều từ Điểm cô lập $\Rightarrow$ Điểm dính:}
+\begin{itemize}
+    \item Giả sử $x$ là một điểm cô lập của $X$.
+    \item Theo Định nghĩa 9.1.18, điều kiện đầu tiên để là điểm cô lập là $x$ phải nằm trong $X$ ($x \in X$).
+    \item Để kiểm tra xem $x$ có phải là điểm dính không, ta đưa ra một khoảng sai số $\varepsilon > 0$ bất kỳ.
+    \item Vì $x$ thuộc $X$, ta có thể quăng lưới và tóm lấy chính nó, chọn $y = x$. Rõ ràng $y \in X$ và khoảng cách $|x - y| = |x - x| = 0 \le \varepsilon$.
+    \item Vì ta có thể thỏa mãn điều kiện này với mọi $\varepsilon > 0$ bằng cách luôn chọn $y = x$, nên $x$ tự động trở thành một điểm dính của $X$.
+\end{itemize}
+\subsection*{Exercise 9.1.10}
+\begin{ex}
+    Nếu $X$ là một tập con khác rỗng của $\mathbb{R}$, hãy chứng minh rằng $X$ bị chặn khi và chỉ khi $\inf(X)$ và $\sup(X)$ là hữu hạn.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{Chiều thuận: $X$ bị chặn $\Rightarrow \inf(X), \sup(X)$ hữu hạn}\\
+Theo Definition 9.1.22, một tập con $X$ trên trục số thực được gọi là bị chặn nếu ta có $M \subseteq [-M, M]$ với $M > 0$ bất kỳ, tức tồn tại $M > 0$ sao cho $-M \le x \le M$ với mọi $x \in X$.
+
+\begin{itemize}
+    \item $-M$ là chặn dưới của $X$, nên $\inf(X) \ge -M > -\infty$.
+    \item $M$ là chặn trên của $X$, nên $\sup(X) \le M < +\infty$.
+\end{itemize}
+Vậy $\inf(X)$ và $\sup(X)$ đều hữu hạn.\\
+\textbf{Chiều nghịch: Giả sử $\inf(X)$ và $\sup(X)$ hữu hạn, chứng minh $X$ bị chặn.}\\
+Giả sử $\inf(X) = m \in \mathbb{R}$ và $\sup(X) = s \in \mathbb{R}$ đều là các số thực hữu hạn.
+
+Theo Theorem 6.2.11, với mọi phần tử $x \in X$, ta luôn có $x \ge \inf(X)$ và $x \le \sup(X)$. Do đó, với mọi $x \in X$, $ m \le x \le s $
+
+Để chứng minh $X$ bị chặn, ta cần chỉ ra sự tồn tại của một số thực $M > 0$ sao cho toàn bộ tập $X$ nằm lọt trong đoạn $[-M, M]$ theo đúng Definition 9.1.22.
+
+Đặt $M = \max(|m|, |s|) + 1$, với $\max(|m|, |s|) \ge 0$. Việc cộng thêm $1$ đảm bảo chắc chắn rằng $M > 0$ (ngay cả trong trường hợp $m = s = 0$).
+
+Từ cách xác định $M$, ta có các bất đẳng thức sau: 
+$$ -M < -\max(|m|, |s|) \le -|m| \le m \quad \text{và} \quad s \le |s| \le \max(|m|, |s|) < M $$
+
+Ghép các bất đẳng thức này lại với điều kiện của $x$, ta được chuỗi: 
+$$ -M < m \le x \le s < M $$
+
+Suy ra $-M \le x \le M$ với mọi $x \in X$.
+
+Do đó, $X \subseteq [-M, M]$ với $M > 0$. Căn cứ theo Definition 9.1.22, ta kết luận $X$ là một tập bị chặn.
+\subsection*{Exercise 9.1.11}
+\begin{ex}
+    Nếu $X$ là một tập bị chặn của $\mathbb{R}$ thì bao đóng của nó, $\overline{X}$ cũng là một tập bị chặn.
+\end{ex}
+\subsubsection*{Chứng minh}
+\begin{itemize}
+    \item Theo Definition 9.1.22, vì $X$ là tập bị chặn, nên tồn tại một số thực $M > 0$ sao cho toàn bộ tập $X$ nằm gọn trong đoạn đóng $[-M, M]$, tức là $X \subseteq [-M, M]$.
+    \item Theo Lemma 9.1.11, nếu tập này là tập con của tập kia thì bao đóng của chúng cũng giữ nguyên quan hệ bao hàm. Do đó, từ việc lấy bao đóng hai vế của $X \subseteq [-M, M]$, ta suy ra: 
+    $$ \overline{X} \subseteq \overline{[-M, M]} $$
+    \item Theo Lemma 9.1.12, bao đóng của một đoạn đóng $[a, b]$ chính là bản thân nó. Áp dụng vào đây, ta có $\overline{[-M, M]} = [-M, M]$.
+    \item Thay kết quả ở bước 3 vào bước 2, ta thu được: $ \overline{X} \subseteq [-M, M] $
+\end{itemize}
+Vì $\overline{X}$ nằm lọt thỏm trong đoạn $[-M, M]$ với $M > 0$, theo đúng Definition 9.1.22, ta chính thức kết luận $\overline{X}$ là tập bị chặn.
+\subsection*{Exercise 9.1.12}
+\begin{ex}
+    Chứng minh rằng hợp của một họ hữu hạn các tập con bị chặn của $\mathbb{R}$ vẫn là một tập bị chặn, và đặt câu hỏi liệu kết luận này có còn đúng với một họ vô hạn hay không?
+\end{ex}
+\textbf{1. Hợp hữu hạn vẫn bị chặn}
+
+Chứng minh bằng quy nạp.
+
+\begin{itemize}
+    \item \textbf{Bước cơ sở ($n=1$):} $X_1$ bị chặn theo giả thiết.
+    \item \textbf{Bước quy nạp:} Giả sử $A = X_1 \cup \dots \cup X_k$ bị chặn. Ta chứng minh $A \cup X_{k+1}$ bị chặn.
+\end{itemize}
+
+Theo giả thiết quy nạp và giả thiết bài toán:
+\begin{itemize}
+    \item $A$ bị chặn: $\exists M_1 > 0$ sao cho $A \subseteq [-M_1, M_1]$.
+    \item $X_{k+1}$ bị chặn: $\exists M_2 > 0$ sao cho $X_{k+1} \subseteq [-M_2, M_2]$.
+\end{itemize}
+
+Đặt $M = \max(M_1, M_2)$. Khi đó $ A \cup X_{k+1} \subseteq [-M_1, M_1] \cup [-M_2, M_2] \subseteq [-M, M] $.
+
+Vậy $A \cup X_{k+1}$ bị chặn.
+
+Bằng quy nạp, $X_1 \cup \dots \cup X_n$ bị chặn với mọi $n \ge 1$.
+
+\textbf{2. Kết luận có còn đúng với một họ vô hạn không?}
+
+Câu trả lời là \textbf{không}. Hợp của một họ vô hạn các tập bị chặn chưa chắc là một tập bị chặn.
+
+\textbf{Phản ví dụ:}
+\begin{itemize}
+    \item Xét họ vô hạn các tập hợp $X_n = \{n\}$ đối với mỗi số tự nhiên $n \in \mathbb{N}$.
+    \item Mỗi tập $X_n$ chỉ chứa duy nhất một phần tử là số n, nên nó hiển nhiên là một tập bị chặn, theo Definition 9.1.22, $X_n \subseteq [-(n+1), n+1]$.
+    \item Tuy nhiên, nếu ta lấy hợp của toàn bộ họ vô hạn các tập hợp này, ta sẽ thu được chính tập hợp số tự nhiên $\mathbb{N}$, tức là $ \bigcup_{n \in \mathbb{N}} X_n = \mathbb{N} $.
+    \item Theo Corollary 5.4.13, Cho $x$ là một số thực, và $\epsilon$ là một số thực dương. Khi đó tồn tại một số nguyên dương $M$ sao cho $M\epsilon > x$. Hay dễ hiểu hơn cho dù $x$ có lớn đến đâu và $\epsilon$ có nhỏ đến mức nào đi chăng nữa, 
+    nếu ta cứ cộng liên tiếp $\epsilon$ cho chính nó, thì cuối cùng tổng đó cũng sẽ vượt qua $x$.
+\end{itemize}
+\subsection*{Exercise 9.1.13}
+\begin{ex}
+    Chứng minh Theorem 9.1.24 Heine–Borel theorem for the line\\
+    Giả sử $X$ là một tập con của $\mathbb{R}$. Khi đó hai mệnh đề sau là tương đương nhau
+    \begin{itemize}
+        \item \textbf{(a)} $X$ là một tập đóng và bị chặn.
+        \item \textbf{(b)} Mọi dãy $(a_n)_{n=0}^\infty$ gồm các phần tử nằm trong $X$ đều có một dãy con $(a_{n_j})_{j=0}^\infty$ hội tụ về một giới hạn $L \in X$.
+    \end{itemize}
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{1. Chiều thuận (a) $\rightarrow$ (b)}\\
+Giả sử (a) đúng, tức là $X$ là một tập đóng và bị chặn. Lấy một dãy $(a_n)$ bất kỳ với $a_n \in X$ với mọi $n$.
+
+Vì $X$ bị chặn, toàn bộ dãy $(a_n)$ cũng là một dãy bị chặn.
+
+Theo Theorem Bolzano-Weierstrass (Theorem 6.6.8), mọi dãy bị chặn đều chắc chắn có ít nhất một dãy con hội tụ. Giả sử dãy con đó là $(a_{n_j})$ và nó hội tụ về một số thực $L$.
+
+Vì mọi phần tử của dãy con $(a_{n_j})$ đều là các phần tử của $X$, và $X$ lại là một tập đóng (chứa mọi điểm dính của nó), nên theo Corollary 9.1.17, giới hạn $L$ của dãy con này cũng bắt buộc phải nằm trong $X$.
+
+Vậy dãy $(a_n)$ có một dãy con hội tụ về một điểm thuộc $X$, ta có mệnh đề (b).\\
+\textbf{2. Chiều nghịch (b) $\rightarrow$ (a)}\\
+Giả sử (b) đúng, ta cần chứng minh $X$ vừa là tập đóng và vừa bị chặn.
+
+\textbf{Chứng minh $X$ là tập đóng}
+\begin{itemize}
+    \item Để chứng minh $X$ đóng, theo Corollary 9.1.17, ta cần chứng minh rằng nếu có bất kỳ dãy $(a_n)$ nào trong $X$ hội tụ về một giới hạn $L$, thì $L$ phải thuộc $X$.
+    \item Giả sử $(a_n) \subseteq X$ và $(a_n)$ hội tụ về $L$. Theo giả thiết (b), dãy $(a_n)$ này phải có một dãy con $(a_{n_j})$ hội tụ về một điểm $L' \in X$.
+    \item Tuy nhiên, theo Proposition 6.6.5, khi một dãy đã hội tụ về $L$, thì mọi dãy con của nó cũng bắt buộc phải hội tụ về cùng một giới hạn $L$.
+\end{itemize}
+Do đó, $L = L'$. Vì $L' \in X$, suy ra $L \in X$. Vậy $X$ là tập đóng.
+
+\textbf{Chứng minh $X$ bị chặn} Chứng minh phản chứng, giả sử $X$ không bị chặn.
+$$????$$
+\subsection*{Exercise 9.1.14}
+\begin{ex}
+    Chứng minh rằng mọi tập con hữu hạn của $\mathbb{R}$ đều là tập đóng và bị chặn.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{1. X bị chặn}
+
+Nếu $X = \emptyset$ thì bị chặn hiển nhiên (vì nó nằm trong mọi đoạn $[-M, M]$).
+
+Nếu $X = \{x_1, x_2, \dots, x_n\}$ khác rỗng, đặt:
+    $$ M = \max(|x_1|, |x_2|, \dots, |x_n|) $$
+Khi đó $|x_i| \le M$ với mọi $i$, tức $X \subseteq [-M, M]$.\\
+$\Rightarrow$ Vậy $X$ bị chặn.\\
+\textbf{2. X là tập đóng}
+Theo Definition 9.1.15, ta cần chứng minh $X$ chứa tất cả các điểm dính của nó, hay nói cách khác là $\overline{X} \subseteq X$.\\
+Nếu $X = \emptyset$: Bao đóng của tập rỗng chính là tập rỗng ($\overline{\emptyset} = \emptyset$) nên hiển nhiên là tập đóng.\\
+Nếu $X$ là một tập hữu hạn khác rỗng
+\begin{itemize}
+    \item Giả sử $X = \{x_1, x_2, \dots, x_n\}$ với $n \ge 1$.
+    \item Lấy một điểm dính bất kỳ $y \in \overline{X}$. Ta giả sử phản chứng rằng $y \notin X$. Điều này có nghĩa là $y$ phân biệt với tất cả các phần tử trong $X$, dẫn đến khoảng cách $|y - x_i| > 0$ với mọi $i = 1, \dots, n$.
+    \item Xét tập hợp các khoảng cách từ $y$ đến các phần tử của $X$: $\{|y - x_1|, |y - x_2|, \dots, |y - x_n|\}$. Vì đây là một tập hữu hạn gồm toàn các số thực dương, nó chắc chắn có một phần tử nhỏ nhất.
+    \item Ta chọn một khoảng sai số $\varepsilon$ bằng một nửa khoảng cách nhỏ nhất đó:
+    $$ \varepsilon = \frac{1}{2} \min(|y - x_1|, |y - x_2|, \dots, |y - x_n|) > 0 $$
+    \item Theo cách đặt này, với bất kỳ phần tử $x_i \in X$ nào, khoảng cách từ $y$ đến $x_i$ luôn thỏa mãn:
+    $$ |y - x_i| \ge \min(|y - x_1|, \dots, |y - x_n|) \Leftrightarrow  2\varepsilon > \varepsilon $$
+    \item Như vậy, không có bất kỳ phần tử nào của $X$ nằm trong phạm vi khoảng cách $\varepsilon$ tính từ $y$ (tức là $|y - x_i| \le \varepsilon$ là sai với mọi $x_i \in X$).
+    \item Theo Definition 9.1.8, điều này đồng nghĩa với việc $y$ không phải là điểm dính của $X$, tạo ra mâu thuẫn trực tiếp với giả thiết ban đầu $y \in \overline{X}$. Suy ra bác bỏ giả sử phản chứng.
+\end{itemize}
+
+\textbf{Kết luận:} Ta bắt buộc phải có $y \in X$. Vì điều này đúng với mọi điểm dính $y \in \overline{X}$, ta suy ra $\overline{X} \subseteq X$. Do đó, $X$ là một tập đóng.
+\subsection*{Exercise 9.2.1}
+\begin{ex}
+    Cho các hàm số $f : \mathbb{R} \to \mathbb{R}$, $g : \mathbb{R} \to \mathbb{R}$, $h : \mathbb{R} \to \mathbb{R}$. Đẳng thức nào trong số các đẳng thức sau là đúng, và đẳng thức nào là sai? Trong trường hợp đúng, hãy đưa ra một chứng minh; trong trường hợp sai, hãy đưa ra một phản ví dụ.
+        $$ (f + g) \circ h = (f \circ h) + (g \circ h) $$
+        $$ f \circ (g + h) = (f \circ g) + (f \circ h) $$
+        $$ (f + g) \cdot h = (f \cdot h) + (g \cdot h) $$
+        $$ f \cdot (g + h) = (f \cdot g) + (f \cdot h) $$
+\end{ex}
+\textbf{1. Đẳng thức $(f + g) \circ h = (f \circ h) + (g \circ h)$ là ĐÚNG.}\\
+\textbf{Chứng minh:} Lấy một số thực $x \in \mathbb{R}$ bất kỳ. Xét giá trị của vế trái tại $x$:
+    $$ ((f + g) \circ h)(x) = (f + g)(h(x)) = f(h(x)) + g(h(x)) $$
+    Xét giá trị của vế phải tại $x$:
+    $$ ((f \circ h) + (g \circ h))(x) = (f \circ h)(x) + (g \circ h)(x) = f(h(x)) + g(h(x)) $$
+
+\textbf{2. Đẳng thức $f \circ (g + h) = (f \circ g) + (f \circ h)$ là SAI.}\\
+\textbf{Phản ví dụ:} Đẳng thức này thường thất bại khi $f$ không phải là một hàm tuyến tính. Chọn $f(x) := x^2$, $g(x) := x$, và $h(x) := x$. Xét tại điểm $x = 1$. Tính vế trái tại $x = 1$:
+    $$ (g + h)(1) = g(1) + h(1) = 1 + 1 = 2 $$
+    $$ (f \circ (g + h))(1) = f(2) = 2^2 = 4 $$
+    Tính vế phải tại $x = 1$:
+    $$ (f \circ g)(1) + (f \circ h)(1) = f(g(1)) + f(h(1)) = f(1) + f(1) = 1^2 + 1^2 = 2 $$
+    Vì $4 \neq 2$, ta thấy vế trái và vế phải không bằng nhau $\Rightarrow$ sai.
+
+\textbf{3. Đẳng thức $(f + g) \cdot h = (f \cdot h) + (g \cdot h)$ là ĐÚNG.}\\
+\textbf{Chứng minh:} Lấy một số thực $x \in \mathbb{R}$ bất kỳ. Xét giá trị của vế trái tại $x$:
+    $$ ((f + g) \cdot h)(x) = (f + g)(x) \cdot h(x) = (f(x) + g(x))h(x) $$
+    Theo luật phân phối của số thực (Proposition 4.1.6 và Proposition 5.3.11), ta có thể nhân phân phối $h(x)$ vào trong ngoặc:
+    $$ (f(x) + g(x))h(x) = f(x)h(x) + g(x)h(x) $$
+    Xét giá trị của vế phải tại $x$:
+    $$ ((f \cdot h) + (g \cdot h))(x) = (f \cdot h)(x) + (g \cdot h)(x) = f(x)h(x) + g(x)h(x) $$
+
+\textbf{4. Đẳng thức $f \cdot (g + h) = (f \cdot g) + (f \cdot h)$ là ĐÚNG.}\\
+\textbf{Chứng minh:} Hoàn toàn tương tự như đẳng thức số 3. Với mọi $x \in \mathbb{R}$, ta xét vế trái:
+    $$ (f \cdot (g + h))(x) = f(x) \cdot (g + h)(x) = f(x)(g(x) + h(x)) $$
+Sử dụng luật phân phối của số thực, biểu thức này bằng $f(x)g(x) + f(x)h(x)$. Xét vế phải:
+    $$ ((f \cdot g) + (f \cdot h))(x) = (f \cdot g)(x) + (f \cdot h)(x) = f(x)g(x) + f(x)h(x) $$
+\newpage
+
+\section{Differentiation of Functions}
+\subsection{HW6. Basic Definitions}
+\subsection*{Exercise 10.1.1}
+\begin{ex}
+    Giả sử $X \subseteq \mathbb{R}$, $x_0$ là một điểm giới hạn của $X$, và $f : X \to \mathbb{R}$ là một hàm khả vi tại $x_0$. Cho $Y \subseteq X$ sao cho $x_0 \in Y$, và $x_0$ cũng là một điểm giới hạn của $Y$. Hãy chứng minh hàm thu hẹp $f|_Y : Y \to \mathbb{R}$ cũng khả vi tại $x_0$ 
+    và có đạo hàm bằng đạo hàm của $f$ tại $x_0$. Giải thích tại sao kết quả này không mâu thuẫn với phần thảo luận trong Remark 10.1.2.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{1. Chứng minh $f|_Y$ khả vi tại $x_0$ và $(f|_Y)'(x_0) = f'(x_0)$}\\
+Vì $f$ khả vi tại $x_0$ trên $X$, theo Definition 10.1.1, giới hạn sau tồn tại và bằng một số thực $L = f'(x_0)$: $\lim_{x \to x_0; x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0} = L$.
+
+Xét hàm thu hẹp $f|_Y$ trên $Y$. Để chứng minh $f|_Y$ khả vi tại $x_0$ và có đạo hàm bằng $L$, ta cần chứng minh: $ \lim_{x \to x_0; x \in Y \setminus \{x_0\}} \frac{f|_Y(x) - f|_Y(x_0)}{x - x_0} = L $.
+
+Theo định nghĩa của giới hạn (Definition 9.3.6), với mọi $\varepsilon > 0$, tồn tại $\delta > 0$ sao cho với mọi $x \in X \setminus \{x_0\}$ thỏa mãn $|x - x_0| < \delta$, ta luôn có: $ \left| \frac{f(x) - f(x_0)}{x - x_0} - L \right| \le \varepsilon $.
+
+Xét các phần tử $x \in Y \setminus \{x_0\}$ sao cho $|x - x_0| < \delta$. Vì $Y \subseteq X$, ta suy ra $x$ cũng thuộc $X \setminus \{x_0\}$. Đồng thời, vì $x \in Y$, giá trị của hàm thu hẹp chính là giá trị của hàm ban đầu: $f|_Y(x) = f(x)$ và $f|_Y(x_0) = f(x_0)$.
+
+Do đó, bất đẳng thức trên vẫn hiển nhiên đúng với mọi $x \in Y \setminus \{x_0\}$ thỏa mãn $|x - x_0| < \delta$: $$\left| \frac{f|_Y(x) - f|_Y(x_0)}{x - x_0} - L \right| = \left| \frac{f(x) - f(x_0)}{x - x_0} - L \right| \le \varepsilon $$.
+
+Vì $x_0$ được giả thiết là một điểm giới hạn của $Y$, nên $x_0$ là một điểm dính của $Y \setminus \{x_0\}$. Điều này đảm bảo rằng giới hạn trên $Y \setminus \{x_0\}$ là hoàn toàn hợp lệ.
+
+Suy ra, giới hạn của thương số sai phân trên $Y$ hội tụ về $L$. Vậy $f|_Y$ khả vi tại $x_0$ và $(f|_Y)'(x_0) = f'(x_0)$.\\
+
+\textbf{Vì sao không mâu thuẫn với Remark 10.1.2}\\
+Trong Remark 10.1.2, tác giả Tao đã nhấn mạnh rằng để định nghĩa đạo hàm (definition 10.1.1) tại $x_0$, bắt buộc $x_0$ phải là một điểm giới hạn của miền xác định, để đảm bảo tập $X \setminus \{x_0\}$ có điểm dính là $x_0$. Tác giả đưa ra một ví dụ về việc thu hẹp miền của hàm $f(x) = x^2$ từ $\mathbb{R}$ xuống tập $X := [1, 2] \cup \{3\}$. Tại điểm $x_0 = 3$, điểm này là một điểm cô lập của miền thu hẹp, chứ không còn là điểm giới hạn nữa. 
+Tại một điểm cô lập, ta không thể tiến lại gần $x_0$ từ các điểm khác trong tập hợp, khiến cho thương số sai phân $\frac{f(x)-f(3)}{x-3}$ vô nghĩa, và hàm bị mất tính khả vi.
+
+Tuy nhiên, trong Exercise 10.1.1, giả thiết đã cẩn thận ghi rõ ràng: "$x_0$ \textbf{is also a limit point of $Y$}" (tức là $x_0$ vẫn tiếp tục là một điểm giới hạn của tập thu hẹp $Y$).
+
+Chính giả thiết này đã khóa chặt lỗ hổng được nêu ra trong Remark 10.1.2. Bởi vì $x_0$ vẫn là điểm giới hạn của $Y$, nó không thể là điểm cô lập của $Y$, do đó giới hạn của thương số sai phân tiếp tục tồn tại một cách hợp lệ. Do đó, kết luận của bài toán hoàn toàn tương thích và không hề mâu thuẫn với Remark 10.1.2.
+\subsubsection*{Minh họa}
+\begin{itemize}
+    \item \textbf{Toán học:} Nếu hàm $f$ khả vi trên tập $X$, thì khi cắt nhỏ tập $X$ thành tập $Y$ (với điều kiện điểm đang xét vẫn là điểm giới hạn), hàm $f$ vẫn khả vi trên $Y$ và đạo hàm không đổi.
+    \item \textbf{Ví dụ đời thường:} Hãy tưởng tượng $X$ là toàn bộ mặt đường cao tốc, và hàm $f$ là tốc độ xe của hthien. Tại cột mốc km số 10 (điểm $x_0$), xe hthien đang chạy với vận tốc \textbf{80 km/h} (đạo hàm). Bây giờ, khi chỉ xét tập $Y$ là làn đường ngoài cùng bên trái. Rõ ràng, tại cột mốc km số 10 nằm trên làn đường đó, tốc độ của hthien vẫn đúng bằng \textbf{80 km/h}. Việc hthien nhìn hẹp lại góc nhìn (từ cả cao tốc xuống 1 làn đường) không làm thay đổi vận tốc tại thời điểm đó.
+\end{itemize}
+\subsection*{Exercise 10.1.2}
+\begin{ex}
+    Chứng minh Proposition 10.1.7 - Xấp xỉ Newton\\
+    \textit{Cho $X$ là một tập con của $\mathbb{R}$, cho $x_0 \in X$ là một điểm giới hạn của $X$, cho $f : X \to \mathbb{R}$ là một hàm số, và cho $L$ là một số thực. Khi đó các mệnh đề sau là tương đương logic:}
+
+    \begin{itemize}
+        \item \textbf{(a)} $f$ khả vi tại $x_0$ trên $X$ với đạo hàm $L$.
+        \item \textbf{(b)} Với mọi $\varepsilon > 0$, tồn tại một $\delta > 0$ sao cho $f(x)$ là $\varepsilon|x - x_0|$-gần với $f(x_0) + L(x - x_0)$ bất cứ khi nào $x \in X$ là $\delta$-gần với $x_0$, tức là, ta có:
+        $$ |f(x) - (f(x_0) + L(x - x_0))| \le \varepsilon|x - x_0| $$
+        với mọi $x \in X$ thỏa mãn $|x - x_0| \le \delta$.
+    \end{itemize}
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{Chiều $(a) \Rightarrow (b)$}\\
+Giả sử (a) - $f$ khả vi tại $x_0$ trên $X$ với đạo hàm $L$, là đúng. Theo definition 10.1.1, ta có $\lim_{x \to x_0; x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0} = L$.
+
+Áp dụng definition 9.3.6, với mọi $\varepsilon > 0$ cho trước, tồn tại $\delta > 0$ sao cho với mọi $x \in X \setminus \{x_0\}$ thỏa mãn $|x - x_0| \le \delta$, ta có:
+$$ \left| \frac{f(x) - f(x_0)}{x - x_0} - L \right| \le \varepsilon (1)$$ 
+\begin{itemize}
+    \item Nếu $x \neq x_0$, ta có $|x - x_0| > 0$. Biến đổi (1) $\Rightarrow$ $|f(x) - f(x_0) - L(x - x_0)| \le \varepsilon|x - x_0|$
+    \item Nếu $x = x_0$, thay $x = x_0$ vào (1) $\Rightarrow$ $|f(x_0) - f(x_0) - L(x_0 - x_0)| \le \varepsilon|x_0 - x_0| \rightarrow 0 \le 0 $ (luôn đúng).
+\end{itemize}
+Từ 2 trường hợp trên, ta thấy bất đẳng thức luông đúng với mọi $x \in X$ thỏa mãn $|x - x_0| \le \delta$. Ta chứng minh được chiều $(a) \Rightarrow (b)$.\\
+\textbf{Chiều $(b) \Rightarrow (a)$}\\
+Giả sử (b) đúng. Cần chứng minh giới hạn của thương số sai phân hội tụ về $L$ trên miền $X \setminus \{x_0\}$
+
+Lấy $\varepsilon$ bất kì, theo giả thiết (b) tồn tại $\delta > 0$ sao cho với mọi $x \in X$ thỏa mãn $|x - x_0| \le \delta$, ta có:
+$$ |f(x) - (f(x_0) + L(x - x_0))| \le \varepsilon|x - x_0| $$
+$$\Leftrightarrow |f(x) - f(x_0) - L(x - x_0)| \le \varepsilon|x - x_0|$$
+Để tính đạo hàm, ta xét phép lấy giới hạn khi $x \to x_0$ với điều kiện $x \in X \setminus \{x_0\}$. Do đó, ta chỉ quan tâm đến các điểm $x \neq x_0$. Với các điểm $x \neq x_0$ này, ta luôn có $|x - x_0| > 0$. Ta tiến hành chia cả hai vế của bất đẳng thức trên cho đại lượng dương $|x - x_0|$:
+$$ \frac{|f(x) - f(x_0) - L(x - x_0)|}{|x - x_0|} \le \varepsilon $$
+
+$$ \implies \left| \frac{f(x) - f(x_0)}{x - x_0} - L \right| \le \varepsilon $$
+
+Kết quả này hoàn toàn khớp với định nghĩa chuẩn của giới hạn hàm số. Do đó, giới hạn của thương số sai phân khi $x \to x_0$ chính là $L$, tức là hàm $f$ khả vi tại $x_0$ và $f'(x_0) = L$. Ta có mệnh đề (a).
+\subsubsection*{Minh họa}
+\begin{itemize}
+    \item \textbf{Toán học:} Hàm số có đạo hàm khi và chỉ khi đồ thị của nó xấp xỉ bằng một đường thẳng (tiếp tuyến) nếu nhìn ở phạm vi đủ nhỏ.
+    \item \textbf{Ví dụ đời thường:} Giống như Trái Đất hình cầu. Nếu hthien nhìn Trái Đất từ ngoài vũ trụ, nó là một đường cong. Nhưng nếu hthien đứng trên mặt đất (nhìn trong một khoảng $\delta$ cực kỳ nhỏ quanh vị trí $x_0$ của hthien), mặt đất trông giống như một mặt phẳng (đường thẳng). \textbf{Xấp xỉ Newton} chính là việc dùng mặt phẳng đất dưới chân hthien để dự đoán các vị trí lân cận mà sai số ($\varepsilon$) gần như bằng $0$.
+\end{itemize}
+\subsection*{Exercise 10.1.3}
+\begin{ex}
+    Chứng minh Proposition 10.1.10 - Tính khả vi suy ra tính liên tục\\
+    Cho $X$ là một tập con của $\mathbb{R}$, cho $x_0 \in X$ là một điểm giới hạn của $X$, và cho $f : X \to \mathbb{R}$ là một hàm số. Nếu $f$ khả vi tại $x_0$, thì $f$ cũng liên tục tại $x_0$.
+\end{ex}
+\subsubsection*{Chứng minh}
+\textbf{C/M theo Definition 9.3.14}\\
+Vì hàm $f$ khả vi tại $x_0$, theo Definition 10.1.1, giới hạn của thương số sai phân tồn tại và bằng một số thực $L$ (với $L = f'(x_0)$). Cụ thể, ta có:
+$ \lim_{x \to x_0; x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0} = L $
+
+Mặt khác, để chứng minh $f$ liên tục tại $x_0$, theo Định nghĩa 9.4.1 (Sự liên tục), ta cần chứng minh:$ \lim_{x \to x_0; x \in X \setminus \{x_0\}} f(x) = f(x_0) $
+
+Với mọi $x \in X \setminus \{x_0\}$, ta luôn có $x \neq x_0$, do đó $x - x_0 \neq 0$. Vì vậy, ta có thể viết lại $f(x)$ dưới dạng một hằng đẳng thức đại số như sau:
+$$ f(x) = f(x_0) + \frac{f(x) - f(x_0)}{x - x_0} \cdot (x - x_0) $$
+
+Bây giờ, ta tiến hành lấy giới hạn cả hai vế khi $x \to x_0$ trên miền $X \setminus \{x_0\}$. Áp dụng các luật về giới hạn của hàm số được phát biểu trong Mệnh đề 9.3.14, cụ thể là luật tổng và luật tích, ta có:
+$$ \lim_{x \to x_0; x \in X \setminus \{x_0\}} f(x) = \lim_{x \to x_0; x \in X \setminus \{x_0\}} f(x_0) + \left( \lim_{x \to x_0; x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0} \right) \cdot \left( \lim_{x \to x_0; x \in X \setminus \{x_0\}} (x - x_0) \right) $$
+
+Tiếp theo, tính từng giới hạn ở vế phải:
+\begin{itemize}
+    \item $\lim_{x \to x_0; x \in X \setminus \{x_0\}} f(x_0) = f(x_0)$.
+    \item $\lim_{x \to x_0; x \in X \setminus \{x_0\}} \frac{f(x) - f(x_0)}{x - x_0} = L$.
+    \item $\lim_{x \to x_0; x \in X \setminus \{x_0\}} (x - x_0) = x_0 - x_0 = 0$.
+\end{itemize}
+
+Thay các kết quả này vào biểu thức phía trên, ta thu được:\\
+$ \lim_{x \to x_0; x \in X \setminus \{x_0\}} f(x) = f(x_0) + L \cdot 0 $
+$ \Rightarrow \lim_{x \to x_0; x \in X \setminus \{x_0\}} f(x) = f(x_0) $
+
+Bởi vì giới hạn của $f(x)$ khi $x$ tiến về $x_0$ bằng đúng giá trị của hàm tại $x_0$, ta kết luận $f$ liên tục tại $x_0$.
+\subsubsection*{Minh họa}
+\begin{itemize}
+    \item \textbf{Toán học:} Nếu hàm số có đạo hàm (khả vi) tại $x_0$ thì nó bắt buộc phải liên tục tại $x_0$.
+    \item \textbf{Ví dụ đời thường:} Quay lại với chiếc xe của hthien. \textbf{Khả vi} nghĩa là xe hthien có đồng hồ đo tốc độ đang chỉ một con số cụ thể. \textbf{Liên tục} nghĩa là xe hthien di chuyển trên đường chứ không teleport giống như phép thuật. 
+    Bài toán này nói rằng: Một chiếc xe muốn có tốc độ đo được tại một thời điểm, thì chiếc xe đó phải đang lăn bánh một cách bình thường (liên tục), không thể tự nhiên biến mất ở điểm A rồi xuất hiện ở điểm B trong $0$ giây được.
+\end{itemize}
+\subsection*{Exercise 10.1.4}
+\begin{ex}
+    Chứng minh Theorem 10.1.13\\
+    Cho $X$ là một tập con của $\mathbb{R}$, cho $x_0 \in X$ là một điểm giới hạn của $X$, và cho $f : X \to \mathbb{R}$ và $g : X \to \mathbb{R}$ là các hàm số.
+    \begin{itemize}
+        \item \textbf{(a)} Nếu $f$ là một hàm hằng, tức là, tồn tại một số thực $c$ sao cho $f(x) = c$ với mọi $x \in X$, thì $f$ khả vi tại $x_0$ và $f'(x_0) = 0$.
+        \item \textbf{(b)} Nếu $f$ là hàm đồng nhất, tức là, $f(x) = x$ với mọi $x \in X$, thì $f$ khả vi tại $x_0$ và $f'(x_0) = 1$.
+        \item \textbf{(c)} (Luật tổng) Nếu $f$ và $g$ khả vi tại $x_0$, thì $f + g$ cũng khả vi tại $x_0$, và $(f + g)'(x_0) = f'(x_0) + g'(x_0)$.
+        \item \textbf{(d)} (Luật tích) Nếu $f$ và $g$ khả vi tại $x_0$, thì $fg$ cũng khả vi tại $x_0$, và $(fg)'(x_0) = f'(x_0)g(x_0) + f(x_0)g'(x_0)$.
+        \item \textbf{(e)} Nếu $f$ khả vi tại $x_0$ và $c$ là một số thực, thì $cf$ cũng khả vi tại $x_0$, và $(cf)'(x_0) = cf'(x_0)$.
+        \item \textbf{(f)} (Luật hiệu) Nếu $f$ và $g$ khả vi tại $x_0$, thì $f - g$ cũng khả vi tại $x_0$, và $(f - g)'(x_0) = f'(x_0) - g'(x_0)$.
+        \item \textbf{(g)} Nếu $g$ khả vi tại $x_0$, và $g$ khác không trên $X$ (tức là, $g(x) \neq 0$ với mọi $x \in X$), thì $1/g$ cũng khả vi tại $x_0$, và $(\frac{1}{g})'(x_0) = -\frac{g'(x_0)}{g(x_0)^2}$.
+        \item \textbf{(h)} (Luật thương) Nếu $f$ và $g$ khả vi tại $x_0$, và $g$ khác không trên $X$, thì $f/g$ cũng khả vi tại $x_0$, và
+        $$ \left(\frac{f}{g}\right)'(x_0) = \frac{f'(x_0)g(x_0) - f(x_0)g'(x_0)}{g(x_0)^2} .$$
+    \end{itemize}
+    Đối với luật tích, sử dụng:
+    $$ \begin{aligned} 
+    f(x)g(x) - f(x_0)g(x_0) &= f(x)g(x) - f(x)g(x_0) + f(x)g(x_0) - f(x_0)g(x_0) \\ 
+    &= f(x)(g(x) - g(x_0)) + (f(x) - f(x_0))g(x_0); 
+    \end{aligned} $$
+\end{ex}
+\subsubsection*{Chứng minh}
+Theo Definition 10.1.1, một hàm $h$ khả vi tại $x_0$ với đạo hàm $L$ nếu:
+\begin{center}
+    $\lim_{x \to x_0; x \in X \setminus \{x_0\}} \frac{h(x) - h(x_0)}{x - x_0} = L$
+\end{center}
+
+\begin{itemize}
+    \item \textbf{C/M (a)} $f(x) = c$. Ta xét thương số sai phân:
+    $$\frac{f(x) - f(x_0)}{x - x_0} = \frac{c - c}{x - x_0} = 0$$
+    Với mọi $x \in X \setminus \{x_0\}$. Lấy giới hạn khi $x \to x_0$, ta có $\lim_{x \to x_0} 0 = 0$. Vậy $f'(x_0) = 0$.
+
+    \item \textbf{C/M (b)} $f(x) = x$. Ta xét thương số sai phân:
+    $$\frac{f(x) - f(x_0)}{x - x_0} = \frac{x - x_0}{x - x_0} = 1$$
+    Với mọi $x \in X \setminus \{x_0\}$. Lấy giới hạn khi $x \to x_0$, ta có $\lim_{x \to x_0} 1 = 1$. Vậy $f'(x_0) = 1$.
+
+    \item \textbf{C/M (c)} Xét thương số sai phân của hàm $(f+g)$:
+    $$\frac{(f+g)(x) - (f+g)(x_0)}{x - x_0} = \frac{f(x) + g(x) - f(x_0) - g(x_0)}{x - x_0} = \frac{f(x) - f(x_0)}{x - x_0} + \frac{g(x) - g(x_0)}{x - x_0}$$
+    Lấy giới hạn hai vế khi $x \to x_0$ trên miền $X \setminus \{x_0\}$. Theo giả thiết $f, g$ khả vi, hai thương số sai phân bên vế phải hội tụ về $f'(x_0)$ và $g'(x_0)$. Áp dụng luật giới hạn của tổng (Proposition 9.3.14), ta được:
+    $$\lim_{x \to x_0} \frac{(f+g)(x) - (f+g)(x_0)}{x - x_0} = f'(x_0) + g'(x_0)$$
+    Vậy $(f+g)'(x_0) = f'(x_0) + g'(x_0)$.
+    
+    \item \textbf{C/M (d)} Xét thương số sai phân của hàm $f g$:
+    $$ \frac{f(x)g(x) - f(x_0)g(x_0)}{x - x_0} $$
+    Thêm và bớt đại lượng $f(x)g(x_0)$ trên tử, ta có:
+    $$ \frac{f(x)g(x) - f(x)g(x_0) + f(x)g(x_0) - f(x_0)g(x_0)}{x - x_0} $$
+    $$ \Leftrightarrow f(x) \cdot \frac{g(x) - g(x_0)}{x - x_0} + g(x_0) \cdot \frac{f(x) - f(x_0)}{x - x_0} $$
+    Lấy giới hạn khi $x \to x_0$ trên miền $X \setminus \{x_0\}$. Vì $f$ khả vi tại $x_0$, theo Proposition 10.1.10, $f$ liên tục tại $x_0$. Do đó, $\lim_{x \to x_0} f(x) = f(x_0)$. 
+    Đồng thời, theo định nghĩa đạo hàm: $ \lim_{x \to x_0} \frac{g(x) - g(x_0)}{x - x_0} = g'(x_0) \quad \text{và} \quad \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = f'(x_0) $
+
+    Áp dụng luật giới hạn của tổng và tích (Proposition 9.3.14), ta thu được:
+    $$ (fg)'(x_0) = f(x_0)g'(x_0) + g(x_0)f'(x_0).$$
+    \item \textbf{C/M (e)} Sử dụng kết quả từ (a) và (d). Xem $cf$ là tích của hàm hằng $h(x) = c$ và hàm $f(x)$. Theo (a), $h'(x_0) = 0$. Theo quy tắc nhân (d):
+    $$ (cf)'(x_0) = h'(x_0)f(x_0) + h(x_0)f'(x_0) = 0 \cdot f(x_0) + c \cdot f'(x_0) = cf'(x_0) $$
+
+    \item \textbf{C/M (f)} Áp dụng (c) và (e). Ta viết $f - g = f + (-1)g$. Khi đó theo (c):
+    $$ (f - g)'(x_0) = f'(x_0) + ((-1)g)'(x_0) $$
+    Theo (e) với $c = -1$, ta có $((-1)g)'(x_0) = -g'(x_0)$. Do đó:
+    $$ (f - g)'(x_0) = f'(x_0) - g'(x_0).$$
+
+    \item \textbf{C/M (g)} Giả sử $g(x) \neq 0$ trên $X$, thay $h(x) = \frac{1}{g(x)}$ vào thương số sai phân ta được:
+    \begin{center}
+        $\Rightarrow \frac{\frac{1}{g(x)} - \frac{1}{g(x_0)}}{x - x_0}$
+        $= \frac{\frac{g(x_0) - g(x)}{g(x)g(x_0)}}{x - x_0}$
+        $= \frac{g(x_0) - g(x)}{g(x)g(x_0)(x - x_0)} $
+        $= \frac{-(g(x) - g(x_0))}{g(x)g(x_0)(x - x_0)} $
+    \end{center}
+    Tách ra để lấy thương số phân sai của $g(x)$ ta được: $ \left( \frac{-1}{g(x)g(x_0)} \right) \left( \frac{g(x) - g(x_0)}{x - x_0} \right) $
+
+    Vì hàm $g$ khả vi tại $x_0$ nên $g$ liên tục tại $x_0$ (Proposition 10.1.10). Do đó, $\lim_{x \to x_0} g(x) = g(x_0)$. Suy ra:
+    $ \lim_{x \to x_0} \frac{-1}{g(x)g(x_0)} = \frac{-1}{g(x_0) g(x_0)} = \frac{-1}{(g(x_0))^2} $
+
+    Theo định nghĩa đạo hàm tại $x_0$:
+    $ \lim_{x \to x_0} \frac{g(x) - g(x_0)}{x - x_0} = g'(x_0) $
+
+    Nhân hai giới hạn này lại với nhau, ta thu được kết quả:
+    $$ \left(\frac{1}{g}\right)'(x_0) = \frac{-1}{(g(x_0))^2} g'(x_0) = -\frac{g'(x_0)}{(g(x_0))^2} $$
+    \item \textbf{C/M (h)} Áp dụng (d) và (g). Ta viết $\frac{f}{g} = f \left(\frac{1}{g}\right)$. Theo quy tắc nhân (d):
+    $$ \left(\frac{f}{g}\right)'(x_0) = f'(x_0)\left(\frac{1}{g(x_0)}\right) + f(x_0)\left(\frac{1}{g}\right)'(x_0) $$
+    Theo quy tắc nghịch đảo (g) ta được:
+    $$ f'(x_0)\frac{1}{g(x_0)} + f(x_0)\left( \frac{-g'(x_0)}{g(x_0)^2} \right) = \frac{f'(x_0)}{g(x_0)} - \frac{f(x_0)g'(x_0)}{g(x_0)^2} $$
+\end{itemize}
+\subsection*{Exercise 10.1.5}
+\begin{ex}
+    Cho $n$ là một số tự nhiên, và cho $f : \mathbb{R} \to \mathbb{R}$ là hàm số $f(x) := x^n$. Hãy chứng minh rằng $f$ khả vi trên $\mathbb{R}$ và $f'(x) = nx^{n-1}$ với mọi $x \in \mathbb{R}$, áp dụng quy ước rằng $nx^{n-1}$ bằng 0 khi $n = 0$. \textit{(Gợi ý: sử dụng Theorem 10.1.13 và quy nạp toán học.)}
+\end{ex}
+\subsubsection*{Chứng minh}
+Chứng minh bằng phương pháp quy nạp toán học theo biến $n$. Gọi $P(n)$ là mệnh đề: "Hàm số $f(x) = x^n$ khả vi trên $\mathbb{R}$ và $f'(x) = nx^{n-1}$".
+
+\textbf{Trường hợp cơ sở} với $n = 0$. 
+Khi $n = 0$, ta có $f(x) = x^0 = 1$ với mọi $x \in \mathbb{R}$. Đây là một hàm hằng, do đó theo Theorem 10.1.13 phần (a), hàm số này khả vi và có đạo hàm $f'(x) = 0$. Mặt khác, áp dụng công thức của đề bài với quy ước $nx^{n-1} = 0$ khi $n = 0$, công thức cũng cho kết quả bằng $0$. Vậy $P(0)$ đúng.
+
+\textbf{Bước quy nạp} 
+Giả sử mệnh đề $P(n)$ đúng với một số tự nhiên $n \ge 0$ nào đó. Tức là, hàm số $g(x) = x^n$ khả vi và ta đã có $g'(x) = nx^{n-1}$. Ta cần chứng minh $P(n+1)$ cũng đúng, tức là hàm $F(x) = x^{n+1}$ khả vi và $F'(x) = (n+1)x^n$.
+
+Ta có thể tách hàm $F(x)$ thành tích của hai hàm số $ F(x) = x^{n+1} = x^n x = g(x) h(x) $
+với $h(x) = x$. Theo Theorem 10.1.13 phần (b), hàm $h(x)$ khả vi tại mọi điểm và $h'(x) = 1$. Theo giả thiết quy nạp, hàm $g(x)$ cũng khả vi và $g'(x) = nx^{n-1}$.
+
+Bởi vì cả hai hàm $g$ và $h$ đều khả vi, nên theo Quy tắc nhân ở Theorem 10.1.13 phần (d), hàm tích $F = g \cdot h$ cũng khả vi, và đạo hàm của nó được tính bằng công thức: 
+$$ F'(x) = (g h)'(x) = g'(x)h(x) + g(x)h'(x) $$
+
+Thay các giá trị tương ứng vào, ta có $ F'(x) = (nx^{n-1}) x + (x^n) 1 $
+$$\Leftrightarrow  F'(x) = nx^n + x^n $$
+$$\Leftrightarrow  F'(x) = (n+1)x^n $$
+
+Biểu thức này hoàn toàn trùng khớp với mệnh đề cần chứng minh cho trường hợp $n+1$ $\rightarrow$ mệnh đề đúng với mọi số tự nhiên n.
+\subsubsection*{Minh họa}
+\begin{itemize}
+    \item \textbf{Toán học:} Đạo hàm của hàm lũy thừa $f(x) = x^n$ là $f'(x) = n x^{n-1}$. Ý nghĩa hình học của nó chính là tốc độ tăng trưởng các mặt của một khối hình học $n$ chiều khi ta nới rộng cạnh của nó thêm một lượng cực nhỏ.
+    
+    \item \textbf{Ví dụ đời thường:} Hãy nghĩ về hình học trực quan:
+    \begin{itemize}
+        % ----------------- SỢI DÂY (x^1) -----------------
+        \item \textbf{Với $x^1$ (Chiều dài sợi dây):} Khi kéo dài sợi dây thêm một chút, phần tăng thêm chỉ là 1 đoạn tuyến tính (tốc độ tăng là $1 \cdot x^0 = 1$).
+        
+        \begin{tikzpicture}[scale=1]
+            % Sợi dây ban đầu
+            \draw[ultra thick, blue] (0,0) -- (3,0) node[midway, below] {$x$};
+            \fill[blue] (0,0) circle (2pt);
+            \fill[blue] (3,0) circle (2pt);
+            % Phần kéo dài thêm (dx)
+            \draw[ultra thick, red, dashed] (3,0) -- (4,0) node[midway, below] {$\Delta x$};
+            \fill[red] (4,0) circle (2pt);
+            \node[right] at (4.2, 0) {$\rightarrow \text{Đạo hàm } = 1$};
+        \end{tikzpicture}
+        
+        \vspace{0.3cm}
+        % ----------------- HÌNH VUÔNG (x^2) -----------------
+        \item \textbf{Với $x^2$ (Diện tích hình vuông):} Nếu kéo dài cạnh $x$ thêm một chút xíu, diện tích hình vuông sẽ phình ra ở 2 cạnh bên, mỗi cạnh có diện tích tăng thêm là $x \cdot \Delta x$. Tốc độ tăng diện tích chính là $2x$.
+        
+        \begin{tikzpicture}[scale=0.8]
+            % Hình vuông gốc x * x
+            \fill[blue!20] (0,0) rectangle (3,3);
+            \draw[thick, blue] (0,0) rectangle (3,3);
+            \node at (1.5,1.5) {$x^2$};
+            \node[left] at (0,1.5) {$x$};
+            \node[below] at (1.5,0) {$x$};
+            
+            % Phần diện tích tăng thêm ở 2 cạnh (2x)
+            \fill[red!20] (3,0) rectangle (3.4,3);
+            \fill[red!20] (0,3) rectangle (3,3.4);
+            \fill[gray!30] (3,3) rectangle (3.4,3.4); % Góc nhỏ o(dx^2)
+            
+            \draw[thick, red, dashed] (3,0) -- (3.4,0) -- (3.4,3.4) -- (0,3.4) -- (0,3);
+            \draw[thick, red, dashed] (3,3) -- (3.4,3);
+            \draw[thick, red, dashed] (3,3) -- (3,3.4);
+            
+            % Ghi chú tốc độ tăng
+            \node[right, red] at (3.6, 1.5) {Phần phình ra: $2 \text{ cạnh} \times x \rightarrow \text{Đạo hàm } = 2x$};
+        \end{tikzpicture}
+    \end{itemize}
+\end{itemize}
+\subsection*{Exercise 10.1.6}
+\begin{ex}
+    Cho $n$ là một số nguyên \textit{âm}, và cho $f : \mathbb{R} \setminus \{0\} \to \mathbb{R}$ là hàm số $f(x) := x^n$. Hãy chứng minh rằng $f$ khả vi trên $\mathbb{R} \setminus \{0\}$, và $f'(x) = nx^{n-1}$ với mọi $x \in \mathbb{R} \setminus \{0\}$. \textit{(Gợi ý: sử dụng Theorem 10.1.13 và Exercise 10.1.5.)}
+\end{ex}
+$n$ là số nguyên âm, $f: \mathbb{R}\setminus\{0\} \to \mathbb{R}$ và $f(x) := x^n$.
+Chứng minh rằng: $f$ khả vi trên $\mathbb{R}\setminus\{0\}$ và $f'(x) = nx^{n-1}$ $\forall x \in \mathbb{R}\setminus\{0\}$.
+
+\subsubsection*{Chứng minh:}
+Giả sử $n$ nguyên âm, đặt $n = -m$ (với $m \in \mathbb{N}, m > 0$)
+$$ \implies f(x) = x^n = x^{-m} = \frac{1}{x^m} \implies f(x) = \frac{1}{g(x)} $$
+
+Xét $g: \mathbb{R}\setminus\{0\} \to \mathbb{R}, g(x) := x^m$
+Với $m \in \mathbb{N}$, theo kết quả của Exercise 10.1.5, $g$ khả vi tại mọi điểm $x \in \mathbb{R}\setminus\{0\}$ và:
+$$ g'(x) = mx^{m-1} $$
+
+Vì $x \neq 0$ và $m > 0 \implies g(x) = x^m \neq 0$ $\forall x \in \mathbb{R}\setminus\{0\}$.
+Áp dụng Theorem 10.1.13 (g):
+$$ f'(x) = \left(\frac{1}{g}\right)'(x) = \frac{-g'(x)}{g(x)^2} $$
+$$ \implies f'(x) = \frac{-mx^{m-1}}{x^{2m}} $$
+$$ \implies f'(x) = -m x^{(m-1)-2m} = -m x^{-m-1} $$
+
+Thay $m = -n \implies -m = n $\\
+Suy ra $ f'(x) = nx^{n-1} \quad \text{(đpcm)}. $
+\subsubsection*{Minh họa}
+Hãy tưởng tượng hthien có 1 cái bánh pizza chia đều cho $x$ người bạn. Mỗi người nhận $\frac{1}{x}$ phần bánh. Đạo hàm chính là tốc độ sụt giảm phần bánh của hthien khi có thêm 1 người nữa nhảy vào bàn. Dấu trừ trong đạo hàm $f'(x) = -x^{-2}$ (hay $-\frac{1}{x^2}$) thể hiện phần bánh của hthien bị chia bớt. Đặc biệt, nếu bàn đang có 2 người, thêm 1 người bạn sẽ mất đi một mảng bánh lớn. 
+Nhưng nếu bàn đang có 100 người, thêm 1 người nữa thì phần bánh của hthien bị mất đi là cực kỳ nhỏ bé (đó là lý do $x$ càng lớn thì giá trị $-\frac{1}{x^2}$ càng tiến về $0$).
+\subsection*{Exercise 10.1.7}
+\begin{ex}
+    Chứng minh Theorem 10.1.15 - Chain Rule (Hint: Sử dụng Proposition 10.1.7)
+    \textit{Cho $X, Y$ là các tập con của $\mathbb{R}$, cho $x_0 \in X$ là một điểm giới hạn của $X$, và cho $y_0 \in Y$ là một điểm giới hạn của $Y$. Cho $f : X \to Y$ là một hàm số sao cho $f(x_0) = y_0$, và $f$ khả vi tại $x_0$. Giả sử $g : Y \to \mathbb{R}$ là một hàm số khả vi tại $y_0$. Khi đó hàm hợp $g \circ f : X \to \mathbb{R}$ khả vi tại $x_0$, và}
+    $$ (g \circ f)'(x_0) = g'(y_0)f'(x_0). $$
+\end{ex}
+\textbf{Giả thiết theorem:} $X, Y \subset \mathbb{R}$, $x_0 \in X$ là điểm giới hạn của $X$, $y_0 \in Y$ là điểm giới hạn $Y$.
+$f: X \to Y$, $f(x_0) = y_0$ và $f$ khả vi tại $x_0$; $g: Y \to \mathbb{R}$ khả vi tại $y_0$. \\
+Đặt $L_f = f'(x_0)$ \& $L_g = g'(y_0)$. \\
+\textbf{CMR:} $g \circ f$ khả vi tại $x_0$ và đạo hàm $L_f L_g$. \\
+Cần c/m: $\forall \varepsilon > 0, \exists \delta > 0$ sao cho $\forall x \in X$ thoả $|x - x_0| \le \delta$ ta có:
+$$ |g(f(x)) - g(f(x_0)) - L_g L_f(x - x_0)| \le \varepsilon|x - x_0| $$
+\subsubsection*{Chứng minh}
+\textbf{Áp dụng xấp xỉ Newton:}
+\begin{itemize}
+    \item Vì $g$ khả vi tại $y_0$, Proposition 10.1.7, $\exists \delta_g > 0$ sao cho $\forall y \in Y$ thoả $|y - y_0| \le \delta_g$, ta có:
+    $$ |g(y) - g(y_0) - L_g(y - y_0)| \le \varepsilon_g|y - y_0| \quad (1) $$
+    \item Vì $f$ khả vi tại $x_0$, Proposition 10.1.7, $\exists \delta_f > 0$ sao cho $\forall x \in X$ thoả $|x - x_0| \le \delta_f$, ta có:
+    $$ |f(x) - f(x_0) - L_f(x - x_0)| \le \varepsilon_f|x - x_0| \quad (2) $$
+\end{itemize}
+
+Áp dụng bất đẳng thức tam giác (Proposition 4.3.3) (b), $|u + v| \le |u| + |v|$ \\
+Thêm bớt $L_f(x - x_0)$ vào $f(x) - f(x_0)$:
+$$ f(x) - f(x_0) = \underbrace{f(x) - f(x_0) - L_f(x - x_0)}_{u} + \underbrace{L_f(x - x_0)}_{v} $$
+$$ \implies |f(x) - f(x_0)| \le |f(x) - f(x_0) - L_f(x - x_0)| + |L_f(x - x_0)| $$
+$$ (2) \implies |f(x) - f(x_0)| \le \varepsilon_f|x - x_0| + |L_f| |x - x_0| = (\varepsilon_f + |L_f|) |x - x_0| \quad (3) $$
+
+Vì $f$ khả vi tại $x_0$, Proposition 10.1.10, $f$ liên tục tại $x_0$. Do đó ứng với $\delta_g > 0, \exists \delta_c > 0$ $\forall x \in X, |x - x_0| \le \delta_c$, ta có: $|f(x) - f(x_0)| \le \delta_g$.
+
+Chọn $\delta := \min(\delta_f, \delta_g, \delta_c)$. $\forall x \in X, |x - x_0| \le \delta$, ta có $|f(x) - y_0| \le \delta_g$.
+
+Gọi $E$ là sai số hàm hợp: $E = |g(f(x)) - g(f(x_0)) - L_g L_f(x - x_0)|$ \\
+Thêm bớt $L_g(f(x) - f(x_0))$ vào $E$:
+$$ E = |g(f(x)) - g(f(x_0)) - L_g(f(x) - f(x_0)) + L_g(f(x) - f(x_0)) - L_g L_f(x - x_0)| $$
+$$ \implies E = |[g(f(x)) - g(f(x_0)) - L_g(f(x) - f(x_0))] + L_g[f(x) - f(x_0) - L_f(x - x_0)]| $$
+
+Áp dụng bất đẳng thức tam giác, Proposition 4.3.3:
+$$ \implies E \le |g(f(x)) - g(f(x_0)) - L_g(f(x) - f(x_0))| + |L_g| |f(x) - f(x_0) - L_f(x - x_0)| $$
+
+Thay (1) (với $y = f(x)$) và (2) vào Bất đẳng thức trên:
+$$ \implies E \le \varepsilon_g |f(x) - f(x_0)| + |L_g| \varepsilon_f |x - x_0| $$
+
+Thay (3) vào $|f(x) - f(x_0)|$:
+$$ \implies E \le \varepsilon_g (\varepsilon_f + |L_f|) |x - x_0| + |L_g| \varepsilon_f |x - x_0| $$
+$$ \implies E \le [\varepsilon_g (|L_f| + \varepsilon_f) + |L_g| \varepsilon_f] |x - x_0| $$
+Chọn $\varepsilon_f = \frac{\varepsilon}{2(|L_g| + 1)} > 0$, khi đó $|L_g|\varepsilon_f < \frac{\varepsilon}{2}$\\
+Chọn $\varepsilon_g = \frac{\varepsilon}{2(|L_f| + \varepsilon_f + 1)} > 0$, khi đó $\varepsilon_g(|L_f| + \varepsilon_f) < \frac{\varepsilon}{2}$
+
+$$ \implies [\varepsilon_g(|L_f| + \varepsilon_f) + |L_g|\varepsilon_f] < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon $$
+Từ đó ta có:
+$$ E \le \varepsilon |x - x_0|, \forall |x - x_0| \le \delta $$
+Theo Proposition 10.1.7, $g \circ f$ khả vi tại $x_0$ với đạo hàm là $L_g L_f = g'(y_0)f'(x_0)$.
+\subsubsection*{Minh họa}
+\begin{itemize}
+    \item Đây chính xác là hệ thống truyền động qua các đĩa răng trong đồng hồ hoặc xe đạp.
+    \item \textbf{Hàm $f(x)$:} Nếu bạn đạp bàn đạp làm đĩa răng thứ nhất (đĩa trước) quay $1$ vòng, nó sẽ truyền động qua xích làm đĩa răng thứ hai (ổ líp bánh sau) quay được $2$ vòng (giả sử đĩa sau có chu vi nhỏ bằng $1/2$ đĩa trước) $\Rightarrow (f' = 2)$.
+    \item \textbf{Hàm $g(y)$:} Nếu đĩa răng thứ hai quay $1$ vòng, nó tiếp tục truyền động làm bánh xe (hoặc một đĩa răng thứ ba) quay được $3$ vòng $\Rightarrow (g' = 3)$.
+    \item \textbf{Hàm hợp $g(f(x))$:} Vậy nếu bạn đạp bàn đạp $1$ vòng, bánh xe sẽ quay được tổng cộng: $3 \times 2 = 6$ vòng! Đạo hàm (tốc độ quay) được nhân dồn lại với nhau qua các "cầu nối" là những đĩa răng.
+\end{itemize}
+\textbf{Video minh họa:} \href{https://www.youtube.com/shorts/iFBXQxLojBs}{Unlock the Secrets of Gear Ratios for Maximum Bike Performance}
+\subsection*{Exercise ???}
+\begin{ex}
+    Chứng minh Corollary 10.1.12.\\
+    Cho $X$ là một tập con của $\mathbb{R}$, và cho $f : X \to \mathbb{R}$ là một hàm số khả vi trên $X$. Khi đó $f$ cũng liên tục trên $X$.
+\end{ex}
+\subsubsection*{Chứng minh}
+Để chứng minh $f$ liên tục trên toàn bộ tập $X$, ta cần chứng minh $f$ liên tục tại một điểm $x_0$ bất kỳ thuộc $X$.
+
+Lấy một điểm $x_0 \in X$ tùy ý. Theo Definition 9.1.18, $x_0$ bắt buộc phải rơi vào một trong hai trường hợp: $x_0$ là một điểm giới hạn của $X$, hoặc $x_0$ là một điểm cô lập của $X$. Ta xét lần lượt hai trường hợp:\\
+\textbf{Trường hợp 1:} $x_0$ là điểm giới hạn của $X$.
+
+Theo giả thiết $f$ khả vi trên miền $X$, nên theo Definition 10.1.11, $f$ khả vi tại mọi điểm giới hạn thuộc $X$. Do đó, $f$ khả vi tại $x_0$.
+
+Áp dụng Proposition 10.1.10, vì $f$ khả vi tại $x_0$ nên $f$ liên tục tại $x_0$.\\
+\textbf{Trường hợp 2:} $x_0$ là điểm cô lập của $X$.
+
+Ta sẽ chứng minh tính liên tục bằng định nghĩa $\varepsilon-\delta$. Theo Proposition 9.4.7 phần (c), $f$ liên tục tại $x_0$ nếu: với mọi $\varepsilon > 0$, tồn tại $\delta > 0$ sao cho $|f(x) - f(x_0)| < \varepsilon$ với mọi $x \in X$ thỏa mãn $|x - x_0| < \delta$.
+
+Vì $x_0$ là điểm cô lập của $X$, theo Definition 9.1.18, tồn tại một khoảng cách $\delta_0 > 0$ sao cho $|x_0 - x| > \delta_0$ với mọi $x \in X \setminus \{x_0\}$. \textit{(Lưu ý: Để tránh nhầm lẫn ký hiệu với mức sai số $\varepsilon$ của tính liên tục, 
+ta chủ động dùng $\delta_0$ để ký hiệu khoảng cách để phân biệt $\varepsilon$ khoảng cách trong Definition 9.1.18)}.
+
+Cho trước một số $\varepsilon > 0$ bất kỳ. Ta chọn $\delta := \delta_0 > 0$.
+
+Xét một điểm $x \in X$ bất kỳ thỏa mãn $|x - x_0| < \delta$. Vì $\delta = \delta_0$, ta có $|x - x_0| < \delta_0$.
+
+Do $|x - x_0| < \delta_0$, $x$ không thể thuộc tập $X \setminus \{x_0\}$. Vì $x$ vẫn phải thuộc $X$, nên khả năng duy nhất xảy ra là $x = x_0$.
+
+Thay $x = x_0$ vào biểu thức chênh lệch hàm số, ta có $|f(x) - f(x_0)| = |f(x_0) - f(x_0)| = 0$.
+
+Vì $\varepsilon > 0$, ta hiển nhiên có $|f(x) - f(x_0)| = 0 < \varepsilon$.
+
+Bất đẳng thức được thỏa mãn, do đó $f$ liên tục tại $x_0$.\\
+\textbf{Kết luận:} Từ hai trường hợp trên (điểm giới hạn và điểm cô lập), ta kết luận $f$ liên tục tại mọi điểm thuộc $X$, tức là $f$ liên tục trên $X$. 
+
+\end{document}

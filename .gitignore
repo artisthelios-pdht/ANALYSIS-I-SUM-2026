@@ -1,0 +1,22 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.lof
+*.lot
+*.bbl
+*.blg
+*.synctex.gz
+*.mp4
+*.mkv
+*.mov
+*.avi
+
+
+# Folder build
+out/

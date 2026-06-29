@@ -1,0 +1,1000 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{float}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[table]{xcolor} 
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[ragged]{footmisc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec} 
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{xltabular}
+\usepackage{longtable}
+\definecolor{logored}{RGB}{210,35,42}
+\usetikzlibrary{shapes.geometric, trees, arrows.meta, positioning, calc, matrix, decorations.pathreplacing, calligraphy}
+\usepackage[a4paper, margin=2.2cm, top=2.4cm, bottom=2.4cm]{geometry}
+\setlength{\headheight}{14.5pt} 
+
+\newenvironment{clobox}{
+    \vspace{0.5cm} 
+    \begin{tcolorbox}[
+        colback=white,
+        colframe=black,
+        colbacktitle=white,
+        coltitle=black,
+        boxrule=0.8pt,
+        arc=0mm,
+        title=\textbf{Course Learning Outcomes (CLOs)}
+    ]
+    Sau khi hoàn thành chương này, người học có khả năng:
+    \begin{enumerate}
+}{
+    \end{enumerate}
+    \end{tcolorbox}
+    \vspace{0.5cm}
+}
+\lstnewenvironment{outputstyle}
+{
+\lstset{
+    basicstyle=\ttfamily\small,
+    frame=single,
+    numbers=none,
+    backgroundcolor=\color{gray!12},
+    breaklines=true,
+    breakatwhitespace=true,
+    xleftmargin=5pt,
+    xrightmargin=5pt,
+    framexleftmargin=5pt,
+    framexrightmargin=5pt
+}
+}{}
+\titleformat{\section}[display]
+  {\normalfont\huge\bfseries}
+  {Chapter \thesection}
+  {10pt}
+  {\Huge}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection.}
+  {0.5em}
+  {}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsection.}
+  {0.5em}
+  {}
+
+\newtcblisting{syntaxbox}{
+    colback=gray!10,
+    colframe=gray!50,
+    arc=3pt,
+    boxrule=0.5pt,
+    listing engine=listings,    
+    listing only,
+    listing options={
+        basicstyle=\ttfamily\small,
+        breaklines=true,
+        keepspaces=true,          
+        columns=fullflexible,     
+        tabsize=4                
+    }
+}
+\newtcblisting{pythonbox}{
+    colback=gray!5,
+    colframe=gray!40,
+    arc=3pt,
+    boxrule=0.8pt,
+    listing engine=listings,    
+    listing only,
+    listing options={
+        language=Python,
+        basicstyle=\ttfamily\small,
+        keywordstyle=\color{blue}\bfseries,
+        commentstyle=\color{green!50!black}\itshape,
+        stringstyle=\color{red!70!black},
+        breaklines=true,
+        keepspaces=true,          
+        columns=fullflexible,     
+        tabsize=4                
+    }
+}
+\newtcolorbox{ex}{
+    enhanced,
+    colback=gray!10,
+    boxrule=0pt,
+    frame hidden,
+    borderline west={3pt}{0pt}{logored},
+    sharp corners,
+    left=10pt,
+    fontupper=\itshape,
+}
+
+\newtcolorbox{note}[1][]{
+    enhanced,
+    breakable,
+    colback=gray!5,
+    colframe=gray!70!black,
+    title={\textbf{Key Takeaway}},
+    coltitle=white,
+    fonttitle=\bfseries,
+    boxrule=1pt,
+    arc=3pt,
+    attach boxed title to top left={xshift=10pt, yshift=-2.5mm},
+    boxed title style={colback=gray!70!black, arc=3pt, boxrule=0pt},
+    before skip=15pt,
+    after skip=15pt
+}
+
+\usetikzlibrary{matrix, decorations.pathreplacing, arrows.meta, positioning}
+\newcommand{\orgleft}{Analysis I}
+\newcommand{\orgright}{Helios}
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyhead[L]{\orgleft}   
+\fancyhead[R]{\orgright}  
+\renewcommand{\headrulewidth}{0.8pt} 
+\renewcommand{\footrulewidth}{0pt}  
+\fancyfoot[C]{\thepage}   
+\renewcommand{\arraystretch}{1.5} 
+\setlength{\tabcolsep}{10pt}    
+\setlength{\parindent}{0.5cm}
+\begin{document}
+\begin{titlepage}
+    % --- TRANG BÌA CHÍNH ---
+    \begin{center}
+        % Đẩy tiêu đề xuống một khoảng vừa phải
+        \vspace*{1.5cm}
+
+        % Tiêu đề chính
+        {\large \textbf{Final Exam Review}}\\[0.3cm]
+        {\Large \textbf{Introduction to Mathematical Analysis}}
+
+        \vfill
+
+        {\large by} \\[0.3cm]
+        {\large\textbf{Pham Dang Hoang Thien}}
+
+        \vfill
+
+        {\small Compiled as a comprehensive reference guide for the Final Examination. \\
+        This material synthesizes core concepts, theorems, and methodologies from: \\[0.2cm]
+        \textit{Analysis I} (Terence Tao, 2022) \\
+        \textit{Calculus: Early Transcendentals, 9th Edition} (James Stewart) \\
+        \textit{Numerical Analysis, 2nd Edition} (Francis Scheid) \\[0.3cm]}
+        {\large \selectlanguage{english}\today}
+
+        \vfill
+
+        \copyright~2026 Pham Dang Hoang Thien. All rights reserved. \\[0.4cm]
+        
+        \begin{minipage}{0.9\textwidth}
+            \centering
+            \small
+            % These materials were compiled during the learning process of the AI 1 class by Pham Dang Hoang Thien from Samsung Innovation Campus 2026 - AI source. The author hereby grants permission to reproduce and distribute copies of this document for personal study and review.
+        \end{minipage}
+
+    \end{center}
+
+    \vfill
+    \vspace{0.5cm}
+
+    \begin{flushleft}
+        \begin{tabular}{@{}ll}
+            Student: & Pham Dang Hoang Thien \\
+                     & UMT - Faculty of Information Technology \\
+                     & {\large \selectlanguage{english}\today} \\[0.6cm]
+                     
+            Course: & Introduction to Mathematical Analysis \\
+                    & Summer Semester 2026
+        \end{tabular}
+    \end{flushleft}
+\end{titlepage}
+
+% --- TRANG PHỤ BÌA (Danh sách nhóm) ---
+\clearpage
+\begin{titlepage}
+    \vspace*{3cm}
+    \begin{flushright}
+        \textbf{\large STUDY GROUP \& CONTRIBUTORS} \\[2.5cm]
+
+        \textsc{Main Compiler} \\[0.3cm]
+        \textbf{Pham Dang Hoang Thien} \\
+        \textit{UMT - Faculty of Information Technology} \\
+        \textit{Summer Semester 2026} \\[1.5cm]
+
+        % \textsc{Study Group Members} \\[0.3cm]
+        
+    \end{flushright}
+\end{titlepage}
+\clearpage
+
+\clearpage                 
+\pagenumbering{arabic}     
+\setcounter{page}{1}       
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\clearpage
+\section{Limit of a Sequence}
+\begin{ex}
+    $(a)$ ($5$ điểm) \textit{Tính giới hạn $l$ của dãy số $\{u_n\}_{n=1}^{\infty}$ được xác định bởi $u_n = e^{-\frac{1}{\sqrt{n}}}$.\\
+    $(b)$ ($10$ điểm) Chứng minh $\lim_{n \to \infty} u_n = l$ bằng ngôn ngữ $\varepsilon$.\\
+    $(c)$ ($10$ điểm) Tìm công thức để tính chỉ số tối ưu}
+    $$ N_{\varepsilon}^{\text{opt}} = \min\{N(\varepsilon); |u_n - l| < \varepsilon, \ \forall n \ge N_{\varepsilon}\}, \ \forall \varepsilon \in (0, \infty). $$
+\end{ex}
+\subsection*{Solve (a) Tính giới hạn $l$ của dãy.}
+\textit{Nháp (a). Nếu $\lim a_n = L$ và hàm $f$ liên tục tại $L$ thì $\lim f(a_n) = f(L)$}
+\textbf{Giải:}
+
+    \textbf{C1:} Ta có hàm số $f(x) = e^x$ là hàm sơ cấp nên liên tục tại mọi $x \in \mathbb{R}$, do đó:
+    $$ \lim_{n \to \infty} e^{-1/\sqrt{n}} = e^{\lim_{n \to \infty} \left(-\frac{1}{\sqrt{n}}\right)} = e^0 = 1. $$
+
+    \textbf{C2:} Khi $n \to \infty$: $\sqrt{n} \to \infty \Rightarrow \frac{1}{\sqrt{n}} \to 0 \Rightarrow -\frac{1}{\sqrt{n}} \to 0$ \\
+    Vì hàm mũ $e^x$ liên tục trên $\mathbb{R}$, nên
+    $$ \lim_{n \to \infty} u_n = \lim_{n \to \infty} e^{-1/\sqrt{n}} = e^0 = 1. $$
+    Vậy giới hạn dãy số là $1$.
+\textit{Nháp (b).
+    $$ |u_n - L| < \varepsilon \Leftrightarrow \left| e^{-1/\sqrt{n}} - 1 \right| < \varepsilon $$
+    Xét dấu: $n \ge 1$ nên $\frac{1}{\sqrt{n}} > 0 \Rightarrow -\frac{1}{\sqrt{n}} < 0$. \\
+    Vì $e^x$ luôn đồng biến nên $e^{-1/\sqrt{n}} < e^0 = 1$
+    $$ \Rightarrow 1 - e^{-1/\sqrt{n}} < \varepsilon $$
+    $$ \Rightarrow e^{-1/\sqrt{n}} > 1 - \varepsilon $$
+    \textit{(Lưu ý điều kiện để lấy logarit: Tập xác định của $\ln(x)$ là $x > 0$. Do đó ta cần chia trường hợp $1 - \varepsilon > 0 \Leftrightarrow 0 < \varepsilon < 1$ và $1 - \varepsilon \le 0 \Leftrightarrow \varepsilon \ge 1$)}
+}\\
+Với trường hợp $0 < \varepsilon < 1$:
+$$ \Rightarrow -\frac{1}{\sqrt{n}} > \ln(1-\varepsilon) $$
+$$ \Rightarrow \frac{1}{\sqrt{n}} < -\ln(1-\varepsilon) $$
+$$ \Rightarrow n > \frac{1}{[\ln(1-\varepsilon)]^2} $$
+$$ \Rightarrow \text{chọn } N_0 = \left[ \frac{1}{\ln^2(1-\varepsilon)} \right] $$
+
+\vspace{1em}
+\subsection*{Solve (b) Chứng minh bằng ngôn ngữ $\varepsilon$.} $\forall \varepsilon > 0, \exists N_0 \in \mathbb{N}^*$ sao cho $\forall n > N_0$, $\left| e^{-1/\sqrt{n}} - 1 \right| < \varepsilon$.
+
+Xét $\varepsilon > 0$:
+\begin{itemize}
+    \item \textbf{TH $\varepsilon \ge 1$:} chọn $N_0 = 1, \forall n > 1$ và $e^{-1/\sqrt{n}} > 0$, ta luôn có:
+    $$ \left| e^{-1/\sqrt{n}} - 1 \right| = 1 - e^{-1/\sqrt{n}} < 1 \le \varepsilon \text{ (thoả).} $$
+    \item \textbf{TH $0 < \varepsilon < 1$:} chọn $N_0 = \left[ \frac{1}{\ln^2(1-\varepsilon)} \right], \forall n > N_0$, ta có:
+    \[
+    \begin{aligned}
+    n &> \frac{1}{\ln^2(1-\varepsilon)} \\
+    \Rightarrow \sqrt{n} &> \sqrt{\frac{1}{\ln^2(1-\varepsilon)}} \\
+    \Rightarrow \sqrt{n} &> \frac{1}{|\ln(1-\varepsilon)|} \quad (\text{mà } 0 < \varepsilon < 1 \Rightarrow \ln(1-\varepsilon) < 0) \\
+    \Rightarrow \sqrt{n} &> \frac{1}{-\ln(1-\varepsilon)} \\
+    \Rightarrow -\frac{1}{\sqrt{n}} &> \ln(1-\varepsilon) \\
+    \Rightarrow e^{-1/\sqrt{n}} &> 1 - \varepsilon \\
+    \Rightarrow 1 - e^{-1/\sqrt{n}} &< \varepsilon.
+    \end{aligned}
+    \]
+\end{itemize}
+
+Vì $\frac{1}{\sqrt{n}} > 0 \Rightarrow e^{-1/\sqrt{n}} < e^0 = 1 \Rightarrow 1 - e^{-1/\sqrt{n}} > 0$, do đó:
+$$ \left| e^{-1/\sqrt{n}} - 1 \right| = 1 - e^{-1/\sqrt{n}} < \varepsilon. $$
+Trong mọi TH $\varepsilon > 0$, ta đều tìm đc $N_0$ thoả định nghĩa giới hạn. Vậy $\lim_{n \to \infty} e^{-1/\sqrt{n}} = 1$ (đpcm).
+
+\vspace{1em}
+\subsection*{Solve (c) Tìm công thức tính chỉ số tối ưu.} 
+Theo định nghĩa ta cần tìm số nguyên dương $N$ nhỏ nhất sao cho $\forall n > N$, ta có:
+$$ |u_n - L| < \varepsilon \Leftrightarrow \left| e^{-1/\sqrt{n}} - 1 \right| < \varepsilon $$
+Vì $n \ge 1 \Rightarrow \frac{1}{\sqrt{n}} > 0 \Rightarrow -\frac{1}{\sqrt{n}} < 0$. Hàm $e^x$ đồng biến nên $e^{-1/\sqrt{n}} < e^0 = 1$
+$$ \Rightarrow 1 - e^{-1/\sqrt{n}} < \varepsilon \Leftrightarrow e^{-1/\sqrt{n}} > 1 - \varepsilon \quad (*) $$
+Xét $\varepsilon \in (0, \infty)$:
+\begin{itemize}
+    \item \textbf{TH1: $\varepsilon \ge 1$.} Lúc này $1 - \varepsilon \le 0$. Vì $e^{-1/\sqrt{n}} > 0$ luôn đúng $\forall n \ge 1$ nên $(*)$ tự động thoả mãn $\forall n \in \mathbb{N}^*$.
+    $$ \Rightarrow N_\varepsilon^{\text{opt}} = 1 $$
+
+    \item \textbf{TH2: $0 < \varepsilon < 1$.} \\
+    Ta có: $n > \frac{1}{\ln^2(1-\varepsilon)}$ (cmt) \\
+    Cần tìm $N$ nhỏ nhất sao cho $n \ge N$ thì $n > \frac{1}{\ln^2(1-\varepsilon)} \Rightarrow N > \frac{1}{\ln^2(1-\varepsilon)}$
+    $$ \Rightarrow N_\varepsilon^{\text{opt}} = \left[ \frac{1}{\ln^2(1-\varepsilon)} \right] + 1. $$
+\end{itemize}
+Vậy
+$$ N_\varepsilon^{\text{opt}} = \begin{cases} 
+1 & \text{khi } \varepsilon \ge 1 \\ 
+\left\lfloor \frac{1}{\ln^2(1-\varepsilon)} \right\rfloor + 1 & \text{khi } 0 < \varepsilon < 1 
+\end{cases} $$
+
+\begin{note}
+    \textbf{1. ĐỊNH NGHĨA VÀ NGUYÊN LÝ CỐT LÕI}\\
+    \textbf{\textit{A. Định nghĩa Giới hạn bằng $\varepsilon - N$}}
+    \begin{itemize}
+        \item \textbf{Giới hạn hữu hạn ($L$):} $\lim_{n \to \infty} u_n = L$ khi và chỉ khi với mọi $\varepsilon > 0$ bé tùy ý, luôn tồn tại một mốc $N_0$ đủ lớn sao cho với mọi $n > N_0$, ta luôn có $|u_n - L| < \varepsilon$.
+        \item \textbf{Giới hạn vô hạn ($+\infty$):} $\lim_{n \to \infty} u_n = +\infty$ khi và chỉ khi với mọi $E > 0$ lớn tùy ý, tồn tại $N_0$ sao cho với mọi $n > N_0$, ta có $u_n > E$.
+    \end{itemize}
+
+    \textbf{\textit{B. Nguyên lý "Đẩy Giới Hạn" (Định lý Hàm số liên tục)}}
+    \textit{(Đây là công cụ bạn đã dùng ở bài chứa phân số $\frac{1}{e^n}$ hoặc $e^{-n}$)}
+    \begin{itemize}
+        \item \textbf{Định lý:} Nếu dãy số $\lim_{n \to \infty} u_n = L$ và hàm số $f(x)$ liên tục tại điểm $L$, thì bạn được quyền đẩy dấu limit vào trong: 
+        $$\lim_{n \to \infty} f(u_n) = f(L)$$
+        \item \textbf{Lưu ý:} Theo Giải tích, tất cả các hàm số sơ cấp đều liên tục trên toàn bộ Tập xác định (TXĐ) của chúng.
+    \end{itemize}
+
+    \vspace{1em}
+    \textbf{2. TẬP XÁC ĐỊNH \& TÍNH LIÊN TỤC CỦA CÁC HÀM CƠ BẢN}\\
+    Để biết khi nào được "đẩy dấu limit" vào trong, bạn phải thuộc nằm lòng TXĐ của các hàm sau:
+    \begin{enumerate}
+        \item \textbf{Nhóm Hàm Mũ - Exponential}
+        \begin{itemize}
+            \item \textbf{Hàm số:} $y = e^x$ hoặc $y = a^x$ (với $a > 0$).
+            \item \textbf{TXĐ \& Liên tục:} $\mathbb{R}$ (mọi số thực). Bạn luôn được quyền đẩy $\lim$ lên trên số mũ ở bất kỳ bài nào.
+        \end{itemize}
+
+        \item \textbf{Nhóm Hàm Logarit - Logarithmic}
+        \begin{itemize}
+            \item \textbf{Hàm số:} $y = \ln x$ hoặc $y = \log_a x$.
+            \item \textbf{TXĐ \& Liên tục:} $(0, +\infty)$.
+            \item \textbf{Lưu ý đi thi:} Chỉ được đẩy $\lim$ vào trong $\ln$ nếu cụm bên trong tiến về một số lớn hơn $0$. Nếu cụm bên trong tiến về $0^+$, kết quả $\lim$ sẽ là $-\infty$.
+        \end{itemize}
+
+        \item \textbf{Nhóm Hàm Lượng Giác - Trigonometric}
+        \begin{itemize}
+            \item $\sin x$ và $\cos x$: Liên tục trên toàn bộ $\mathbb{R}$.
+            \item $\tan x$: Liên tục trên $\mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi\right\}$.
+            \item $\cot x$: Liên tục trên $\mathbb{R} \setminus \{k\pi\}$.
+        \end{itemize}
+
+        \item \textbf{Nhóm Hàm Lượng Giác Ngược - Inverse Trig}
+        \begin{itemize}
+            \item $\arcsin x$ và $\arccos x$: Chỉ xác định và liên tục trên đoạn $[-1, 1]$.
+            \item $\arctan x$ và $\operatorname{arccot} x$: Liên tục trên toàn bộ $\mathbb{R}$. \textit{(Đặc biệt: $\lim_{x \to +\infty} \arctan x = \frac{\pi}{2}$)}.
+        \end{itemize}
+
+        \item \textbf{Nhóm Hàm Lũy Thừa \& Căn Thức}
+        \begin{itemize}
+            \item \textbf{Đa thức ($x^n$):} Liên tục trên $\mathbb{R}$.
+            \item \textbf{Căn bậc chẵn ($\sqrt{x}, \sqrt[4]{x}, \dots$):} Liên tục trên $[0, +\infty)$.
+            \item \textbf{Căn bậc lẻ ($\sqrt[3]{x}, \dots$):} Liên tục trên $\mathbb{R}$.
+        \end{itemize}
+    \end{enumerate}
+
+    \vspace{1em}
+    \textbf{3. CÁC CÔNG THỨC GIỚI HẠN DÃY SỐ CƠ BẢN}\\
+    Nếu đề cho thẳng dãy số (không bọc trong hàm nào), hãy dùng các kết quả tiêu chuẩn sau:
+
+    \begin{itemize}
+        \item \textbf{Lũy thừa của $n$:}
+        \begin{itemize}
+            \item $\lim_{n \to \infty} n^\alpha = +\infty$ \quad (nếu $\alpha > 0$)
+            \item $\lim_{n \to \infty} \frac{1}{n^\alpha} = 0$ \quad (nếu $\alpha > 0$)
+        \end{itemize}
+        \item \textbf{Hàm mũ của $n$:}
+        \begin{itemize}
+            \item $\lim_{n \to \infty} q^n = 0$ \quad (nếu $-1 < q < 1$)
+            \item $\lim_{n \to \infty} q^n = +\infty$ \quad (nếu $q > 1$)
+        \end{itemize}
+        \item \textbf{Hằng số $e$:}
+        \begin{itemize}
+            \item $\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e$
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{1em}
+    \textbf{4. XỬ LÝ DẠNG VÔ ĐỊNH $\left(\frac{0}{0}, \frac{\infty}{\infty}, 1^\infty\right)$}\\
+    Khi bạn thay số vào mà ra dạng vô định, hãy chuyển biến $n$ (rời rạc) thành biến $x$ (liên tục) $\lim_{x \to +\infty}$, sau đó dùng 3 những cách sau:
+    \textbf{\textit{A. Vô cùng bé tương đương - VCB}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Dạng $\frac{0}{0}$ khi $U \to 0$ (cho phép nhân/chia).
+        \item \textbf{Bảng công thức khi $U \to 0$:}
+        $$ \begin{array}{l @{\hspace{20pt}} l}
+        \sin U \sim U & e^U - 1 \sim U \\
+        \tan U \sim U & \ln(1+U) \sim U \\
+        1 - \cos U \sim \frac{U^2}{2} & (1+U)^\alpha - 1 \sim \alpha U \\
+        \arcsin U \sim U & \sqrt[n]{1+U} - 1 \sim \frac{1}{n}U \\
+        \arctan U \sim U & 
+        \end{array} $$
+    \end{itemize}
+
+    \textbf{\textit{B. Quy tắc L'Hospital}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Dạng $\frac{0}{0}$ hoặc $\frac{\infty}{\infty}$ khi không dùng được VCB.
+        \item \textbf{Công thức:} Đạo hàm tử chia đạo hàm mẫu (được dùng liên tiếp nếu vẫn vô định).
+        $$ \lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)} $$
+    \end{itemize}
+
+    \textbf{\textit{C. Quy tắc kẹp - Squeeze Theorem}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Thường gặp dạng chứa $\sin(\infty), \cos(\infty)$ không có giới hạn trực tiếp.
+        \item \textbf{Nguyên lý cốt lõi:} 
+        $$ \text{Đại lượng vô cùng bé } (U \to 0) \times \text{Hàm bị chặn } (|V| \le M) = 0 $$
+    \end{itemize}
+\end{note}
+\subsubsection*{Bổ sung: Ví dụ minh họa cho phần 4}
+\textbf{1. Ví dụ áp dụng Vô Cùng Bé (VCB)}\\
+\textit{Ví dụ 1:} Tính $\lim_{x \to 0} \frac{\sin(3x)}{e^{2x} - 1}$
+\begin{itemize}
+    \item \textbf{Phân tích:} Khi $x \to 0$, các lõi $2x \to 0$ và $3x \to 0$. Áp dụng VCB: $(e^{2x} - 1) \sim 2x$ và $\sin(3x) \sim 3x$.
+    \item \textbf{Giải:}
+    $$ \lim_{x \to 0} \frac{\sin(3x)}{e^{2x} - 1} = \lim_{x \to 0} \frac{3x}{2x} = \frac{3}{2} $$
+\end{itemize}
+
+\textit{Ví dụ 2 (Kết hợp Cosin):} Tính $\lim_{x \to 0} \frac{1-\cos(4x)}{x^2 e^x}$
+\begin{itemize}
+    \item \textbf{Phân tích:} Lõi $4x \to 0$. Ta có $1-\cos(4x) \sim \frac{(4x)^2}{2} = 8x^2$. Ở mẫu số, $e^0 = 1$ (không gây vô định) nên được giữ nguyên.
+    \item \textbf{Giải:}
+    $$ \lim_{x \to 0} \frac{1-\cos(4x)}{x^2 e^x} = \lim_{x \to 0} \frac{8x^2}{x^2 e^x} = \lim_{x \to 0} \frac{8}{e^x} = \frac{8}{e^0} = 8 $$
+\end{itemize}
+\textbf{2. Ví dụ áp dụng Quy tắc L'Hospital}\\
+\textit{Ví dụ 3:} Tính $\lim_{x \to 0} \frac{e^x + e^{-x} - 2}{x^2}$
+\begin{itemize}
+    \item \textbf{Nháp:} Thay $x=0$ vào ta được $\frac{1+1-2}{0} = \frac{0}{0}$. Ta cần dùng L'Hôpital đạo hàm cả tử và mẫu.
+    \item \textbf{Lần 1:} $\lim_{x \to 0} \frac{e^x - e^{-x}}{2x} \Rightarrow$ Thay $x=0$ vào được $\frac{1-1}{0} = \frac{0}{0}$ (Vẫn vô định, đạo hàm tiếp lần 2).
+    \item \textbf{Lần 2:} $\lim_{x \to 0} \frac{e^x - (-e^{-x})}{2} = \lim_{x \to 0} \frac{e^x + e^{-x}}{2}$
+    \item \textbf{Giải:} Thay $x=0$ vào ta thu được kết quả: $\frac{1+1}{2} = 1$.
+\end{itemize}
+\textbf{3. Ví dụ áp dụng Quy tắc Kẹp}\\
+\textit{Ví dụ 4 (Hàm số):} Tính $\lim_{x \to 0} x\cos\left(\frac{1}{x}\right)$
+\begin{itemize}
+    \item \textbf{Phân tích:} Hàm có dạng $0 \cdot \cos(\infty)$ (không tính trực tiếp được do góc tiến ra vô cùng).
+    \item \textbf{Trình bày:} Ta có $-1 \le \cos\left(\frac{1}{x}\right) \le 1 \implies \left|\cos\left(\frac{1}{x}\right)\right| \le 1$ (Hàm bị chặn). Mặt khác, đại lượng $\lim_{x \to 0} x = 0$ (Vô cùng bé). Theo quy tắc kẹp:
+    $$ \lim_{x \to 0} x\cos\left(\frac{1}{x}\right) = 0 $$
+\end{itemize}
+
+\textit{Ví dụ 5 (Dãy số):} Tính $\lim_{n \to +\infty} \frac{\sin^2 n - \cos^3 n}{n}$
+\begin{itemize}
+    \item \textbf{Phân tích:} Tách biểu thức thành tích của $\frac{1}{n}$ và $(\sin^2 n - \cos^3 n)$.
+    \item \textbf{Trình bày:} Cụm lượng giác bị chặn: $|\sin^2 n - \cos^3 n| \le |\sin^2 n| + |-\cos^3 n| \le 1 + 1 = 2$. Cụm $\frac{1}{n}$ là đại lượng vô cùng bé vì $\lim_{n \to +\infty} \frac{1}{n} = 0$. Áp dụng quy tắc kẹp:
+    $$ \lim_{n \to +\infty} \frac{\sin^2 n - \cos^3 n}{n} = 0 $$
+\end{itemize}
+\newpage
+
+\section{Limit of a Function}
+\begin{ex}
+    $(a)$ ($5$ điểm) \textit{Tính giới hạn của hàm số $\lim_{x \to x_0} f(x)$ với $f(x) = \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1}$ tại $x = 1$.\\
+    $(b)$ ($10$ điểm) Chứng minh $\lim_{x \to x_0} f(x) = l$ với giới hạn $l$ tìm được ở câu (a) bằng ngôn ngữ $\varepsilon$-$\delta$.\\
+    $(c)$ ($10$ điểm) Tìm công thức để tính $\delta_{\varepsilon}^{\text{opt}}$ tối ưu}
+    $$ \delta_{\varepsilon}^{\text{opt}}(x_0) := \min\{\delta(x_0, \varepsilon); |x - x_0| < \delta(x_0, \varepsilon) \Rightarrow |f(x) - l| < \varepsilon\}, \ \forall \varepsilon \in (0, \infty). $$
+\end{ex}
+\subsection*{Solve (a) Tính giới hạn hàm số.}
+Ta có: $f(x) = \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1}$ khi $x = 1$
+$$\Rightarrow f(1) = \frac{2^4 - 6^3 + 1^2 + 3}{1 - 1} = \frac{0}{0}$$
+Áp dụng quy tắc L'Hospital khi giới hạn có dạng vô định $\frac{0}{0}$:
+$$\Rightarrow \lim_{x \to 1} \frac{8x^3 - 18x^2 + 2x}{1}  $$
+Thay $x = 1$ vào ta được
+$$\Rightarrow 8(1)^3 - 18(1)^2 + 2 = -8$$
+Kết luận: $\lim_{x \to 1}f(x) = -8 $.
+\subsection*{Solve (b) Chứng minh $\lim_{x \to x_0} f(x) = -8$ bằng ngôn ngữ $\varepsilon - \delta $}
+\subsubsection*{1. Phần Nháp (Tìm $\delta$)}
+$\forall \varepsilon > 0, \exists \delta > 0, 0 < |x - 1| < \delta \Rightarrow |f(x) - (-8)| < \varepsilon$.
+
+Ta biến đổi:
+$$ |f(x) - (-8)| = \left| \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1} - (-8) \right| = \left| \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1} + 8 \right| $$
+
+\textit{Dùng lược đồ Horner để phân tích tử số:} (Quy tắc "Hạ đầu, nhân ngang, cộng chéo", số cuối phải $= 0$)
+$$
+\begin{array}{c|c c c c c}
+    & 2 & -6 & 1 & 0 & 3 \\
+    \hline
+    x=1 & 2 & -4 & -3 & -3 & 0
+\end{array}
+$$
+$ \Rightarrow (x-1)(2x^3 - 4x^2 - 3x - 3) $
+
+Thay vào biểu thức:
+$$ \Rightarrow |f(x) + 8| = \left| \frac{(x-1)(2x^3 - 4x^2 - 3x - 3)}{x-1} + 8 \right| = |(2x^3 - 4x^2 - 3x - 3) + 8| = |2x^3 - 4x^2 - 3x + 5| $$
+
+\textit{Tiếp tục dùng Horner để tách nhân tử $(x-1)$ lần nữa:}
+$$
+\begin{array}{c|c c c c}
+    & 2 & -4 & -3 & 5 \\
+    \hline
+    x=1 & 2 & -2 & -5 & 0
+\end{array}
+$$
+$$ \Rightarrow |f(x) + 8| = |x-1||2x^2 - 2x - 5| \quad (*) $$
+
+\textit{Đánh giá cụm đa thức bậc 2:}
+Giả sử $|x-1| < 1 \quad (1)$
+$ \Leftrightarrow -1 < x - 1 < 1 \Leftrightarrow 0 < x < 2 \Rightarrow |x| < 2 $
+
+Áp dụng BĐT tam giác: $|A - B - C| \le |A| + |-B| + |-C|$
+$$ \Rightarrow |2x^2 - 2x - 5| \le |2x^2| + |-2x| + |-5| = 2|x|^2 + 2|x| + 5 $$
+Vì $|x| < 2$, thay $\max |x| = 2$ vào:
+$$ \Rightarrow 2|2|^2 + 2|2| + 5 = 17 $$
+
+Từ $(*)$ ta có: $|f(x) + 8| < 17|x-1|$.
+Để $17|x-1| < \varepsilon \Rightarrow |x-1| < \frac{\varepsilon}{17} \quad (2)$
+
+Từ $(1)$ và $(2) \Rightarrow$ Chọn $\delta = \min\left(1, \frac{\varepsilon}{17}\right)$.
+
+\vspace{1em}
+\subsubsection*{2. Phần Bài Giải Chính Thức}
+
+\textbf{2(b) CMR:} $\forall \varepsilon > 0, \exists \delta > 0$ sao cho $\forall x: 0 < |x - 1| < \delta \Rightarrow |f(x) - (-8)| < \varepsilon$
+
+\textbf{Giải:} \\
+Xét mọi $\varepsilon > 0$ tùy ý. Ta chọn $\delta = \min\left(1, \frac{\varepsilon}{17}\right)$.
+Khi đó, với mọi $x$ thỏa mãn $0 < |x - 1| < \delta$, ta có:
+$$
+\begin{cases}
+|x - 1| < 1 \Rightarrow -1 < x - 1 < 1 \Rightarrow 0 < x < 2 \Rightarrow |x| < 2 \\
+|x - 1| < \frac{\varepsilon}{17}
+\end{cases}
+$$
+
+Xét biểu thức:
+$$ |f(x) - (-8)| = \left| \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1} + 8 \right| $$
+
+Vì $x \neq 1$ nên ta có thể rút gọn:
+$$ |f(x) - (-8)| = |(2x^3 - 4x^2 - 3x - 3) + 8| = |2x^3 - 4x^2 - 3x + 5| = |x - 1||2x^2 - 2x - 5| $$
+
+Áp dụng BĐT tam giác và điều kiện $|x| < 2$, ta có:
+$$ |2x^2 - 2x - 5| \le 2|x|^2 + 2|x| + 5 < 2(2)^2 + 2(2) + 5 = 17 $$
+
+Do đó:
+$$ |f(x) - (-8)| = |x - 1||2x^2 - 2x - 5| < |x - 1| \cdot 17 $$
+
+Mà ta đã có $|x - 1| < \frac{\varepsilon}{17}$, thay vào ta được:
+$$ |f(x) - (-8)| < \left(\frac{\varepsilon}{17}\right) \cdot 17 = \varepsilon $$
+
+Vậy theo định nghĩa, $\lim_{x \to 1} \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1} = -8$ (đpcm).
+
+\begin{note}
+    \textbf{1. ĐỊNH NGHĨA CHÍNH XÁC - (b) (c)}
+    \begin{itemize}
+        \item \textbf{Định nghĩa $\varepsilon-\delta$ cho giới hạn hữu hạn:} Hàm số $f(x)$ có giới hạn $L$ khi $x \to a$ nếu: Với mọi $\varepsilon > 0$ bé tùy ý, luôn tồn tại một số $\delta > 0$ sao cho nếu $0 < |x - a| < \delta$ thì $|f(x) - L| < \varepsilon$.
+    \end{itemize}
+
+    \textbf{Chiến thuật giải câu chứng minh:}
+    \begin{enumerate}
+        \item Viết biểu thức $|f(x) - L| < \varepsilon$.
+        \item Bằng mọi giá phải phân tích/rút gọn để xuất hiện nhân tử $|x - a|$.
+        \item Phần còn lại (thường là một hàm số cồng kềnh), hãy dùng bất đẳng thức tam giác và giả sử $|x - a| < 1$ để "chặn" nó nhỏ hơn một hằng số $M$.
+        \item Rút ra kết luận: Chọn $\delta = \min\left(1, \frac{\varepsilon}{M}\right)$.
+    \end{enumerate}
+
+    \vspace{1em}
+    \textbf{2. TÍNH LIÊN TỤC VÀ TẬP XÁC ĐỊNH}
+
+    Theo Định lý Toán học, tất cả các hàm sơ cấp đều liên tục tại mọi điểm thuộc tập xác định của nó. Điều này nghĩa là: \textbf{Nếu bạn thế điểm $x_0$ vào hàm số mà máy tính không báo lỗi, thì kết quả đó CHÍNH LÀ Limit cần tìm!}
+
+    Tập xác định của các hàm cơ bản sau:
+    \begin{itemize}
+        \item \textbf{Đa thức, $e^x, \sin x, \cos x, \arctan x$:} Liên tục trên toàn bộ trục số thực $\mathbb{R}$.
+        \item \textbf{$\ln x$ và $\log_a x$:} Chỉ liên tục khi lõi bên trong dương ($x > 0$).
+        \item \textbf{$\arcsin x$ và $\arccos x$:} Chỉ liên tục trên đoạn $[-1, 1]$. \textit{(Nếu $x \to 2$ mà gặp hàm này là không tồn tại giới hạn)}.
+        \item \textbf{Hàm phân thức, $\tan x, \cot x$:} Liên tục ở mọi nơi TRỪ những điểm làm mẫu số bằng $0$.
+    \end{itemize}
+
+    \vspace{1em}
+    \textbf{3. CÁC VŨ KHÍ XỬ LÝ DẠNG VÔ ĐỊNH - (a)}
+
+    Nếu bạn thay $x_0$ vào mà ra các dạng $\frac{0}{0}, \frac{\infty}{\infty}, 0 \cdot \infty$, hay $1^\infty$, tuyệt đối không kết luận ngay mà phải dùng 5 vũ khí sau:
+
+    \vspace{0.5em}
+    \textbf{\textit{A. Phân tích đa thức thành nhân tử}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Cho dạng $\frac{0}{0}$ của hàm hữu tỉ (đa thức chia đa thức). 
+        \item \textbf{Cách làm:} Dùng phép chia đa thức (hoặc sơ đồ Horner) để tách nhân tử $(x - x_0)$ ở cả tử và mẫu rồi triệt tiêu đi.
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{\textit{B. Vô Cùng Bé Tương Đương - VCB}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Dành cho lượng giác, mũ, logarit khi cụm bên trong $U \to 0$ và đang ở dạng phép nhân/chia.
+        \item \textbf{Bảng công thức VCB:}
+        $$ \begin{array}{l @{\hspace{30pt}} l}
+        \sin U \sim U & e^U - 1 \sim U \\
+        \tan U \sim U & \ln(1+U) \sim U \\
+        1 - \cos U \sim \frac{U^2}{2} & (1+U)^\alpha - 1 \sim \alpha U \\
+        \arcsin U \sim U & \sqrt[n]{1+U} - 1 \sim \frac{1}{n}U \\
+        \arctan U \sim U & 
+        \end{array} $$
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{\textit{C. Quy tắc L'Hospital (Xử lý dạng $\frac{0}{0}$ hoặc $\frac{\infty}{\infty}$)}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Khi biểu thức quá phức tạp, có phép cộng/trừ làm triệt tiêu VCB.
+        \item \textbf{Công thức:} 
+        $$ \lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} \frac{f'(x)}{g'(x)} $$
+        \item \textbf{Lưu ý:} Phải đạo hàm tử riêng, mẫu riêng. Nếu đạo hàm lần 1 vẫn ra $\frac{0}{0}$, được quyền L'Hospital lần 2, lần 3... cho đến khi ra số cụ thể. Nếu gặp dạng $0 \cdot \infty$, phải nghịch đảo một hàm xuống mẫu để đưa về $\frac{0}{0}$ hoặc $\frac{\infty}{\infty}$ rồi mới dùng L'Hôpital.
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{\textit{D. Công thức giải nhanh dạng $1^\infty$ (Lũy thừa mũ)}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Nếu đề ra dạng $f(x)^{g(x)}$ mà thế số vào ra $1^\infty$, đừng dùng L'Hôpital vội vì đạo hàm sẽ rất cực.
+        \item \textbf{Công thức:} 
+        $$ \lim_{x \to x_0} f(x)^{g(x)} = e^K \quad \text{với} \quad K = \lim_{x \to x_0} g(x)[f(x) - 1] $$
+        Bạn chỉ cần tính giới hạn $K$ này (thường rất dễ) rồi đội lên mũ của $e$ là xong.
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{\textit{E. Quy tắc Kẹp (Squeeze Theorem)}}
+    \begin{itemize}
+        \item \textbf{Áp dụng:} Dành riêng cho các bài có hàm $\sin\left(\frac{1}{x}\right)$ hoặc $\cos(\infty)$ khi $x \to 0$. Những hàm này không có giới hạn, nhưng lại luôn bị chặn trong khoảng $[-1, 1]$.
+        \item \textbf{Quy tắc:} Tích của một \textbf{(Vô cùng bé $\to 0$)} nhân với một \textbf{(Hàm bị chặn)} thì kết quả luôn bằng $0$.
+        \item \textbf{Ví dụ ghi vào bài thi:} 
+        $$ \lim_{x \to 0} x \cdot \cos\left(\frac{1}{x}\right) = 0 \quad \text{vì } \lim_{x \to 0} x = 0 \text{ và } \left|\cos\left(\frac{1}{x}\right)\right| \le 1. $$
+    \end{itemize}
+\end{note}
+
+
+\newpage
+\section{Derivative \& Numerical differentiation}
+\begin{ex}
+    $(a)$ ($5$ điểm) \textit{Tính đạo hàm $f'(x_0)$ với hàm $f : \mathbb{R} \to \mathbb{R}$, $f(x) = \cosh(x^2 - 3x + 1)$.\\
+    $(b)$ ($10$ điểm) Tìm đạo hàm của hàm $f(x) = \cosh(x^2 - 3x + 1)$ tại điểm $x = 2$ bằng định nghĩa.\\
+    $(c)$ ($10$ điểm) Xấp xỉ đạo hàm bằng 3 công thức Newton forward, Newton backward, \& Stirling.}
+\end{ex}
+\subsection*{Solve (a) Tính đạo hàm $f'(x_0)$.} 
+Đặt $u(x) = x^2 - 3x + 1 \Rightarrow u'(x) = 2x -3$\\
+Áp dụng Chain Rule, ta có: $(\cosh(u))' = sinh(u)u'$, nên\\
+$$f'(x) = sinh(x^2 - 3x + 1)(2x - 3)$$
+$$\Rightarrow f'(x_0) = \sinh(x_0^2 - 3x_0 + 1)(2x_0 - 3)$$
+
+\subsection*{Solve (b) Tìm đạo hàm bằng định nghĩa.}
+Công thức tổng quát: $f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} $
+Theo giả thiết ta có $f(x) = cosh(x^2 - 3x + 1)$ tại $x_0 = 2$, nên:
+$$f'(2) = \lim_{x \to 2} \frac{\cosh(x^2 - 3x + 1) - f(2)}{x - 2} = \lim_{x \to 2} \frac{\cosh(x^2 - 3x + 1) - \cosh(-1)}{x - 2}$$
+\textit{Chú thích: $f(2) = \cosh(2^2 - 3\cdot 2 + 1) = \cosh(-1)$}\\
+\textbf{Định nghĩa hàm Cosine hyperbolic: $cosh(x)= \frac{e^x + e^{-x}}{2}  $}
+$$\Rightarrow f'(2) = \lim_{x \to 2} \frac{\frac{e^{x^2 - 3x + 1} + e^{-(x^2 - 3x + 1)}}{2} - \frac{e^{-1} - e^{-(-1)}}{2}}{x - 2} $$
+$$\Leftrightarrow f'(2) = \frac{1}{2} \lim_{x \to 2} \frac{[e^{x^2 - 3x + 1} - e^{1}] + [e^{-x^2 + 3x - 1} - e^{-1}]}{x - 2}$$
+\textit{Chú ý (đặt nhân tử chung cho hàm mũ): $ e^A - e^B = e^B(e^{A-B} - 1) $ hoặc $ e^A - e^B = e^A(1 - e^{B-A}) $}
+$$\Rightarrow f'(2) = \frac{1}{2} \lim_{x \to 2} \frac{[e^{-1}(e^{x^2 - 3x + 1 + 1} - 1)] + [e^{1}(e^{-x^2 + 3x - 1 - 1} - 1)]}{x - 2}$$
+$$\Leftrightarrow f'(2) = \frac{1}{2} \left[\lim_{x \to 2} \frac{[e^{-1}(e^{(x-1)(x-2)} - 1)]}{x - 2} + \lim_{x \to 2} \frac{[e^{1}(e^{-((x-1)(x-2))} - 1)]}{x - 2}\right] (*)$$
+Cụm 1: $$L_1 = \lim_{x \to 2} \frac{[e^{-1}(e^{(x-1)(x-2)} - 1)]}{x - 2}$$
+$$\Leftrightarrow L_1 = \lim_{x \to 2} \left[e^{-1}\frac{(e^{(x-1)(x-2)} - 1)}{(x - 2)(x-1)}(x-1)\right] $$
+$$\Leftrightarrow L_1 = \lim_{x \to 2} e^{-1}\left[\frac{(e^{(x-1)(x-2)} - 1)}{(x - 2)(x-1)}\right](x-1) $$
+\textit{Giới hạn cơ bản:} $\lim_{x \to 0} \frac{e^u - 1}{u} = 1 $
+$$\Rightarrow L_1 = e^{-1} \cdot 1 \cdot 1 = e^{-1} (1)$$
+Tương tự với cụm 2: $L_2 = \lim_{x \to 2} \frac{[e^{1}(e^{-((x-1)(x-2))} - 1)]}{x - 2} = -e^1 (2)$
+Từ $(1) \& (2)$ ta thay vào $(*) \Rightarrow f'(2) = \frac{1}{2}[e^{-1} - e^1] = \frac{e^{-1} - e^1}{2} $\\
+Theo định nghĩa hàm hyperholic: $sinh(u) = \frac{e^u - e^{-u}}{2}$\\
+\textit{Chú ý: $A - B = -(B - A)$}
+$$\Rightarrow f'(2) = -\frac{e^1 - e^{-1}}{2} = sinh(1) \quad \text{(dpcm).}$$
+\subsubsection*{VCB tương đương}
+Với $L_1$ số mũ $u = (x-1)(x-2) \rightarrow 0 \text{khi} x \rightarrow 2$. Theo VCB tương đương: $e^{(x-1)(x-2)} - 1 \sim (x-1)(x-2)$ thay vào tử số $L_1$ ta được: 
+$$L_1 = \lim_{x \to 2}\frac{e^{-1}(x-1)(x-2)}{x-2} = \lim_{x \to 2} e^{-1}(x-1) = e^{-1} (2-1) = e^{-1}$$
+
+\subsection*{Solve (c) Xấp xỉ đạo hàm bằng 3 công thức.}
+\begin{itemize}
+    \item \textbf{Các giá trị hàm số tại lân cận $x = 2$:}
+    $$ \begin{aligned} 
+    f(2) &= \cosh(-1) = \cosh(1) \\ 
+    f(2+h) &= \cosh(h^2 + h - 1) \\ 
+    f(2-h) &= \cosh(h^2 - h - 1) 
+    \end{aligned} $$
+
+    \item \textbf{Công thức Newton Forward (Sai phân tiến):}
+    $$ f'(x) \simeq \frac{f(x+h) - f(x)}{h} $$
+    $$ \Rightarrow f'(2) \simeq \frac{f(2+h) - f(2)}{h} = \frac{\cosh(h^2 + h - 1) - \cosh(1)}{h} $$
+
+    \item \textbf{Công thức Newton Backward (Sai phân lùi):}
+    $$ f'(x) \simeq \frac{f(x) - f(x-h)}{h} $$
+    $$ \Rightarrow f'(2) \simeq \frac{f(2) - f(2-h)}{h} = \frac{\cosh(1) - \cosh(h^2 - h - 1)}{h} $$
+
+    \item \textbf{Công thức Stirling:}
+    $$ f'(x) \simeq \frac{f(x+h) - f(x-h)}{2h} $$
+    $$ \Rightarrow f'(2) \simeq \frac{f(2+h) - f(2-h)}{2h} = \frac{\cosh(h^2 + h - 1) - \cosh(h^2 - h - 1)}{2h} $$
+\end{itemize}
+\newpage
+\begin{note}
+    \textbf{1. CÔNG THỨC ĐẠO HÀM GIẢI TÍCH (a) (b)}\\
+    \textbf{\textit{A. Đạo hàm bằng định nghĩa (b)}}
+
+    Dạng khoảng cách $x \rightarrow x_0$:  $f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}$\\
+    Dạng bước nhảy $h \rightarrow 0$:  $f'(x_0) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$\\
+    \textit{e.g., tính $f'(x)$ của $f(x) = x^2 - 8x + 9$ tại $x=2$} $\Rightarrow f'(2) = \lim_{h \to 0} \frac{f(2+h) - f(2)}{h} (*)$\\
+    Thay (2-h) vào hàm số, ta có:
+    $$ f(2+h) = (2+h)^2 - 8(2+h) + 9 = 4 + 4h + h^2 - 16 - 8h + 9 = h^2 - 4h - 3 $$
+    Đồng thời tính giá trị hàm tại $x=2$: $ f(2) = 2^2 - 8(2) + 9 = -3 $\\
+    Thay vào (*): 
+    $$ f'(2) = \lim_{h \to 0} \frac{(h^2 - 4h - 3) - (-3)}{h} = \lim_{h \to 0} \frac{h^2 - 4h}{h} $$
+    $$ = \lim_{h \to 0} \frac{h(h - 4)}{h} = \lim_{h \to 0} (h - 4) = -4 $$
+    \textbf{\textit{B. Quy tắc (a)}}
+    \begin{itemize}
+        \item \textbf{Quy tắc tổng/hiệu:} $(f \pm g)' = f' \pm g'$
+        \item \textbf{Quy tắc tích (Leibniz):} $(fg)' = f'g + fg'$
+        \item \textbf{Quy tắc thương:} $\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$
+        \item \textbf{Quy tắc Chain (Hàm hợp):} $[f(g(x))]' = f'(g(x)) \cdot g'(x)$
+        \item \textbf{Đạo hàm logarit (Logarithmic Differentiation):} Dùng khi hàm có dạng $y = u(x)^{v(x)}$. Lấy $\ln$ hai vế $\ln y = v(x)\ln u(x)$ rồi đạo hàm ẩn:
+        $$ \frac{y'}{y} = v'(x)\ln u(x) + v(x)\frac{u'(x)}{u(x)} $$
+    \end{itemize}
+
+    \textbf{\textit{C. Công thức Đạo hàm}}
+    \begin{longtable}{ll}
+        \textbf{Đạo hàm hàm sơ cấp (Biến } $x$\textbf{)} & \textbf{Đạo hàm hàm hợp (Biến } $u$\textbf{)} \\[5pt]
+        \hline
+        \endhead % Dòng này giúp tiêu đề bảng tự động lặp lại nếu bị ngắt sang trang mới!
+
+        \multicolumn{2}{l}{\textbf{1. Hàm Đa thức, Lũy thừa \& Căn thức}} \\[5pt]
+        $(x^n)' = n x^{n-1}$ & $(u^n)' = n u^{n-1} \cdot u'$ \\[5pt]
+        $\left(\frac{1}{x}\right)' = -\frac{1}{x^2}$ & $\left(\frac{1}{u}\right)' = -\frac{u'}{u^2}$ \\[5pt]
+        $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$ & $(\sqrt{u})' = \frac{u'}{2\sqrt{u}}$ \\[12pt]
+
+        \multicolumn{2}{l}{\textbf{2. Hàm Mũ \& Logarit}} \\[5pt]
+        $(e^x)' = e^x$ & $(e^u)' = e^u \cdot u'$ \\[5pt]
+        $(a^x)' = a^x \ln a$ & $(a^u)' = a^u \ln a \cdot u'$ \\[5pt]
+        $(\ln x)' = \frac{1}{x}$ & $(\ln u)' = \frac{u'}{u}$ \\[5pt]
+        $(\log_a x)' = \frac{1}{x \ln a}$ & $(\log_a u)' = \frac{u'}{u \ln a}$ \\[12pt]
+
+        \multicolumn{2}{l}{\textbf{3. Hàm Lượng giác}} \\[5pt]
+        $(\sin x)' = \cos x$ & $(\sin u)' = \cos u \cdot u'$ \\[5pt]
+        $(\cos x)' = -\sin x$ & $(\cos u)' = -\sin u \cdot u'$ \\[5pt]
+        $(\tan x)' = \sec^2 x = \frac{1}{\cos^2 x}$ & $(\tan u)' = \sec^2 u \cdot u' = \frac{u'}{\cos^2 u}$ \\[5pt]
+        $(\cot x)' = -\csc^2 x = -\frac{1}{\sin^2 x}$ & $(\cot u)' = -\csc^2 u \cdot u' = -\frac{u'}{\sin^2 u}$ \\[5pt]
+        $(\sec x)' = \sec x \tan x$ & $(\sec u)' = \sec u \tan u \cdot u'$ \\[5pt]
+        $(\csc x)' = -\csc x \cot x$ & $(\csc u)' = -\csc u \cot u \cdot u'$ \\[12pt]
+
+        \multicolumn{2}{l}{\textbf{4. Hàm Lượng giác ngược}} \\[5pt]
+        $(\arcsin x)' = \frac{1}{\sqrt{1-x^2}}$ & $(\arcsin u)' = \frac{u'}{\sqrt{1-u^2}}$ \\[5pt]
+        $(\arccos x)' = -\frac{1}{\sqrt{1-x^2}}$ & $(\arccos u)' = -\frac{u'}{\sqrt{1-u^2}}$ \\[5pt]
+        $(\arctan x)' = \frac{1}{1+x^2}$ & $(\arctan u)' = \frac{u'}{1+u^2}$ \\[12pt]
+
+        \multicolumn{2}{l}{\textbf{5. Hàm Hyperbolic}} \\[5pt]
+        $(\sinh x)' = \cosh x$ & $(\sinh u)' = \cosh u \cdot u'$ \\[5pt]
+        $(\cosh x)' = \sinh x$ & $(\cosh u)' = \sinh u \cdot u'$ \\[5pt]
+        $(\tanh x)' = \operatorname{sech}^2 x = \frac{1}{\cosh^2 x}$ & $(\tanh u)' = \operatorname{sech}^2 u \cdot u' = \frac{u'}{\cosh^2 u}$ \\[5pt]
+    \end{longtable}
+
+    \textbf{2. CÔNG THỨC ĐẠO HÀM SỐ - NUMERICAL DIFFERENTIATION (c)}
+    \begin{itemize}
+        \item Công thức Newton Forward: $ f'(x) \simeq \frac{f(x+h) - f(x)}{h} $
+        \item Công thức Newton Backward: $ f'(x) \simeq \frac{f(x) - f(x-h)}{h} $
+        \item Công thức Stirling:$ f'(x) \simeq \frac{f(x+h) - f(x-h)}{2h} $
+    \end{itemize}
+
+    \textbf{3. VÔ CÙNG BÉ TƯƠNG ĐƯƠNG VÀ GIỚI HẠN (b?)}\\
+    Vô cùng bé (VCB) tương đương khi $u \rightarrow 0$
+    \begin{itemize}
+        \item $e^u - 1 \sim u$
+        \item $\ln(1+u) \sim u$
+        \item $\sin u \sim u$
+        \item $\tan u \sim u$
+        \item $1 - \cos u \sim \frac{u^2}{2}$
+        \item $(1+u)^\alpha - 1 \sim \alpha u$
+    \end{itemize}
+\end{note}
+
+
+\newpage
+\section{Integral \& Numerical integration}
+\begin{ex}
+    $(a)$ ($5$ điểm) \textit{Tính nguyên hàm $\int 2^{-x} \tanh 2^{1-x} \, \mathrm{d}x$.} \\
+    \textit{$(b)$ ($5$ điểm) Tính tích phân $\int_{-1}^1 \frac{\mathrm{d}x}{\sqrt{(x+2)(3-x)}} \, \mathrm{d}x$.\\
+    $(c)$ ($5$ điểm) Xấp xỉ tích phân}
+    $$ \int_{-1}^{1} (x + 2) \sin(x^2 + 4x - 6) \, \mathrm{d}x, $$
+    \textit{bằng trapezoidal rule:}
+    $$ \begin{aligned} 
+    \int_a^b f(x) \, \mathrm{d}x &= \frac{b - a}{2}(f(a) + f(b)) - \frac{(b - a)^3}{12} f''(\xi) \textit{ for some } \xi \in (a,b) \\ 
+    &\approx \frac{b - a}{2}(f(a) + f(b)), 
+    \end{aligned} $$
+    \textit{\& đánh giá sai số. (d) ($10$ điểm) Kết hợp cả xấp xỉ đạo hàm \& xấp xỉ tích phân. [sẽ thêm vào]}
+\end{ex}
+\subsection*{Solve (a) Tính nguyên hàm.}
+Dùng đổi biến: ta thấy cụm trong hàm $\tanh$ là $2^{1-x} \&$ phần bên ngoài là $2^{-x}$. Ta thấy $2^{1-x} = 2^1 \cdot 2^{-x}$.\\
+Đặt $u = u(x)$ nên ta có $u = 2^{1-x}$, từ đó tính đạo hàm $du = u'(x)dx$.
+$$\Rightarrow \mathrm{d}u = (2^{1-x})'\mathrm{d}x = 2^{1-x}ln2\cdot (1-x)'\mathrm{d}x = (2^{1}\cdot 2^{-x}) ln2\cdot (-1)dx = -2ln2\cdot 2^{-x}\mathrm{d}x$$
+$$\Rightarrow 2^{-x}dx = \frac{du}{-2ln2} $$
+Thay vào $I = \int 2^{-x} \tanh 2^{1-x} \, \mathrm{d}x$
+$$\Rightarrow I = \int \tanh(u) \cdot \frac{-\mathrm{d}u}{2 \ln 2}$$ 
+$$\Leftrightarrow I = -\frac{1}{2 \ln 2} \int \tanh(u) \, \mathrm{d}u $$
+mà $tanh(u) = \frac{sinh(u)}{cosh(u)} $\\
+Đặt $v = cosh(u) \Rightarrow \mathrm{d}v = sinh(u)\mathrm{d}u$
+$$\Rightarrow I = \frac{-1}{2ln2} \int \frac{1}{v} \, \mathrm{d}x = \frac{-1}{2ln2} ln|v| + C$$
+$$\Leftrightarrow I = -\frac{1}{2 \ln 2} \int \tanh(u) \, \mathrm{d}u = -\frac{1}{2 \ln 2} \cdot ln|cosh(u)| + C$$
+mà $cos(u) = \frac{e^u + e^{-u}}{e} \geq 1 $ nên $\Rightarrow I = -\frac{1}{2 \ln 2} \cdot ln(cosh(u)) + C$
+$$\Leftrightarrow I = -\frac{1}{2 \ln 2} \cdot ln(cosh(2^{1-x})) + C$$
+\subsection*{Solve (b) Tính tích phân.}
+\textit{Nháp: $(x+2)(3-x) = 3x - x^2 + 6 -2x = -x^2 + x + 6 = -(x^2 - x + 6)$\\
+Ta thấy có $x^2 - x$ nên có thể biến đổi về dạng hằng đẳng thức $(a-b)^2 = a^2 - 2ab - b^2$, mục tiêu tìm ra số 2. Nếu nhân thêm số 2 vào thì phải nhân thêm lượng $\frac{1}{2}$ để trả lại, tuy nhiên ta thấy thêm
+cụm $-2x\frac{1}{2} \thicksim -2ab$ nên khi bình phương $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$, khi thêm $\frac{1}{4}$ như vậy thì phải trừ một lượng tương tự. Ta có
+$$-\left(x^2 - 2x\frac{1}{2} + \frac{1}{4} - \frac{1}{4} - 6\right)  = -\left[\left(x - \frac{1}{2} \right)^2 - \frac{25}{4}\right] = \left[\frac{5}{2} \right]^2 - \left[x - \frac{1}{2} \right]$$
+}
+Ta có: $\int_{-1}^1 \frac{\mathrm{d}x}{\sqrt{(x+2)(3-x)}} \, \mathrm{d}x$
+$$ \Rightarrow I = \int_{-1}^{1} \frac{\mathrm{d}x}{\sqrt{\left(\frac{5}{2}\right)^2 - \left(x - \frac{1}{2}\right)^2}} $$
+
+Đặt $u = x - \frac{1}{2} \Rightarrow \mathrm{d}u = \mathrm{d}x$
+
+Đổi cận:
+\begin{itemize}
+    \item $x = -1 \Rightarrow u = -1 - \frac{1}{2} = -\frac{3}{2}$
+    \item $x = 1 \Rightarrow u = 1 - \frac{1}{2} = \frac{1}{2}$
+\end{itemize}
+
+$$ \Rightarrow I = \int_{-3/2}^{1/2} \frac{\mathrm{d}u}{\sqrt{\left(\frac{5}{2}\right)^2 - u^2}} $$
+
+\textit{(Áp dụng công thức: $\int \frac{\mathrm{d}u}{\sqrt{a^2 - u^2}} = \arcsin\left(\frac{u}{a}\right) + C$)}
+
+$$ = \left. \arcsin\left(\frac{2u}{5}\right) \right|_{-3/2}^{1/2} $$
+
+$$ = \arcsin\left(\frac{1}{5}\right) - \arcsin\left(-\frac{3}{5}\right) \quad \text{(dpcm.)} $$
+
+\subsection*{Solve (c) Tính xấp xỉ tích phân \& đánh giá sai số.}
+Đặt $g(x) = (x+2)\sin(x^2+4x-6)$
+
+Tính $g(-1)$ và $g(1)$:
+\begin{itemize}
+    \item $x = -1: g(-1) = 1\sin(-9) = -\sin(9)$
+    \item $x = 1: g(1) = 3\sin(-1) = -3\sin(1)$
+\end{itemize}
+
+Ta có:
+$$ I \approx \frac{b-a}{2} (g(a) + g(b)) = \frac{1 - (-1)}{2} (g(-1) + g(1)) = 1(-\sin(9) - 3\sin(1)) $$
+$$ \Rightarrow I \approx -2.9365 $$
+
+Sai số $E$: 
+$$E = -\frac{(b-a)^3}{12} g''(\xi) \text{ với } \xi \in (a, b) \text{ với } a=-1, b=1.$$
+$$ E = -\frac{8}{12} g''(\xi) = -\frac{2}{3} g''(\xi) $$
+
+Tính $g''(x)$: Đặt $p(x) = x^2+4x-6 \Rightarrow p'(x) = 2x+4$
+\begin{align*}
+g(x) &= (x+2)\sin(p(x)) \\
+\Rightarrow g'(x) &= [(x+2)\sin(p(x))]' \\
+&= \sin(p(x)) + (x+2)\cos(p(x))(2x+4) \\
+&= \sin(p(x)) + 2(x+2)^2\cos(p(x)) \\
+\Rightarrow g''(x) &= \cos(p(x))(2x+4) + 4(x+2)\cos(p(x)) - 2(x+2)^2\sin(p(x))(2x+4) \\
+&= 6(x+2)\cos(p(x)) - 4(x+2)^3\sin(p(x))
+\end{align*}
+
+\textbf{Đánh giá $|g''(x)|$ với $x \in [-1, 1]$:}
+
+Áp dụng bất đẳng thức tam giác: $|A - B| \le |A| + |-B| = |A| + |B|$
+$$ g''(x) = \underbrace{6(x+2)\cos(p(x))}_{A} - \underbrace{4(x+2)^3\sin(p(x))}_{B} $$
+
+\begin{align*}
+|g''(x)| &= |A - B| \le |A| + |B| \\
+&= |6(x+2)\cos(p(x))| + |-4(x+2)^3\sin(p(x))| \\
+&= 6|x+2||\cos(p(x))| + 4|x+2|^3|\sin(p(x))|
+\end{align*}
+
+Mà $|\cos(p(x))| \le 1$ và $|\sin(p(x))| \le 1$ với $x \in \mathbb{R}$.
+
+Thay vào, ta được:
+$$ |g''(x)| \le 6|x+2| \cdot 1 + 4|x+2|^3 \cdot 1 = 6|x+2| + 4|x+2|^3 $$
+
+Xét $x \in [-1, 1] \Rightarrow (x+2) \in [1, 3]$. 
+
+$$ \Rightarrow \max_{x \in [-1, 1]} |g''(x)| \le \max_{x \in [-1, 1]} [6(x+2) + 4(x+2)^3] = 6(3) + 4(3)^3 = 18 + 108 = 126 $$
+
+$$ \Rightarrow |g''(x)| \le 126 \quad \forall x \in [-1, 1] $$
+
+Vậy đánh giá sai số:
+$$ \Rightarrow |E| = \left|-\frac{2}{3} g''(\xi)\right| = \frac{2}{3} |g''(\xi)| \le \frac{2}{3} \cdot 126 = 84 $$
+
+\begin{note}
+    \textbf{1. BẢN CÔNG THỨC NGUYÊN HÀM CƠ BẢN}\\
+    \begin{longtable}{l @{\hspace{5pt}} l}
+    \textbf{Nguyên hàm cơ bản (Biến } $x$\textbf{)} & \textbf{Nguyên hàm mở rộng (Biến } $ax+b$\textbf{)} \\[5pt]
+    \hline
+    \endhead
+
+    \multicolumn{2}{l}{\textbf{1. Hàm Đa thức, Lũy thừa \& Căn thức}} \\[5pt]
+    $\int x^\alpha \, \mathrm{d}x = \frac{x^{\alpha+1}}{\alpha+1} + C \quad (\alpha \neq -1)$ & $\int (ax+b)^\alpha \, \mathrm{d}x = \frac{1}{a}\frac{(ax+b)^{\alpha+1}}{\alpha+1} + C$ \\[5pt]
+    $\int \frac{1}{x} \, \mathrm{d}x = \ln|x| + C$ & $\int \frac{1}{ax+b} \, \mathrm{d}x = \frac{1}{a}\ln|ax+b| + C$ \\[12pt]
+
+    \multicolumn{2}{l}{\textbf{2. Hàm Mũ \& Logarit}} \\[5pt]
+    $\int e^x \, \mathrm{d}x = e^x + C$ & $\int e^{ax+b} \, \mathrm{d}x = \frac{1}{a}e^{ax+b} + C$ \\[5pt]
+    $\int m^x \, \mathrm{d}x = \frac{m^x}{\ln m} + C$ & $\int m^{ax+b} \, \mathrm{d}x = \frac{1}{a\ln m}m^{ax+b} + C$ \\[5pt]
+    $\int \ln x \, \mathrm{d}x = x\ln x - x + C$ & $\int \ln(ax+b) \, \mathrm{d}x = \left(x+\frac{b}{a}\right)\ln(ax+b) - x + C$ \\[12pt]
+
+    \multicolumn{2}{l}{\textbf{3. Hàm Lượng giác}} \\[5pt]
+    $\int \sin x \, \mathrm{d}x = -\cos x + C$ & $\int \sin(ax+b) \, \mathrm{d}x = -\frac{1}{a}\cos(ax+b) + C$ \\[5pt]
+    $\int \cos x \, \mathrm{d}x = \sin x + C$ & $\int \cos(ax+b) \, \mathrm{d}x = \frac{1}{a}\sin(ax+b) + C$ \\[5pt]
+    $\int \tan x \, \mathrm{d}x = -\ln|\cos x| + C$ & $\int \tan(ax+b) \, \mathrm{d}x = -\frac{1}{a}\ln|\cos(ax+b)| + C$ \\[5pt]
+    $\int \cot x \, \mathrm{d}x = \ln|\sin x| + C$ & $\int \cot(ax+b) \, \mathrm{d}x = \frac{1}{a}\ln|\sin(ax+b)| + C$ \\[5pt]
+    $\int \frac{1}{\cos^2 x} \, \mathrm{d}x = \tan x + C$ & $\int \frac{1}{\cos^2(ax+b)} \, \mathrm{d}x = \frac{1}{a}\tan(ax+b) + C$ \\[5pt]
+    $\int \frac{1}{\sin^2 x} \, \mathrm{d}x = -\cot x + C$ & $\int \frac{1}{\sin^2(ax+b)} \, \mathrm{d}x = -\frac{1}{a}\cot(ax+b) + C$ \\[5pt]
+    $\int \frac{1}{\sin x} \, \mathrm{d}x = \ln\left|\tan \frac{x}{2}\right| + C$ & $\int \frac{1}{\sin(ax+b)} \, \mathrm{d}x = \frac{1}{a}\ln\left|\tan \frac{ax+b}{2}\right| + C$ \\[5pt]
+    $\int \sec x \tan x \, \mathrm{d}x = \sec x + C$ & $\int \csc x \cot x \, \mathrm{d}x = -\csc x + C$ \\[12pt]
+
+    \multicolumn{2}{l}{\textbf{4. Mở rộng với Hữu tỉ \& Căn thức (Biến } $x$ \textbf{và Hằng số } $a > 0$\textbf{)}} \\[5pt]
+    $\int \frac{1}{a^2+x^2} \, \mathrm{d}x = \frac{1}{a}\arctan\left(\frac{x}{a}\right) + C$ & $\int \frac{1}{a^2-x^2} \, \mathrm{d}x = \frac{1}{2a}\ln\left|\frac{a+x}{a-x}\right| + C$ \\[5pt]
+    $\int \frac{1}{\sqrt{a^2-x^2}} \, \mathrm{d}x = \arcsin\left(\frac{x}{a}\right) + C$ & $\int \frac{1}{\sqrt{x^2 \pm a^2}} \, \mathrm{d}x = \ln\left|x + \sqrt{x^2 \pm a^2}\right| + C$ \\[5pt]
+    $\int \frac{1}{x\sqrt{x^2-a^2}} \, \mathrm{d}x = \frac{1}{a}\arccos\left|\frac{a}{x}\right| + C$ & $\int \sqrt{a^2-x^2} \, \mathrm{d}x = \frac{x\sqrt{a^2-x^2}}{2} + \frac{a^2}{2}\arcsin\left(\frac{x}{a}\right) + C$ \\[12pt]
+
+    \multicolumn{2}{l}{\textbf{5. Hàm Hyperbolic \& Các dạng tích phân đặc biệt}} \\[5pt]
+    $\int \sinh x \, \mathrm{d}x = \cosh x + C$ & $\int \cosh x \, \mathrm{d}x = \sinh x + C$ \\[5pt]
+    $\int e^{\alpha x} \sin(\beta x) \, \mathrm{d}x = \frac{e^{\alpha x}(\alpha \sin(\beta x) - \beta \cos(\beta x))}{\alpha^2+\beta^2} + C$ & $\int e^{\alpha x} \cos(\beta x) \, \mathrm{d}x = \frac{e^{\alpha x}(\alpha \cos(\beta x) + \beta \sin(\beta x))}{\alpha^2+\beta^2} + C$ \\[5pt]
+    \end{longtable}
+    \textbf{2. CÁC PHƯƠNG PHÁP TÍNH TÍCH PHÂN TỔNG QUÁT}\\
+    \textbf{\textit{A. Đổi biến}}
+    \begin{itemize}
+        \item \textbf{Dấu hiệu:} Biểu thức chứa một hàm $g(x)$ và đồng thời chứa cả đạo hàm của nó $g'(x)$ ở bên ngoài.
+        \item \textbf{Công thức:} Đặt $u = g(x) \Rightarrow \mathrm{d}u = g'(x)\mathrm{d}x $
+        $$ \int f(g(x))g'(x) \, \mathrm{d}x = \int f(u) \, \mathrm{d}u $$
+        \item \textit{Lưu ý:} Bắt buộc đổi cận tương ứng, e.g., $u_1 = g(a)$ và $u_2 = g(b)$
+    \end{itemize}
+    \textbf{\textit{B. Từng phần}}
+    \begin{itemize}
+        \item \textbf{Dấu hiệu:} Hàm số là tích của $2$ loại hàm khác biệt nhau (ví dụ: đa thức nhân với hàm lượng giác $x\sin x$, đa thức nhân hàm mũ $x^2 e^x$, hoặc chứa logarit $\ln x$).
+        \item \textbf{Công thức:} 
+        $$ \int u \, \mathrm{d}v = uv - \int v \, \mathrm{d}u $$
+        \item \textbf{Chiến thuật đặt $u$ và $\mathrm{d}v$:} Chọn $u$ là hàm số sẽ trở nên đơn giản hơn khi lấy đạo hàm, và chọn $\mathrm{d}v$ là phần còn lại có thể dễ dàng tính nguyên hàm ra $v$. \textit{(Mẹo nhỏ thường dùng để ưu tiên chọn $u$: "Nhất log, nhì đa, tam lượng, tứ mũ")}.
+    \end{itemize}
+    \textbf{\textit{C. Tách phân thức hữu tỉ}}
+    \begin{itemize}
+        \item \textbf{Dấu hiệu:} Hàm số có dạng phân số $\frac{P(x)}{Q(x)}$ trong đó bậc của tử nhỏ hơn bậc của mẫu. \textit{(Mẹo: Nếu bậc tử $\ge$ bậc mẫu, bạn chỉ cần thực hiện phép chia đa thức trước)}.
+        \item \textbf{Chiến thuật:} Phân tích đa thức ở mẫu $Q(x)$ thành các nhân tử bậc nhất $(ax+b)$ hoặc bậc hai $(ax^2+bx+c)$. Tách phân số lớn thành tổng các phân số nhỏ dễ tích phân hơn.
+    \end{itemize}
+    \textbf{3. TÍNH CHẤT TÍCH PHÂN \& ĐỊNH LÝ CƠ BẢN}\\
+    Sau khi tìm được nguyên hàm $F(x)$, để tính ra con số cuối cùng cho tích phân xác định:
+    $$ \int_a^b f(x) \, \mathrm{d}x = F(b) - F(a) $$
+
+    Một số tính chất biến đổi nhanh cận và hàm số:
+    \begin{itemize}
+        \item $ \int_a^b c \, \mathrm{d}x = c(b - a) $
+        \item $ \int_a^b [f(x) \pm g(x)] \, \mathrm{d}x = \int_a^b f(x) \, \mathrm{d}x \pm \int_a^b g(x) \, \mathrm{d}x $
+        \item $ \int_a^b c f(x) \, \mathrm{d}x = c \int_a^b f(x) \, \mathrm{d}x $
+    \end{itemize}
+\end{note}
+\newpage
+\section*{Miscellaneous}
+\textbf{MẸO 1: Kiểm tra Giới hạn dãy số tiến ra vô cùng - Bài 1 (a)}
+\begin{itemize}
+    \item \textbf{Đề bài:} Tính $\lim_{n \to \infty} e^{-1/\sqrt{n}}$
+    \item \textbf{Tư duy Casio:} Máy tính không có giới hạn vô cùng, ta sẽ "ép" máy tính hiểu vô cùng là một số rất lớn (thường là $10^6$ hoặc $10^9$).
+    \item \textbf{Cách bấm:}
+    \begin{enumerate}
+        \item Nhập biểu thức hàm số vào máy (đổi biến $n$ thành $x$): $e^{-1/\sqrt{x}}$
+        \item Bấm phím \textbf{CALC}.
+        \item Máy hỏi $x?$, nhập \texttt{99999999} (tượng trưng cho $+\infty$) rồi bấm \textbf{=}.
+        \item \textbf{Kết quả hiển thị:} $1$. Giống y hệt đáp án giải tay chúng ta đã làm!
+    \end{enumerate}
+\end{itemize}
+
+\vspace{1em}
+\textbf{MẸO 2: Kiểm tra Giới hạn hàm số tại 1 điểm - Bài 2 (a)}
+\begin{itemize}
+    \item \textbf{Đề bài:} $\lim_{x \to 1} \frac{2x^4 - 6x^3 + x^2 + 3}{x - 1}$
+    \item \textbf{Tư duy Casio:} Nếu thay đúng $x=1$, máy sẽ báo \textit{Math Error} (Lỗi phép tính). Do đó, ta thay $x$ bằng một số cực kỳ sát số $1$ (nhích lên một chút hoặc lùi xuống một chút).
+    \item \textbf{Cách bấm:}
+    \begin{enumerate}
+        \item Nhập biểu thức: $\frac{2x^4 - 6x^3 + x^2 + 3}{x - 1}$
+        \item Bấm phím \textbf{CALC}.
+        \item Nhập \texttt{1 + 0.000001} (Tiến về $1$ từ bên phải $1^+$) $\rightarrow$ Bấm \textbf{=}.
+        \item Bấm \textbf{CALC} tiếp, nhập \texttt{1 - 0.000001} (Tiến về $1$ từ bên trái $1^-$) $\rightarrow$ Bấm \textbf{=}.
+    \end{enumerate}
+    \item \textbf{Kết quả hiển thị:} Cả hai lần máy đều hiện xấp xỉ $-8.0000...$. Bạn tự tin ghi ngay đáp án $-8$ vào bài và bắt đầu phân tích L'Hôpital hoặc chia đa thức để khớp với số này.
+    \begin{quote}
+        \textit{(Lưu ý từ sách James Stewart: Đừng nhập quá nhiều số 0 (như 0.0000000001), máy tính sẽ bị tràn bộ nhớ và làm tròn sai thành Math Error).}
+    \end{quote}
+\end{itemize}
+
+\vspace{1em}
+\textbf{MẸO 3: Tính trực tiếp giá trị Đạo hàm - Bài 3 (a) \& (b)}
+\begin{itemize}
+    \item \textbf{Đề bài:} Tính $f'(2)$ cho $f(x) = \cosh(x^2 - 3x + 1)$
+    \item \textbf{Cách bấm:}
+    \begin{enumerate}
+        \item Gọi chức năng tính đạo hàm tại 1 điểm bằng tổ hợp phím \textbf{SHIFT + $\int$} (ký hiệu là $\frac{\mathrm{d}}{\mathrm{d}x}$).
+        \item Lấy hàm Hyperbolic ($\cosh$): Bấm phím \textbf{OPTN} $\rightarrow$ Chọn \textbf{Hyperbolic Func} $\rightarrow$ Chọn \textbf{cosh}.
+        \item Nhập hàm: $\left. \frac{\mathrm{d}}{\mathrm{d}x} (\cosh(x^2 - 3x + 1)) \right|_{x=2}$
+        \item Bấm \textbf{=}.
+    \end{enumerate}
+    \item \textbf{Lợi ích:} Máy sẽ hiện ra kết quả số thập phân. Sau khi bạn giải tay (đạo hàm hàm hợp rồi thay $x=2$), bạn bấm máy tính kết quả tay của bạn xem có khớp với số thập phân này không.
+\end{itemize}
+
+\vspace{1em}
+\textbf{MẸO 4: Hack Tích phân không xác định \& xác định - Bài 4 (a) \& (b)}
+\begin{itemize}
+    \item \textbf{Cho Bài 4 (b) - Tích phân xác định:} $\int_{-1}^1 \frac{\mathrm{d}x}{\sqrt{(x+2)(3-x)}}$
+    \begin{itemize}
+        \item Bạn chỉ cần bấm nút $\int$, nhập y hệt biểu thức và cận từ $-1$ đến $1$. Bấm \textbf{=}.
+        \item Máy sẽ mất vài giây để tính và trả ra kết quả thập phân (ví dụ: $1.57079...$). Bạn tinh ý sẽ nhận ra số này chính là $\frac{\pi}{2}$. Khi giải tay bằng phương pháp Thế lượng giác (Trigonometric Substitution), bạn biết chắc chắn đáp án cuối phải ra $\frac{\pi}{2}$.
+    \end{itemize}
+    \item \textbf{Cho Bài 4 (a) - Tích phân không xác định:} $\int 2^{-x} \tanh(2^{1-x}) \, \mathrm{d}x$
+    \begin{itemize}
+        \item Casio không tính trực tiếp được nguyên hàm chứa biến $x$, nhưng có thể dùng để thử lại đáp án sau khi bạn giải xong.
+        \item \textbf{Nguyên lý:} Đạo hàm của Kết quả = Đề bài.
+        \item \textbf{Cách bấm:} $\left. \frac{\mathrm{d}}{\mathrm{d}x} (\text{Kết quả bạn vừa giải ra}) \right|_{x=2} - \left. (\text{Đề bài}) \right|_{x=2}$
+        \item Bấm \textbf{=}, nếu kết quả ra $0$ (hoặc cỡ $10^{-12}$), bài giải của bạn đúng 100\%.
+    \end{itemize}
+\end{itemize}
+\end{document}
